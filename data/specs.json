@@ -344,19 +344,22 @@
         "staticWeightOz": 8
       },
       "dimensions": {
-        "lengthIn": 16.2,
-        "widthIn": 7.8,
+        "lengthIn": 16.5,
+        "widthIn": 7.5,
         "thicknessMm": 16,
         "handleIn": 5.5,
-        "measuredByPickleballRx": []
+        "measuredByPickleballRx": [
+          "len",
+          "wid",
+          "handle"
+        ]
       },
       "photo": "images/gearbox-gbx-power-v2.jpg",
-      "notes": [
-        "Size is from the GBX Power Hybrid listing. Gearbox hasn't published separate V2 dimensions."
-      ],
+      "notes": [],
       "source": {
-        "name": "Pickleball Central",
-        "url": "https://pickleballcentral.com/gearbox-gbx-power-hybrid-pickleball-paddle/"
+        "name": "Pickleball RX (length, width and handle measured)",
+        "url": null,
+        "caption": "length, width and handle measured by Pickleball RX"
       },
       "cardImage": "cards/13-gearbox-gbx-power-v2-flat-top-16mm.webp"
     }
