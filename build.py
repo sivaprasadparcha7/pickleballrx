@@ -779,7 +779,8 @@ TOP_PICKS = [
         ("Evolv", "Origin Elongated", "evolv-origin", "Evolv Origin", "Evolv", None, ""),
         ("Honolulu", "J6CR", "honolulu-j6cr", "Honolulu J6CR", "Honolulu J6CR", None, ""),
         ("Spartus", "Spitfire", "spartus-spitfire", "Spartus Spitfire", "Spartus Spitfire", None, ""),
-        ]),
+        ("Facolos", "Elite X V2.0", "facolos-elite-x-2-0", None, None, None, ""),
+    ]),
     ("mpp", "MPP foam", "Paddles with an MPP foam core.", [
         ("Gearbox", "Pressure X 8M", "gearbox-pressure-xm", "Gearbox Pressure X M", None, "gearbox-8m", ""),
         ("Speedup", "Tide 14 Hybrid", "speedup-tide", "Speed Up Tide", "Speed Up Tide", None, "X-ray is of the Tide Elongated"),
