@@ -6,7 +6,7 @@ Usage:  python3 build.py            (writes into ./site next to this file)
 Edit data/paddles.json to add or change paddles, then run this and zip site/.
 Edit VIDEOS, LAB and CODES below for the Videos, Paddle lab and Discount codes pages.
 """
-import json, os, html
+import json, os, html, re
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "site")
@@ -401,6 +401,17 @@ LEADERBOARD = [
 ]
 
 
+def _arm_for(slug):
+    """The Arm Score row for an X-ray slug: a new paddle's row wins over a used one."""
+    rows = [a for a in VIB["arm"] if a.get("xray") == slug]
+    return sorted(rows, key=lambda a: (bool(a.get("used")), not a.get("reference")))[0] if rows else None
+
+
+def arm_anchor(a):
+    """Stable per-paddle anchor on arm-score.html (one per Arm Score row)."""
+    return "arm-" + re.sub(r"[^a-z0-9]+", "-", a["paddle"].lower()).strip("-")
+
+
 def lb_card(i, row, star=True):
     brand, model, xs, sp, gr, sc, note = row
     # Thumbnail: prefer a real paddle photo (assets/paddles/<brand-model>.jpg), else the X-ray, else the grit scan.
@@ -420,6 +431,7 @@ def lb_card(i, row, star=True):
         if r: links.append(f'<a class="badge" href="spin.html#{_slug(sp)}">{r["avg"]:,} RPM</a>')
     if gr: links.append(f'<a class="badge" href="grit.html#{_slug(gr)}">Grit</a>')
     if sc: links.append(f'<a class="badge" href="specs.html#{sc}">Specs</a>')
+    if xs and _arm_for(xs): links.append(f'<a class="badge" href="arm-score.html#{arm_anchor(_arm_for(xs))}">Arm Score</a>')
     code = next((c for c in CODES if c["brand"].lower() == brand.lower() and c["code"]), None)
     code_html = f'<div style="font-size:.82rem;margin-top:6px">Code <strong>{e(code["code"])}</strong> &middot; {e(code["offer"])} at {f'<a href="{e(code["url"])}" rel="sponsored noopener">{e(brand)}</a>' if code["url"] else e(brand)}</div>' if code else ""
     if brand in ("Grit", "Evolv", "Gearbox"):
@@ -1126,12 +1138,6 @@ TENNIS_ELBOW = "best-pickleball-paddles-for-tennis-elbow.html"
 BRAND_SPOTLIGHT = {"Grit": "grit-pickleball.html", "Evolv": "evolv-pickleball.html", "Gearbox": "gearbox-pickleball.html"}
 
 
-def _arm_for(slug):
-    """The Arm Score row for an X-ray slug: a new paddle's row wins over a used one."""
-    rows = [a for a in VIB["arm"] if a.get("xray") == slug]
-    return sorted(rows, key=lambda a: (bool(a.get("used")), not a.get("reference")))[0] if rows else None
-
-
 def _spin_for(slug):
     sp = LINKS.get(slug, (None, None))[1]
     return next((i for i in LABS["spin"] + LABS["spin_extra"] if i["paddle"] == sp), None) if sp else None
@@ -1187,7 +1193,7 @@ for x in XRAY:
     unrel = '<div class="note"><strong>Unreleased paddle.</strong> No maker specs are published yet, so some values are inferred from the X-ray.</div>' if x["unreleased"] else ""
     ll = lab_links(x)
     _a = _arm_for(x["slug"])
-    if _a: ll += f'<tr><th>Arm comfort (Arm Score)</th><td><a href="../arm-score.html">Arm Score {_a["score"]}</a> <span class="muted">(reference = 100, higher is easier on the arm{", used paddle" if _a.get("used") else ""})</span></td></tr>'
+    if _a: ll += f'<tr><th>Arm comfort (Arm Score)</th><td><a href="../arm-score.html#{arm_anchor(_a)}">Arm Score {_a["score"]}</a> <span class="muted">(reference = 100, higher is easier on the arm{", used paddle" if _a.get("used") else ""})</span></td></tr>'
     _more = [("../lab.html?core=" + t + "#all-xrays", f"All {XTAG_LABEL[t] if XTAG_LABEL[t].isupper() else XTAG_LABEL[t].lower()} paddles we've X-rayed") for t in x["tags"][:2]]
     if x["brand"] in BRAND_SPOTLIGHT: _more.append(("../" + BRAND_SPOTLIGHT[x["brand"]], f"{x['brand']} brand spotlight"))
     if any(c["brand"].lower() == x["brand"].lower() for c in CODES): _more.append(("../codes.html", f"{x['brand']} discount code"))
@@ -1442,7 +1448,7 @@ def spec_row(c):
     if xs: links.append(f'<a class="badge" href="xray/{xs}.html">X-ray</a>')
     if sp: links.append(f'<a class="badge" href="spin.html#{slugify(sp)}">Spin</a>')
     if gr: links.append(f'<a class="badge" href="grit.html#{slugify(gr)}">Grit</a>')
-    if xs and _arm_for(xs): links.append('<a class="badge" href="arm-score.html">Arm Score</a>')
+    if xs and _arm_for(xs): links.append(f'<a class="badge" href="arm-score.html#{arm_anchor(_arm_for(xs))}">Arm Score</a>')
     mine = d.get("measuredByPickleballRx", [])
     star = lambda k: ' <span class="muted" title="Measured by Pickleball RX">*</span>' if k in mine else ""
     return (f'<tr><td><a href="#{c["id"]}">{e(c["brand"])} {e(c["model"])}</a></td><td class="num" data-v="{m["swingWeight"]}"><b>{m["swingWeight"]}</b></td>'
@@ -1508,7 +1514,7 @@ def arm_thumb(p):
 _arm = sorted(VIB["arm"], key=lambda p: -p["score"])
 _arm_max = 150
 arm_ladder = "".join(
-    f'<li class="arm-row tier-{arm_tier(p["score"])[0]}"><span class="arm-rank">{i}</span>{arm_thumb(p)}'
+    f'<li class="arm-row tier-{arm_tier(p["score"])[0]}" id="{arm_anchor(p)}"><span class="arm-rank">{i}</span>{arm_thumb(p)}'
     f'<div class="arm-main"><div class="arm-name">{e(p["paddle"])}'
     + (' <span class="arm-chip ref">Reference</span>' if p.get("reference") else "")
     + (' <span class="arm-chip used">Used paddle</span>' if p.get("used") else "")
@@ -1795,7 +1801,7 @@ write("guide.html", page("How to Choose a Pickleball Paddle: 2026 Buying Guide |
   <h2>4. Which shape?</h2>
   <ul><li><strong>Standard / wide body:</strong> biggest sweet spot, most forgiving.</li><li><strong>Elongated:</strong> more reach and power, smaller sweet spot.</li><li><strong>Hybrid:</strong> a middle ground.</li></ul>
   <h2>5. What face material?</h2>
-  <p>Fiberglass faces often feel springier. Carbon fiber faces usually give more control and, with a textured surface, more spin. Our <a href="lab.html#micro">microscope scans</a> show how much grit a face really has.</p>
+  <p>Fiberglass faces often feel springier. Carbon fiber faces usually give more control and, with a textured surface, more spin. Our <a href="grit.html">microscope scans</a> show how much grit a face really has.</p>
   <div class="note">Check your league's rules: sanctioned events require approved paddles, so look for an approval mark before you buy.</div>
   <p><a class="btn" href="finder.html">Get your paddle Rx</a></p>
 </article>''', 0, "guide", desc="How to choose a pickleball paddle: core thickness, shape, weight, swing weight, face material and grit, explained with real X-ray and lab data.", og_type="article", crumbs=[("Buying guide", None)]))

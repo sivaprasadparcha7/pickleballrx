@@ -233,6 +233,61 @@
   });
 })();
 
+/* ---------- Deep links: page.html#paddle-id lands on that paddle ---------- */
+// The lab pages are long and full of images. Without this, a link like specs.html#rpm-jade
+// can end up under the sticky header, or images loading above the paddle push it off screen,
+// so it looks like the link just opened the page. This puts the paddle in view and flashes it.
+(function () {
+  var header = document.querySelector('.site-header');
+  var timer = null;
+  var find = function () {
+    var id = location.hash.slice(1);
+    if (!id) return null;
+    try { id = decodeURIComponent(id); } catch (err) {}
+    var el = document.getElementById(id);
+    return el && el.id !== 'site-nav' ? el : null;
+  };
+  var reveal = function (el) {
+    for (var p = el; p && p !== document.body; p = p.parentElement) {
+      if (p.tagName === 'DETAILS') p.open = true;
+      if (p.hidden) p.hidden = false;
+    }
+  };
+  var place = function (el) {
+    var off = (header ? header.getBoundingClientRect().height : 0) + 14;
+    var y = Math.max(0, Math.round(el.getBoundingClientRect().top + window.pageYOffset - off));
+    if (Math.abs(window.pageYOffset - y) > 2) window.scrollTo(0, y);
+  };
+  var go = function () {
+    var el = find();
+    if (!el) return;
+    reveal(el);
+    place(el);
+    if (!/^(SECTION|H1|H2|H3|MAIN|BODY)$/.test(el.tagName)) {
+      el.classList.remove('rx-hit'); void el.offsetWidth; el.classList.add('rx-hit');
+    }
+    // Keep it in place while images above it finish loading (on a phone that can take a few
+    // seconds), until the page has been still for 1.5 s after load, or the reader scrolls.
+    clearTimeout(timer);
+    var stopped = false, t0 = Date.now(), still = 0, lastH = -1;
+    var stop = function () { stopped = true; };
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) { window.addEventListener(ev, stop, { once: true, passive: true }); });
+    var tick = function () {
+      if (stopped || Date.now() - t0 > 15000) return;
+      place(el);
+      var h = document.documentElement.scrollHeight;
+      still = (h === lastH && document.readyState === 'complete') ? still + 1 : 0;
+      lastH = h;
+      if (still < 12) timer = setTimeout(tick, 120);
+    };
+    timer = setTimeout(tick, 120);
+  };
+  if ('scrollRestoration' in history && location.hash) history.scrollRestoration = 'manual';
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+  window.addEventListener('load', function () { var el = find(); if (el) place(el); });
+  window.addEventListener('hashchange', go);
+})();
+
 /* ---------- YouTube: tap thumbnail to play ---------- */
 (function () {
   document.addEventListener('click', function (ev) {
