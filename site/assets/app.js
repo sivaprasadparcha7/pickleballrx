@@ -266,12 +266,20 @@
     if (!/^(SECTION|H1|H2|H3|MAIN|BODY)$/.test(el.tagName)) {
       el.classList.remove('rx-hit'); void el.offsetWidth; el.classList.add('rx-hit');
     }
-    // Keep it in place while images above it finish loading, until the reader scrolls.
+    // Keep it in place while images above it finish loading (on a phone that can take a few
+    // seconds), until the page has been still for 1.5 s after load, or the reader scrolls.
     clearTimeout(timer);
-    var stopped = false, t0 = Date.now();
+    var stopped = false, t0 = Date.now(), still = 0, lastH = -1;
     var stop = function () { stopped = true; };
     ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) { window.addEventListener(ev, stop, { once: true, passive: true }); });
-    var tick = function () { if (stopped || Date.now() - t0 > 5000) return; place(el); timer = setTimeout(tick, 120); };
+    var tick = function () {
+      if (stopped || Date.now() - t0 > 15000) return;
+      place(el);
+      var h = document.documentElement.scrollHeight;
+      still = (h === lastH && document.readyState === 'complete') ? still + 1 : 0;
+      lastH = h;
+      if (still < 12) timer = setTimeout(tick, 120);
+    };
     timer = setTimeout(tick, 120);
   };
   if ('scrollRestoration' in history && location.hash) history.scrollRestoration = 'manual';
