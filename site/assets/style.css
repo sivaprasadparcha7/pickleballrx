@@ -468,3 +468,15 @@ td .product-thumb { float: left; height: 42px; margin: 0 10px 0 0; }
 tr.rx-hit { animation: none; }
 tr.rx-hit > td, tr.rx-hit > th { animation: rx-hit-row 2.6s ease-out 1; }
 @media (prefers-reduced-motion: reduce) { .rx-hit { animation-duration: .01s; box-shadow: 0 0 0 4px #fcb92d; } tr.rx-hit > td { animation: none; background: #fff1c9; } }
+/* Arm Lab additions (Nov 30): later-session rows, Elbow Score tab */
+.arm-chip.session { background: #e7eefc; color: #1a3566; border-color: #9fb3dc; text-decoration: none; }
+.tier-elbow { --tier: #26406f; --tier-bg: #e7eefc; }
+@media (prefers-color-scheme: dark) { .tier-elbow { --tier: #9fb3dc; --tier-bg: #1c2742; } .arm-chip.session { background: #1c2742; color: #c9d3ea; border-color: #3f5f97; } }
+.arm-tabs { display: flex; gap: 8px; margin: 0 0 18px; flex-wrap: wrap; }
+.arm-tabs button { font: inherit; font-weight: 800; cursor: pointer; padding: 10px 18px; border-radius: 999px; border: 2px solid var(--navy); background: var(--surface); color: var(--ink); }
+.arm-tabs button span { font-weight: 600; font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; opacity: .75; margin-left: 4px; }
+.arm-tabs button[aria-selected="true"] { background: var(--navy); color: var(--yellow); }
+.elbow-card { margin-top: 28px; }
+.arm-tabs:not([hidden]) ~ .elbow-card { margin-top: 0; }
+.elbow-card .arm-score span { display: block; max-width: 120px; }
+@media (max-width: 560px) { .arm-tabs { flex-wrap: nowrap; gap: 6px; } .arm-tabs button { flex: 1; padding: 9px 10px; font-size: .92rem; white-space: nowrap; } .arm-tabs button span { display: block; margin: 0; font-size: .68rem; } }

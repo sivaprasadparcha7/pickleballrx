@@ -1,35 +1,40 @@
 {
-  "_how_to_edit": "Arm Lab (vibration test) data. Add a paddle to 'arm', 'offcenter' and/or 'stiffness', change 'updated', then run python3 build.py. Arm Score: higher = more arm-friendly, reference paddle = 100. Optional keys: photo (file in site/assets/paddles/product/), xray (slug in site/xray/), used, reference, second_tester (shows the 'Second tester' chip and the footnote in 'second_tester_note'), approx (stiffness value shown with ~).",
-  "updated": "Nov 23, 2026",
-  "arm_tested": "Nov 21, 2026, one session (Franklin Dynasty Whip: Nov 23, second tester)",
+  "_how_to_edit": "Arm Lab (vibration test) data. Add a paddle to 'arm', 'elbow', 'offcenter' and/or 'stiffness', change 'updated', then run python3 build.py. Arm Score: higher = more arm-friendly, reference paddle = 100. Optional keys: photo (file in site/assets/paddles/product/), xray (slug in site/xray/), used, reference, second_tester (shows the 'Second tester' chip and the footnote in 'second_tester_note'), approx (stiffness value shown with ~). A paddle from a later session: set session (a key in 'sessions'), leave shock/buzz/fade/twist as null (shown as dashes) and add vs_ref {shock, buzz, twist} and specs; it then also appears in that session's table.",
+  "updated": "Nov 30, 2026",
+  "arm_tested": "Nov 21, 2026 (Franklin Dynasty Whip: Nov 23, second tester; † paddles: Nov 30, second session)",
   "reference": "Grit E2 CF (new)",
-  "headline": "The Evolv (6 months of use) and the RPM Jade are the most arm-friendly so far; both Grit E2 CF versions are the firmest.",
-  "weights": [["Shock to wrist", 45], ["Buzz at wrist", 25], ["Buzz fade", 10], ["Wrist twist", 10], ["Off-center shock", 10]],
+  "headline": "The Evolv (6 months of use) and the RPM Jade are still the most arm-friendly; of the four paddles added on Nov 30, the Gearbox Pressure X v2.0 scored highest and the Gearbox Pressure X 8M Hybrid lowest.",
+  "weights": [
+    ["Shock to wrist", 45],
+    ["Buzz at wrist", 25],
+    ["Buzz fade", 10],
+    ["Wrist twist", 10],
+    ["Off-center shock", 10]
+  ],
   "second_tester_note": "Tested Nov 23, 2026 by a second tester (Daniel), with the Grit E2 CF reference in the same session. Its numbers are scaled to the reference so they line up with this table: compare them loosely. It ties the Grit overall: less shock and twist (it's heavier, swingweight 122 vs 110), but more buzz from its softer face.",
   "arm": [
-    {"paddle": "Evolv (6 months of use)", "score": 144, "shock": 1.40, "buzz": 0.40, "fade": 10.6, "twist": 268, "used": true},
+    {"paddle": "Evolv (6 months of use)", "score": 144, "shock": 1.4, "buzz": 0.4, "fade": 10.6, "twist": 268, "used": true},
     {"paddle": "RPM Jade", "score": 133, "shock": 1.89, "buzz": 0.24, "fade": 9.4, "twist": 406, "photo": "rpm-jade.jpg", "xray": "rpm-jade"},
-    {"paddle": "Evolv Origin", "score": 113, "shock": 1.70, "buzz": 0.60, "fade": 10.6, "twist": 352, "photo": "evolv-origin.jpg", "xray": "evolv-origin"},
+    {"paddle": "Evolv Origin", "score": 113, "shock": 1.7, "buzz": 0.6, "fade": 10.6, "twist": 352, "photo": "evolv-origin.jpg", "xray": "evolv-origin"},
     {"paddle": "Speedup Tide 14L (6 months of use)", "score": 110, "shock": 1.86, "buzz": 0.46, "fade": 13.1, "twist": 440, "used": true, "xray": "speedup-tide"},
+    {"paddle": "Gearbox Pressure X v2.0", "score": 105, "shock": null, "buzz": null, "fade": null, "twist": null, "session": "nov30", "vs_ref": {"shock": "−27%", "buzz": "more", "twist": "−41%"}, "specs": "8.0 oz / 118 / 6.3"},
     {"paddle": "Franklin Dynasty Whip", "score": 101, "shock": 1.88, "buzz": 0.81, "fade": 10.3, "twist": 327, "second_tester": true, "photo": "franklin-dynasty-whip-16mm.jpg", "xray": "franklin-dynasty-whip-16mm"},
     {"paddle": "Grit E2 CF (new, reference)", "score": 100, "shock": 2.15, "buzz": 0.58, "fade": 10.0, "twist": 427, "photo": "grit-e2-cf.jpg", "xray": "grit-e2-cf", "reference": true},
-    {"paddle": "Grit E2 CF (older version)", "score": 99, "shock": 2.27, "buzz": 0.59, "fade": 10.0, "twist": 355, "photo": "grit-e2-cf.jpg", "xray": "grit-e2-cf"}
+    {"paddle": "Engage Axiom", "score": 100, "shock": null, "buzz": null, "fade": null, "twist": null, "session": "nov30", "vs_ref": {"shock": "−16%", "buzz": "more", "twist": "−40%"}, "specs": "7.94 oz / 121 / 6.2"},
+    {"paddle": "Grit E2 CF (older version)", "score": 99, "shock": 2.27, "buzz": 0.59, "fade": 10.0, "twist": 355, "photo": "grit-e2-cf.jpg", "xray": "grit-e2-cf"},
+    {"paddle": "Gearbox Pressure X 8E Hybrid", "score": 97, "shock": null, "buzz": null, "fade": null, "twist": null, "session": "nov30", "vs_ref": {"shock": "−13%", "buzz": "more", "twist": "−8%"}, "specs": "7.70 oz / 112 / 6.18"},
+    {"paddle": "Gearbox Pressure X 8M Hybrid", "score": 80, "shock": null, "buzz": null, "fade": null, "twist": null, "session": "nov30", "vs_ref": {"shock": "−15%", "buzz": "much more", "twist": "about the same"}, "specs": "7.70 oz / 111 / 6.15"}
   ],
   "offcenter_lead": "Off-center hits sent 38–114% more shock to the wrist than center hits; the Evolvs were the most forgiving and the RPM Jade the least.",
   "offcenter": [
     {"paddle": "Evolv (6 months of use)", "center": 1.29, "off": 1.78, "extra": 38, "twist": 406},
     {"paddle": "Evolv Origin", "center": 1.47, "off": 2.31, "extra": 57, "twist": 562},
-    {"paddle": "Grit E2 CF (older version)", "center": 1.45, "off": 2.60, "extra": 79, "twist": 530},
-    {"paddle": "Speedup Tide 14L (6 months of use)", "center": 1.37, "off": 2.50, "extra": 83, "twist": 738},
+    {"paddle": "Grit E2 CF (older version)", "center": 1.45, "off": 2.6, "extra": 79, "twist": 530},
+    {"paddle": "Speedup Tide 14L (6 months of use)", "center": 1.37, "off": 2.5, "extra": 83, "twist": 738},
     {"paddle": "Grit E2 CF (new)", "center": 1.36, "off": 2.52, "extra": 85, "twist": 617},
     {"paddle": "RPM Jade", "center": 1.16, "off": 2.49, "extra": 114, "twist": 748}
   ],
-  "offcenter_notes": [
-    "The RPM Jade is the cleanest paddle on center hits (1.16 g) but jumps the most on mishits, which fits its low twistweight.",
-    "Off-center hits mainly add jolt and twist, not more buzz.",
-    "These were small mishits during center blocks, so bigger mishits may be worse.",
-    "Early results: 7–8 hits per group, so treat small differences as ties."
-  ],
+  "offcenter_notes": ["The RPM Jade is the cleanest paddle on center hits (1.16 g) but jumps the most on mishits, which fits its low twistweight.", "Off-center hits mainly add jolt and twist, not more buzz.", "These were small mishits during center blocks, so bigger mishits may be worse.", "Early results: 7–8 hits per group, so treat small differences as ties."],
   "offcenter_second_tester": "Franklin Dynasty Whip (second tester): off-center hits sent 40% more shock than center hits, the same as the Grit E2 CF in that session (+41%). It's shown as a note, not a row, because it was a different tester.",
   "stiffness_title": "RPM Jade has the stiffest face, Speedup Tide the softest",
   "stiffness": [
@@ -38,9 +43,12 @@
     {"paddle": "Grit E2 CF (new)", "hz": 408, "tested": "Nov 20 and 21, 2026"},
     {"paddle": "Evolv Origin", "hz": 392, "tested": "Nov 20 and 21, 2026"},
     {"paddle": "Grit E2 CF (older version)", "hz": 361, "tested": "Nov 21, 2026"},
+    {"paddle": "Engage Axiom", "hz": 361, "tested": "Nov 30, 2026"},
     {"paddle": "Franklin Dynasty Whip", "hz": 350, "approx": true, "tested": "Nov 23, 2026", "second_tester": true},
+    {"paddle": "Gearbox Pressure X 8E Hybrid", "hz": 345, "tested": "Nov 30, 2026"},
     {"paddle": "RPM V2", "hz": 345, "tested": "Nov 20, 2026", "no_arm": true},
-    {"paddle": "Gearbox Pressure X 8M", "hz": 340, "tested": "Nov 20, 2026", "no_arm": true},
+    {"paddle": "Gearbox Pressure X 8M Hybrid", "hz": 345, "tested": "Nov 20 and 30, 2026"},
+    {"paddle": "Gearbox Pressure X v2.0", "hz": 328, "approx": true, "tested": "Nov 30, 2026"},
     {"paddle": "Speedup Tide 14L (6 months of use)", "hz": 298, "tested": "Nov 20 and 21, 2026"}
   ],
   "grip_test": {
@@ -57,5 +65,23 @@
     "footnote": "That run had softer ball contact, which inflates its score.",
     "takeaway": "No grip upgrade reduced the shock or buzz reaching the wrist. Grips are about feel and fit, not shock protection. A little lead helped stability. For arm comfort, the paddle matters far more than the grip.",
     "limits": "Limits: one player, one run per setup; sensors measure what reaches the wrist, not hand comfort."
+  },
+  "sessions": {
+    "nov30": {"label": "Nov 30 session", "date": "Nov 30, 2026", "title": "Four new paddles, scored against the Grit", "note": "Tested Nov 30, 2026 in a second session, scored against the Grit E2 CF run at the start and end of that session. Raw values from that day aren't shown because overall buzz readings were lower that day; the change versus the Grit is below. The player's readings drifted during the session, so these scores are corrected for it and are tentative until repeated.", "copy": "All four sent less shock to the wrist than the Grit, but buzzed more. The 8M and 8E are the same shape, weight and face stiffness, yet the 8M passed about twice the buzz to the wrist: the difference is in how each paddle damps vibration inside, not in its weight."}
+  },
+  "elbow": {
+    "headline": "At the elbow, the Grit E2 CF sent the least shock of the four paddles tested; a paddle that's gentle at the wrist isn't automatically gentle at the elbow.",
+    "lead": "We moved the sensor to the outer elbow bone (lateral epicondyle, where the forearm extensor tendons attach) and tested backhand blocks, scored the same way as the Arm Score. Tested Nov 30, 2026; the Grit runs at the start and end matched, so no correction was needed.",
+    "rows": [
+      {"paddle": "Grit E2 CF (reference)", "score": 100, "vs_ref": null, "reference": true, "photo": "grit-e2-cf.jpg"},
+      {"paddle": "Engage Axiom", "score": 94, "vs_ref": "+22%"},
+      {"paddle": "Gearbox Pressure X v2.0", "score": 90, "vs_ref": "+17%"},
+      {"paddle": "Evolv Origin", "score": 87, "vs_ref": "+25%", "photo": "evolv-origin.jpg"}
+    ],
+    "points": [
+      ["The forearm absorbs most of the jolt", "Only about one-seventh of the shock measured at the wrist reaches the elbow. Buzz travels up much more completely."],
+      ["Wrist and elbow rankings differ", "The Gearbox Pressure X v2.0 was the gentlest at the wrist but average at the elbow. Caveat: the wrist test used forehand blocks and the elbow test backhand blocks, so part of the difference may be the shot. Next sessions record wrist and elbow on the same hits."],
+      ["What it is and isn't", "The Elbow Score measures how much impact and vibration reach the elbow. It's a comfort measure, not a medical claim that a paddle prevents or helps tennis elbow."]
+    ]
   }
 }
