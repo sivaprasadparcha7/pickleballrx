@@ -1039,6 +1039,7 @@ SPEC_LINKS = {  # spec card id -> (X-ray slug, spin table name, grit collection 
     "arronax-boost-1": ("arronax-boost-1", "Arronax Boost", "Arronax Boost-1"),
     "gearbox-gbx-power": (None, None, None),
     "franklin-whip": ("franklin-dynasty-whip-16mm", None, None),
+    "engage-axiom": (None, None, None),
 }
 
 

@@ -1,6 +1,6 @@
 {
   "brand": "Pickleball RX",
-  "updated": "2026-11-28",
+  "updated": "2026-11-30",
   "paddles": [
     {
       "card": 1,
@@ -350,18 +350,49 @@
         "handleIn": 5.5,
         "measuredByPickleballRx": [
           "len",
-          "wid",
-          "handle"
+          "wid"
         ]
       },
       "photo": "images/gearbox-gbx-power-v2.jpg",
-      "notes": [],
+      "notes": [
+        "Thickness and handle are from the GBX Power Hybrid listing."
+      ],
       "source": {
-        "name": "Pickleball RX (length, width and handle measured)",
-        "url": null,
-        "caption": "length, width and handle measured by Pickleball RX"
+        "name": "Pickleball Central",
+        "url": "https://pickleballcentral.com/gearbox-gbx-power-hybrid-pickleball-paddle/"
       },
       "cardImage": "cards/13-gearbox-gbx-power-v2-flat-top-16mm.webp"
+    },
+    {
+      "card": 14,
+      "id": "engage-axiom",
+      "brand": "Engage",
+      "model": "Axiom Elongated 16mm",
+      "shape": "Elongated",
+      "measured": {
+        "swingWeight": 121,
+        "twistWeight": 6.2,
+        "staticWeightOz": 7.94
+      },
+      "dimensions": {
+        "lengthIn": 16.5,
+        "widthIn": 7.5,
+        "thicknessMm": 16,
+        "handleIn": 5.5,
+        "measuredByPickleballRx": [
+          "len",
+          "wid",
+          "mm",
+          "handle"
+        ]
+      },
+      "photo": "images/engage-axiom.jpg",
+      "notes": [],
+      "source": {
+        "name": "Pickleball RX (all specs measured)",
+        "url": null
+      },
+      "cardImage": "cards/14-engage-axiom-elongated-16mm.webp"
     }
   ]
 }
