@@ -407,6 +407,16 @@ def _arm_for(slug):
     return sorted(rows, key=lambda a: (bool(a.get("used")), not a.get("reference")))[0] if rows else None
 
 
+SPEC_ARM = {  # spec card id -> Arm Score row, for paddles with no X-ray
+    "gearbox-gbx-power": "Gearbox GBX Power V2 (Pressure X v2.0)",
+    "engage-axiom": "Engage Axiom",
+}
+
+
+def _arm_for_spec(sc):
+    return next((a for a in VIB["arm"] if a["paddle"] == SPEC_ARM.get(sc)), None)
+
+
 def arm_anchor(a):
     """Stable per-paddle anchor on arm-score.html (one per Arm Score row)."""
     return "arm-" + re.sub(r"[^a-z0-9]+", "-", a["paddle"].lower()).strip("-")
@@ -431,7 +441,8 @@ def lb_card(i, row, star=True):
         if r: links.append(f'<a class="badge" href="spin.html#{_slug(sp)}">{r["avg"]:,} RPM</a>')
     if gr: links.append(f'<a class="badge" href="grit.html#{_slug(gr)}">Grit</a>')
     if sc: links.append(f'<a class="badge" href="specs.html#{sc}">Specs</a>')
-    if xs and _arm_for(xs): links.append(f'<a class="badge" href="arm-score.html#{arm_anchor(_arm_for(xs))}">Arm Score</a>')
+    arm = _arm_for(xs) if xs else _arm_for_spec(sc)
+    if arm: links.append(f'<a class="badge" href="arm-score.html#{arm_anchor(arm)}">Arm Score</a>')
     code = next((c for c in CODES if c["brand"].lower() == brand.lower() and c["code"]), None)
     code_html = f'<div style="font-size:.82rem;margin-top:6px">Code <strong>{e(code["code"])}</strong> &middot; {e(code["offer"])} at {f'<a href="{e(code["url"])}" rel="sponsored noopener">{e(brand)}</a>' if code["url"] else e(brand)}</div>' if code else ""
     if brand in ("Grit", "Evolv", "Gearbox"):
@@ -461,7 +472,7 @@ UPCOMING = [
     dict(brand="Gearbox", name="GBX Power V2", status="Coming soon", anchor="gbx-power-v2",
          when="Flat Top, 16 mm &middot; $149.99 &middot; code PBRX saves 10% ($15)",
          photos=[("assets/news/gearbox-gbx-power-v2.jpg", "Gearbox GBX Power V2, coming soon")], square=True,
-         text="The new GBX Power from Gearbox, now in the top spot on our Leader Board. It's a Flat Top 16 mm paddle for $149.99, and code PBRX takes $15 off. Siva's verdict: best Gen 3 of the year, five stars. Order it at gearboxsports.com. In our Spec Lab it measured swing weight 118, twist weight 6.40 and 8.00 oz. X-rays, microscope scans and spin tests are next.",
+         text="The new GBX Power from Gearbox, now in the top spot on our Leader Board. It's a Flat Top 16 mm paddle for $149.99, and code PBRX takes $15 off. Siva's verdict: best Gen 3 of the year, five stars. Order it at gearboxsports.com. In our Spec Lab it measured swing weight 118, twist weight 6.30 and 8.00 oz. X-rays, microscope scans and spin tests are next.",
          links=[("Gearbox spotlight", "gearbox-pickleball.html#gbx-power-v2"), ("Measured specs", "specs.html#gearbox-gbx-power"), ("Order at Gearbox", "https://gearboxsports.com/"), ("X-ray: Pressure X 8E", "xray/gearbox-pressure-x-8e.html")],
          sources=[("Gearbox", "https://gearboxsports.com/")]),
     dict(brand="Proton", name="Series One: Project Bluejay and Project Cardinal", status="Pre-order",
@@ -1449,7 +1460,8 @@ def spec_row(c):
     if xs: links.append(f'<a class="badge" href="xray/{xs}.html">X-ray</a>')
     if sp: links.append(f'<a class="badge" href="spin.html#{slugify(sp)}">Spin</a>')
     if gr: links.append(f'<a class="badge" href="grit.html#{slugify(gr)}">Grit</a>')
-    if xs and _arm_for(xs): links.append(f'<a class="badge" href="arm-score.html#{arm_anchor(_arm_for(xs))}">Arm Score</a>')
+    arm = _arm_for(xs) if xs else _arm_for_spec(c["id"])
+    if arm: links.append(f'<a class="badge" href="arm-score.html#{arm_anchor(arm)}">Arm Score</a>')
     mine = d.get("measuredByPickleballRx", [])
     star = lambda k: ' <span class="muted" title="Measured by Pickleball RX">*</span>' if k in mine else ""
     return (f'<tr><td><a href="#{c["id"]}">{e(c["brand"])} {e(c["model"])}</a></td><td class="num" data-v="{m["swingWeight"]}"><b>{m["swingWeight"]}</b></td>'
@@ -2096,7 +2108,7 @@ write("gearbox-pickleball.html", page("Gearbox Pickleball: brand spotlight | Pic
         <div><b>$149.99</b><span>price</span></div>
         <div><b>$134.99</b><span>with code PBRX</span></div>
       </div>
-      <p style="margin:10px 0 0"><strong>Measured in our <a href="specs.html#gearbox-gbx-power">Spec Lab</a>:</strong> swing weight 118, twist weight 6.40, static weight 8.00 oz.</p>
+      <p style="margin:10px 0 0"><strong>Measured in our <a href="specs.html#gearbox-gbx-power">Spec Lab</a>:</strong> swing weight 118, twist weight 6.30, static weight 8.00 oz.</p>
       {code_box("Gearbox")}
       <div class="btn-row"><a class="btn yellow" href="{GEARBOX_SHOP}" rel="sponsored noopener" target="_blank">Order at gearboxsports.com</a></div>
       <p class="muted" style="font-size:.88rem;margin-top:12px">Next it goes through the same lab as the Pressure X 8E: X-ray, 4K microscope and the 960 fps spin rig. Results will show up here.</p>
