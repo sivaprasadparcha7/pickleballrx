@@ -1536,7 +1536,7 @@ arm_ladder = "".join(
     for i, p in enumerate(_arm, 1))
 arm_rows = "".join(
     f'<tr class="tier-{arm_tier(p["score"])[0]}"><td class="num" data-v="{i}">{i}</td>'
-    f'<td data-v="{e(p["paddle"])}">' + (f'<a href="xray/{p["xray"]}.html">{e(p["paddle"])}</a>' if p.get("xray") and os.path.exists(os.path.join(OUT, "xray", p["xray"] + ".html")) else f'<strong>{e(p["paddle"])}</strong>')
+    f'<td data-v="{e(p["paddle"])}">' + (f'<a href="xray/{p["xray"]}.html">{e(p["paddle"])}</a>' if p.get("xray") and os.path.exists(os.path.join(OUT, "xray", p["xray"] + ".html")) else f'<a href="{p["link"]}">{e(p["paddle"])}</a>' if p.get("link") else f'<strong>{e(p["paddle"])}</strong>')
     + ('* <span class="arm-chip second">Second tester</span>' if p.get("second_tester") else "") + arm_session_chip(p) + '</td>'
     f'<td class="num arm-col" data-v="{p["score"]}"><span class="arm-pill">{p["score"]}</span></td>'
     + "".join(f'<td class="num" data-v="{"" if p[k] is None else p[k]}">{arm_num(p[k], f)}</td>' for k, f in (("shock", "{:.2f}"), ("buzz", "{:.2f}"), ("fade", "{:.1f}"), ("twist", "{:,}")))
@@ -1548,7 +1548,7 @@ for _sk, _s in VIB.get("sessions", {}).items():
     _sp = [p for p in _arm if p.get("session") == _sk]
     if not _sp: continue
     _rows = "".join(
-        f'<tr class="tier-{arm_tier(p["score"])[0]}"><td data-v="{e(p["paddle"])}"><strong>{e(p["paddle"])}</strong></td>'
+        f'<tr class="tier-{arm_tier(p["score"])[0]}"><td data-v="{e(p["paddle"])}">' + (f'<a href="{p["link"]}">{e(p["paddle"])}</a>' if p.get("link") else f'<strong>{e(p["paddle"])}</strong>') + '</td>'
         f'<td class="num arm-col" data-v="{p["score"]}"><span class="arm-pill">{p["score"]}</span></td>'
         f'<td class="num">{e(p["vs_ref"]["shock"])}</td><td>{e(p["vs_ref"]["buzz"])}</td><td>{e(p["vs_ref"]["twist"])}</td>'
         f'<td class="num">{e(p.get("specs", ""))}</td></tr>' for p in _sp)
@@ -1724,6 +1724,7 @@ _te_foam = sum(1 for x in XRAY if "foam" in x["tags"] or "epp" in x["tags"])
 def _te_name(p):
     if p.get("xray") and os.path.exists(os.path.join(OUT, "xray", p["xray"] + ".html")):
         return f'<a href="xray/{p["xray"]}.html">{e(p["paddle"])}</a>'
+    if p.get("link"): return f'<a href="{p["link"]}">{e(p["paddle"])}</a>'
     return f'<strong>{e(p["paddle"])}</strong>'
 
 

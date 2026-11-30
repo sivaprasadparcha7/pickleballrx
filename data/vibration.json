@@ -1,9 +1,9 @@
 {
-  "_how_to_edit": "Arm Lab (vibration test) data. Add a paddle to 'arm', 'elbow', 'offcenter' and/or 'stiffness', change 'updated', then run python3 build.py. Arm Score: higher = more arm-friendly, reference paddle = 100. Optional keys: photo (file in site/assets/paddles/product/), xray (slug in site/xray/), used, reference, second_tester (shows the 'Second tester' chip and the footnote in 'second_tester_note'), approx (stiffness value shown with ~). A paddle from a later session: set session (a key in 'sessions'), leave shock/buzz/fade/twist as null (shown as dashes) and add vs_ref {shock, buzz, twist} and specs; it then also appears in that session's table.",
+  "_how_to_edit": "Arm Lab (vibration test) data. Add a paddle to 'arm', 'elbow', 'offcenter' and/or 'stiffness', change 'updated', then run python3 build.py. Arm Score: higher = more arm-friendly, reference paddle = 100. Optional keys: link (page the name links to when there is no X-ray), photo (file in site/assets/paddles/product/), xray (slug in site/xray/), used, reference, second_tester (shows the 'Second tester' chip and the footnote in 'second_tester_note'), approx (stiffness value shown with ~). A paddle from a later session: set session (a key in 'sessions'), leave shock/buzz/fade/twist as null (shown as dashes) and add vs_ref {shock, buzz, twist} and specs; it then also appears in that session's table.",
   "updated": "Nov 30, 2026",
   "arm_tested": "Nov 21, 2026 (Franklin Dynasty Whip: Nov 23, second tester; † paddles: Nov 30, second session)",
   "reference": "Grit E2 CF (new)",
-  "headline": "The Evolv (6 months of use) and the RPM Jade are still the most arm-friendly; of the four paddles added on Nov 30, the Gearbox Pressure X v2.0 scored highest and the Gearbox Pressure X 8M Hybrid lowest.",
+  "headline": "The Evolv (6 months of use) and the RPM Jade are still the most arm-friendly; of the four paddles added on Nov 30, the Gearbox GBX Power V2 scored highest and the Gearbox Pressure X 8M Hybrid lowest.",
   "weights": [
     ["Shock to wrist", 45],
     ["Buzz at wrist", 25],
@@ -17,7 +17,7 @@
     {"paddle": "RPM Jade", "score": 133, "shock": 1.89, "buzz": 0.24, "fade": 9.4, "twist": 406, "photo": "rpm-jade.jpg", "xray": "rpm-jade"},
     {"paddle": "Evolv Origin", "score": 113, "shock": 1.7, "buzz": 0.6, "fade": 10.6, "twist": 352, "photo": "evolv-origin.jpg", "xray": "evolv-origin"},
     {"paddle": "Speedup Tide 14L (6 months of use)", "score": 110, "shock": 1.86, "buzz": 0.46, "fade": 13.1, "twist": 440, "used": true, "xray": "speedup-tide"},
-    {"paddle": "Gearbox Pressure X v2.0", "score": 105, "shock": null, "buzz": null, "fade": null, "twist": null, "session": "nov30", "vs_ref": {"shock": "−27%", "buzz": "more", "twist": "−41%"}, "specs": "8.0 oz / 118 / 6.3"},
+    {"paddle": "Gearbox GBX Power V2 (Pressure X v2.0)", "score": 105, "photo": "gearbox-gbx-power-v2.jpg", "link": "gearbox-pickleball.html#gbx-power-v2", "shock": null, "buzz": null, "fade": null, "twist": null, "session": "nov30", "vs_ref": {"shock": "−27%", "buzz": "more", "twist": "−41%"}, "specs": "8.0 oz / 118 / 6.3"},
     {"paddle": "Franklin Dynasty Whip", "score": 101, "shock": 1.88, "buzz": 0.81, "fade": 10.3, "twist": 327, "second_tester": true, "photo": "franklin-dynasty-whip-16mm.jpg", "xray": "franklin-dynasty-whip-16mm"},
     {"paddle": "Grit E2 CF (new, reference)", "score": 100, "shock": 2.15, "buzz": 0.58, "fade": 10.0, "twist": 427, "photo": "grit-e2-cf.jpg", "xray": "grit-e2-cf", "reference": true},
     {"paddle": "Engage Axiom", "score": 100, "shock": null, "buzz": null, "fade": null, "twist": null, "session": "nov30", "vs_ref": {"shock": "−16%", "buzz": "more", "twist": "−40%"}, "specs": "7.94 oz / 121 / 6.2"},
@@ -48,7 +48,7 @@
     {"paddle": "Gearbox Pressure X 8E Hybrid", "hz": 345, "tested": "Nov 30, 2026"},
     {"paddle": "RPM V2", "hz": 345, "tested": "Nov 20, 2026", "no_arm": true},
     {"paddle": "Gearbox Pressure X 8M Hybrid", "hz": 345, "tested": "Nov 20 and 30, 2026"},
-    {"paddle": "Gearbox Pressure X v2.0", "hz": 328, "approx": true, "tested": "Nov 30, 2026"},
+    {"paddle": "Gearbox GBX Power V2", "hz": 328, "approx": true, "tested": "Nov 30, 2026"},
     {"paddle": "Speedup Tide 14L (6 months of use)", "hz": 298, "tested": "Nov 20 and 21, 2026"}
   ],
   "grip_test": {
@@ -75,12 +75,12 @@
     "rows": [
       {"paddle": "Grit E2 CF (reference)", "score": 100, "vs_ref": null, "reference": true, "photo": "grit-e2-cf.jpg"},
       {"paddle": "Engage Axiom", "score": 94, "vs_ref": "+22%"},
-      {"paddle": "Gearbox Pressure X v2.0", "score": 90, "vs_ref": "+17%"},
+      {"paddle": "Gearbox GBX Power V2", "score": 90, "photo": "gearbox-gbx-power-v2.jpg", "vs_ref": "+17%"},
       {"paddle": "Evolv Origin", "score": 87, "vs_ref": "+25%", "photo": "evolv-origin.jpg"}
     ],
     "points": [
       ["The forearm absorbs most of the jolt", "Only about one-seventh of the shock measured at the wrist reaches the elbow. Buzz travels up much more completely."],
-      ["Wrist and elbow rankings differ", "The Gearbox Pressure X v2.0 was the gentlest at the wrist but average at the elbow. Caveat: the wrist test used forehand blocks and the elbow test backhand blocks, so part of the difference may be the shot. Next sessions record wrist and elbow on the same hits."],
+      ["Wrist and elbow rankings differ", "Of these four, the Gearbox GBX Power V2 sent the least shock to the wrist but was average at the elbow. Caveat: the wrist test used forehand blocks and the elbow test backhand blocks, so part of the difference may be the shot. Next sessions record wrist and elbow on the same hits."],
       ["What it is and isn't", "The Elbow Score measures how much impact and vibration reach the elbow. It's a comfort measure, not a medical claim that a paddle prevents or helps tennis elbow."]
     ]
   }
