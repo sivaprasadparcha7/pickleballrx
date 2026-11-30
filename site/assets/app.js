@@ -223,6 +223,9 @@
         var tb = t.tBodies[0], rows = Array.prototype.slice.call(tb.rows);
         rows.sort(function (a, b) {
           var x = a.cells[i].dataset.v || a.cells[i].textContent.trim(), y = b.cells[i].dataset.v || b.cells[i].textContent.trim();
+          // Dashes (no raw value for that session) always sort last.
+          var dx = /^[\u2013-]$/.test(x), dy = /^[\u2013-]$/.test(y);
+          if (dx || dy) return dx === dy ? 0 : (dx ? 1 : -1);
           var nx = parseFloat(x), ny = parseFloat(y);
           if (!isNaN(nx) && !isNaN(ny)) return (nx - ny) * dir;
           return x.localeCompare(y) * dir;
@@ -231,6 +234,36 @@
       });
     });
   });
+})();
+
+/* ---------- Arm Score page: Arm Score (wrist) / Elbow Score tabs ---------- */
+// Without JS both panels show one after the other; with JS they become two tabs.
+(function () {
+  var bar = document.querySelector('.arm-tabs');
+  if (!bar) return;
+  var tabs = Array.prototype.slice.call(bar.querySelectorAll('[data-tab]'));
+  var show = function (id) {
+    tabs.forEach(function (t) {
+      var on = t.getAttribute('data-tab') === id;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      var p = document.getElementById(t.getAttribute('data-tab'));
+      if (p) p.hidden = !on;
+    });
+  };
+  var fromHash = function () {
+    var id = location.hash.slice(1);
+    if (!id) return;
+    var el = document.getElementById(id);
+    tabs.forEach(function (t) {
+      var p = document.getElementById(t.getAttribute('data-tab'));
+      if (p && el && p.contains(el)) show(t.getAttribute('data-tab'));
+    });
+  };
+  bar.hidden = false;
+  show('wrist-score');
+  fromHash();
+  window.addEventListener('hashchange', fromHash);
+  tabs.forEach(function (t) { t.addEventListener('click', function () { show(t.getAttribute('data-tab')); }); });
 })();
 
 /* ---------- Deep links: page.html#paddle-id lands on that paddle ---------- */
