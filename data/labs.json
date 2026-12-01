@@ -121,7 +121,7 @@
    "surface": "Enduro MaXx Grit"
   },
   {
-   "name": "Franklin unreleased paddle",
+   "name": "Franklin Whip C45",
    "surface": "Carbon surface"
   },
   {
@@ -159,6 +159,18 @@
   {
    "name": "Diadem Edge BluCore",
    "surface": "Triaxial 3D 18K carbon"
+  },
+  {
+   "name": "Gearbox GBX Power",
+   "surface": "SpinLock grit"
+  },
+  {
+   "name": "Engage Axiom",
+   "surface": "Durable Grit Carbon Fiber"
+  },
+  {
+   "name": "Arronax KVL 005 (Starry)",
+   "surface": "Starry Grit"
   }
  ],
  "wear": [
@@ -216,6 +228,18 @@
   }
  ],
  "grit_notes": [
+  {
+   "paddle": "Arronax KVL 005 (Starry)",
+   "text": "Gold and amber hexagonal flakes plus small white grit particles over a tight plain carbon weave. \"Starry Grit\" is our name for the finish; Arronax doesn't publish one. Separate from the peel-ply KVL 005 (#37)."
+  },
+  {
+   "paddle": "Engage Axiom",
+   "text": "Durable Grit Carbon Fiber. A dense layer of multicolor grit (blue, teal, purple, pink and gold) covers a tight carbon weave, bonded on the tows and packed into the gaps between them."
+  },
+  {
+   "paddle": "Gearbox GBX Power",
+   "text": "SpinLock grit. Fine, sparkly grit is spread evenly over a tight plain carbon weave, on the tows and packed into the gaps between them."
+  },
   {
    "paddle": "Diadem Edge BluCore",
    "text": "Diadem lists the face as \"Triaxial Weave 3D 18K Carbon Fiber.\" Under the microscope, the tows sit in staggered, offset rows instead of a regular checkerboard, with a frosted texture and fine granules packed along the tow edges. It is textured carbon, not a separate grit layer, and the offset pattern is even across the face at the L lens."
