@@ -1294,6 +1294,10 @@ def gallery(items, min_w=300):
 GRID_IMG = f"all-{len(LABS['grit'])}-grit.jpg"  # rename the grid file when the collection grows
 collection_fig = card_fig(GRID_IMG, f"<strong>All {len(LABS['grit'])} paddles</strong> &middot; same 4K microscope, M lens &middot; tap to open full size", f"Grid of {len(LABS['grit'])} paddle faces under the microscope")
 new_gallery = gallery([
+    ("card-arronax-kvl-005-starry.jpg", "<strong>Arronax KVL 005 (Starry)</strong> &middot; Starry Grit, M lens", "Arronax KVL 005 Starry Grit surface under the microscope"),
+    ("card-engage-axiom.jpg", "<strong>Engage Axiom</strong> &middot; Durable Grit Carbon Fiber, M lens", "Engage Axiom Durable Grit surface under the microscope"),
+    ("card-gearbox-gbx-power.jpg", "<strong>Gearbox GBX Power</strong> &middot; SpinLock grit, M lens", "Gearbox GBX Power SpinLock grit under the microscope"),
+    ("card-gearbox-gbx-power-lm.jpg", "<strong>Gearbox GBX Power</strong> &middot; SpinLock grit, L and M lenses", "Gearbox GBX Power at the L and M lenses"),
     ("card-diadem-edge-blucore.jpg", "<strong>Diadem Edge BluCore</strong> &middot; Triaxial 3D 18K carbon, M lens", "Diadem Edge BluCore triaxial carbon surface under the microscope"),
     ("card-diadem-edge-blucore-lm.jpg", "<strong>Diadem Edge BluCore</strong> &middot; L and M lenses", "Diadem Edge BluCore at the L and M lenses"),
     ("card-arronax-boost-1.jpg", "<strong>Arronax Boost-1</strong> &middot; GritBite surface, M lens", "Arronax Boost-1 GritBite surface under the microscope"),
@@ -1305,6 +1309,19 @@ new_gallery = gallery([
     ("card-loco2-l.jpg", "<strong>Bread &amp; Butter LOCO 2</strong> &middot; Space Dust Grit, L lens", "Bread and Butter LOCO 2 at the L lens"),
     ("card-loco2-m.jpg", "<strong>Bread &amp; Butter LOCO 2</strong> &middot; Space Dust Grit, M lens", "Bread and Butter LOCO 2 at the M lens"),
 ], 260)
+starry_gallery = gallery([
+    ("ig-kvl005-starry-1.jpg", "Arronax KVL 005 (Starry) &middot; M lens", "Arronax KVL 005 Starry Grit, M lens"),
+    ("ig-kvl005-starry-2.jpg", "Gold hex flakes &middot; close-up", "Arronax KVL 005 gold hexagonal flakes, close-up"),
+    ("ig-kvl005-starry-3.jpg", "White grit particles &middot; close-up", "Arronax KVL 005 white grit particles, close-up"),
+    ("ig-kvl005-starry-4.jpg", "Starry Grit vs peel-ply KVL 005", "Two Arronax KVL 005 surfaces compared"),
+], 180)
+axiom_gallery = gallery([
+    ("ig-engage-axiom-1.jpg", "Engage Axiom &middot; L lens", "Engage Axiom face, L lens"),
+    ("ig-engage-axiom-2.jpg", "Engage Axiom &middot; L lens", "Engage Axiom grit over the whole face, L lens"),
+    ("ig-engage-axiom-3.jpg", "Engage Axiom &middot; M lens", "Engage Axiom multicolor crystals, M lens"),
+    ("ig-engage-axiom-4.jpg", "Engage Axiom &middot; M lens", "Engage Axiom grit on the weave, M lens"),
+    ("ig-engage-axiom-5.jpg", "Engage Axiom &middot; summary", "Engage Axiom summary card"),
+], 180)
 ig_gallery = gallery([
     ("ig-arronax-l-1.jpg", "Arronax Boost-1 &middot; L lens", "Arronax Boost-1 face, L lens"),
     ("ig-arronax-l-2.jpg", "Arronax Boost-1 &middot; L lens", "Arronax Boost-1 face, L lens"),
@@ -1350,6 +1367,8 @@ write("grit.html", page("Grit Lab: pickleball paddle grit under a microscope | P
   <h2>Newest additions</h2>
   <div class="tools">{note_cards}</div>
   {new_gallery}
+  {('<h3 style="margin-top:26px">Arronax KVL 005 (Starry), more angles</h3>' + starry_gallery) if starry_gallery else ""}
+  {('<h3 style="margin-top:26px">Engage Axiom, more angles</h3>' + axiom_gallery) if axiom_gallery else ""}
   {('<h3 style="margin-top:26px">Arronax Boost-1, more angles</h3>' + ig_gallery) if ig_gallery else ""}
 </section>
 <section>

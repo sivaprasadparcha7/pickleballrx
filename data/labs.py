@@ -1,4 +1,4 @@
-# Grit Lab and Spin Lab data, from Siva's summaries dated 2026-11-16.
+# Grit Lab and Spin Lab data, from Siva's summaries dated 2026-11-16 (Grit Lab collection updated 2026-11-30).
 # Edit here, then run: python3 data/labs.py && python3 build.py
 import json, os
 D = os.path.dirname(os.path.abspath(__file__))
@@ -34,7 +34,7 @@ GRIT = [
  ("Crush Covert", "Carbon Friction Surface"),
  ("CPX Hyper+", "Raw T700 carbon"),
  ("Dynasty Foam Legend", "Enduro MaXx Grit"),
- ("Franklin unreleased paddle", "Carbon surface"),
+ ("Franklin Whip C45", "Carbon surface"),
  ("Gearbox Pressure X 8E", "SpinLock silicon carbide"),
  ("Pickle Poppers Pop N Rush", "MagmaGrit"),
  ("Bread & Butter LOCO 2", "Space Dust Grit"),
@@ -44,6 +44,9 @@ GRIT = [
  ("RPM Friction Pro V2", "CarbonBite surface"),
  ("Li-Ning HyperPower 90C (14mm)", "Carbon fiber reinforced, micro-sanding finish"),
  ("Diadem Edge BluCore", "Triaxial 3D 18K carbon"),
+ ("Gearbox GBX Power", "SpinLock grit"),
+ ("Engage Axiom", "Durable Grit Carbon Fiber"),
+ ("Arronax KVL 005 (Starry)", "Starry Grit"),
 ]
 
 WEAR = [
@@ -64,6 +67,9 @@ COMPARE = [
 ]
 
 GRIT_NOTES = [
+ ("Arronax KVL 005 (Starry)", "Gold and amber hexagonal flakes plus small white grit particles over a tight plain carbon weave. \"Starry Grit\" is our name for the finish; Arronax doesn't publish one. Separate from the peel-ply KVL 005 (#37)."),
+ ("Engage Axiom", "Durable Grit Carbon Fiber. A dense layer of multicolor grit (blue, teal, purple, pink and gold) covers a tight carbon weave, bonded on the tows and packed into the gaps between them."),
+ ("Gearbox GBX Power", "SpinLock grit. Fine, sparkly grit is spread evenly over a tight plain carbon weave, on the tows and packed into the gaps between them."),
  ("Diadem Edge BluCore", "Diadem lists the face as \"Triaxial Weave 3D 18K Carbon Fiber.\" Under the microscope, the tows sit in staggered, offset rows instead of a regular checkerboard, with a frosted texture and fine granules packed along the tow edges. It is textured carbon, not a separate grit layer, and the offset pattern is even across the face at the L lens."),
  ("Arronax Boost-1", "Green hexagonal flakes set into a frosted T700 carbon weave, with fine raised grit points between them. Arronax calls it a GRITBITE surface on the BOOST-1 QuickSand but doesn't say what GritBite is made of. The hex flakes look decorative; the weave texture and raised grit appear to do the gripping. That's a visual read and hasn't been spin-tested."),
  ("Volair CMD", "Volair licensed 11SIX24's HexGrit. Under matched light, a brand-new CMD shows the same kind of glassy, beaded layer with fine sparkle as the 11SIX24 HexGrit. The weave looked slightly crisper under the Volair's layer, which could be focus or the spot photographed."),
