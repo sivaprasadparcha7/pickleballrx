@@ -94,6 +94,7 @@ LINKS = {  # X-ray slug -> (grit collection name, spin table name)
     "vanwin-alpha-control": ("VANWIN Alpha Control", None), "proton-project-coyote": ("Proton Project Coyote", None), "spartus-spitfire": ("Spartus Spitfire", "Spartus Spitfire"),
     "arronax-boost-1": ("Arronax Boost-1", "Arronax Boost"), "selkirk-labs-project-boomstik": ("Selkirk LABS Project Boomstik", None),
     "speedup-tide": ("Speed Up Tide", "Speed Up Tide"), "vanwin-alpha-power": ("VANWIN Alpha Power", None), "mehau-e4": ("Mehau E4", None),
+    "gearbox-gbx-power-v2": ("Gearbox GBX Power", None),
 }
 
 
@@ -383,7 +384,7 @@ import re as _re
 _slug = lambda t: _re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
 # (brand, model, X-ray slug, spin table name, grit collection name, spec card id, note)
 LEADERBOARD = [
-    ("Gearbox", "GBX Power V2", None, None, None, "gearbox-gbx-power", ""),
+    ("Gearbox", "GBX Power V2", "gearbox-gbx-power-v2", None, "Gearbox GBX Power", "gearbox-gbx-power", ""),
     ("Gearbox", "Pressure X 8E", "gearbox-pressure-x-8e", "Gearbox Pressure XE", "Gearbox Pressure X 8E", "gearbox-8e", ""),
     ("Luzz", "Cannon XPP", "luzz-cannon-xpp", "Luzz Cannon XPP", "Luzz Cannon XPP M1", "luzz-cannon", ""),
     ("Bread & Butter", "Loco 2 Elongated", "bread-butter-loco-2", "Bread & Butter Loco 2 Elongated", "Bread & Butter LOCO 2", "bnb-loco", ""),
@@ -472,8 +473,8 @@ UPCOMING = [
     dict(brand="Gearbox", name="GBX Power V2", status="Coming soon", anchor="gbx-power-v2",
          when="Flat Top, 16 mm &middot; $149.99 &middot; code PBRX saves 10% ($15)",
          photos=[("assets/news/gearbox-gbx-power-v2.jpg", "Gearbox GBX Power V2, coming soon")], square=True,
-         text="The new GBX Power from Gearbox, now in the top spot on our Leader Board. It's a Flat Top 16 mm paddle for $149.99, and code PBRX takes $15 off. Siva's verdict: best Gen 3 of the year, five stars. Order it at gearboxsports.com. In our Spec Lab it measured swing weight 118, twist weight 6.30 and 8.00 oz. X-rays, microscope scans and spin tests are next.",
-         links=[("Gearbox spotlight", "gearbox-pickleball.html#gbx-power-v2"), ("Measured specs", "specs.html#gearbox-gbx-power"), ("Order at Gearbox", "https://gearboxsports.com/"), ("X-ray: Pressure X 8E", "xray/gearbox-pressure-x-8e.html")],
+         text="The new GBX Power from Gearbox, now in the top spot on our Leader Board. It's a Flat Top 16 mm paddle for $149.99, and code PBRX takes $15 off. Siva's verdict: best Gen 3 of the year, five stars. Order it at gearboxsports.com. In our Spec Lab it measured swing weight 118, twist weight 6.30 and 8.00 oz. The X-ray shows a PP honeycomb core inside a two-zone foam ring. Spin tests are next.",
+         links=[("Gearbox spotlight", "gearbox-pickleball.html#gbx-power-v2"), ("Measured specs", "specs.html#gearbox-gbx-power"), ("Order at Gearbox", "https://gearboxsports.com/"), ("X-ray: GBX Power V2", "xray/gearbox-gbx-power-v2.html")],
          sources=[("Gearbox", "https://gearboxsports.com/")]),
     dict(brand="Proton", name="Series One: Project Bluejay and Project Cardinal", status="Pre-order",
          when="Elongated, 15 mm &middot; $295 pre-order price",
@@ -1048,7 +1049,7 @@ SPEC_LINKS = {  # spec card id -> (X-ray slug, spin table name, grit collection 
     "pop-n-rush": ("pickle-poppers-pop-n-rush", "Pop N Rush", "Pickle Poppers Pop N Rush"),
     "bnb-loco": ("bread-butter-loco-2", "Bread & Butter Loco 2 Elongated", "Bread & Butter LOCO 2"),
     "arronax-boost-1": ("arronax-boost-1", "Arronax Boost", "Arronax Boost-1"),
-    "gearbox-gbx-power": (None, None, None),
+    "gearbox-gbx-power": ("gearbox-gbx-power-v2", None, "Gearbox GBX Power"),
     "franklin-whip": ("franklin-dynasty-whip-16mm", None, None),
     "engage-axiom": (None, None, None),
 }
@@ -2130,7 +2131,7 @@ write("gearbox-pickleball.html", page("Gearbox Pickleball: brand spotlight | Pic
       <p style="margin:10px 0 0"><strong>Measured in our <a href="specs.html#gearbox-gbx-power">Spec Lab</a>:</strong> swing weight 118, twist weight 6.30, static weight 8.00 oz.</p>
       {code_box("Gearbox")}
       <div class="btn-row"><a class="btn yellow" href="{GEARBOX_SHOP}" rel="sponsored noopener" target="_blank">Order at gearboxsports.com</a></div>
-      <p class="muted" style="font-size:.88rem;margin-top:12px">Next it goes through the same lab as the Pressure X 8E: X-ray, 4K microscope and the 960 fps spin rig. Results will show up here.</p>
+      <p class="muted" style="font-size:.88rem;margin-top:12px">It has been through our X-ray and 4K microscope (<a href="xray/gearbox-gbx-power-v2.html">X-ray</a>, <a href="grit.html#gearbox-gbx-power">SpinLock grit</a>). The 960 fps spin rig is next.</p>
     </div>
   </div>
 </section>
@@ -2143,6 +2144,7 @@ write("gearbox-pickleball.html", page("Gearbox Pickleball: brand spotlight | Pic
 <section style="padding-top:0">
   <h2>The paddles we've tested</h2>
   <div class="spot-grid">
+    {_gb_card("GBX Power V2", "assets/paddles/product/gearbox-gbx-power-v2.jpg", "gearbox-gbx-power-v2", None, "", "gearbox-gbx-power", "Number 1 on our Leader Board.")}
     {_gb_card("Pressure X 8E", "assets/paddles/product/gearbox-pressure-x-8e.jpg", "gearbox-pressure-x-8e", _gb_e, "gearbox-pressure-xe", "gearbox-pressure-x-8e", "Number 2 on our Leader Board, behind the GBX Power V2.")}
     {_gb_card("Pressure X 8M", "assets/paddles/product/gearbox-pressure-xm.jpg", "gearbox-pressure-xm", _gb_m, "gearbox-pressure-x-m", "", "The MPP-foam sibling of the 8E.")}
   </div>

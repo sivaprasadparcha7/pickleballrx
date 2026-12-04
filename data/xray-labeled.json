@@ -3978,5 +3978,99 @@
    ]
   ],
   "specs_sources": "Specs: Reload and the PPA Tour paddle lab. Labels interpret the X-ray, not a cutaway."
+ },
+ {
+  "paddle": "GEARBOX GBX POWER V2",
+  "file": "gearbox-power-v2-labeled.png",
+  "core": "PP honeycomb + foam (EVA + expanding foam, PPA)",
+  "cell_size": "≈ 8.2 mm (measured)",
+  "perimeter_ring": "≈ 20.5 mm two-zone foam ring (±1)",
+  "thickness": "16 mm",
+  "face": "Toray carbon fiber, peel ply (SpinLock)",
+  "weight": "7.96 oz (measured, Matt's), 8.0 oz",
+  "size": "16.4 x 7.6 in (measured), 16 mm",
+  "source_file": "gearbox-power-v2-labeled.png",
+  "specs": [
+   [
+    "Core type",
+    "PP honeycomb + foam (EVA + expanding foam, PPA)"
+   ],
+   [
+    "Cell size",
+    "≈ 8.2 mm (measured)"
+   ],
+   [
+    "Perimeter",
+    "≈ 20.5 mm two-zone foam ring (±1)"
+   ],
+   [
+    "Face",
+    "Toray carbon fiber, peel ply (SpinLock)"
+   ],
+   [
+    "Weight",
+    "7.96 oz (measured, Matt's), 8.0 oz"
+   ],
+   [
+    "Size",
+    "16.4 x 7.6 in (measured), 16 mm"
+   ],
+   [
+    "Shape",
+    "Flat Top (Gearbox)"
+   ],
+   [
+    "Handle",
+    "5.5 in, grip 4.1 in"
+   ]
+  ],
+  "specs_sources": "Sources: Matt's Pickleball, PPA Tour Paddle Lab, Pickleball Central. Size measured by Pickleball RX. Gearbox sells the V2 as a Flat Top; the image header's \"Elongated (assumed)\" was a guess. Labels interpret the X-ray, not a cutaway."
+ },
+ {
+  "paddle": "SLAPP SHO-X HYBRID",
+  "file": "slapp-sho-x-hybrid-labeled.png",
+  "core": "EPP foam, X-Core quad foam (all-foam, Gen 4)",
+  "cell_size": "n/a, no honeycomb",
+  "perimeter_ring": "≈ 15.5 mm two-zone ring (±1)",
+  "thickness": "16 mm",
+  "face": "3K raw carbon fiber",
+  "weight": "7.6–7.9 oz",
+  "size": "16.25 x 7.70 in, 16 mm",
+  "source_file": "slapp-sho-x-hybrid-labeled.png",
+  "specs": [
+   [
+    "Core type",
+    "EPP foam, X-Core quad foam (all-foam, Gen 4)"
+   ],
+   [
+    "Cell size",
+    "n/a, no honeycomb"
+   ],
+   [
+    "Perimeter",
+    "≈ 15.5 mm two-zone ring (±1)"
+   ],
+   [
+    "Face",
+    "3K raw carbon fiber"
+   ],
+   [
+    "Weight",
+    "7.6–7.9 oz"
+   ],
+   [
+    "Size",
+    "16.25 x 7.70 in, 16 mm"
+   ],
+   [
+    "Shape",
+    "Hybrid (patented SHO shape)"
+   ],
+   [
+    "Handle",
+    "5.5 in grip, 4.25 in circumference"
+   ]
+  ],
+  "specs_sources": "Sources: slapplife.com (SHO-X Hybrid). Scale from 7.70 in width. Strip and staple roles inferred. Labels interpret the X-ray, not a cutaway."
  }
 ]
