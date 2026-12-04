@@ -94,7 +94,7 @@ LINKS = {  # X-ray slug -> (grit collection name, spin table name)
     "vanwin-alpha-control": ("VANWIN Alpha Control", None), "proton-project-coyote": ("Proton Project Coyote", None), "spartus-spitfire": ("Spartus Spitfire", "Spartus Spitfire"),
     "arronax-boost-1": ("Arronax Boost-1", "Arronax Boost"), "selkirk-labs-project-boomstik": ("Selkirk LABS Project Boomstik", None),
     "speedup-tide": ("Speed Up Tide", "Speed Up Tide"), "vanwin-alpha-power": ("VANWIN Alpha Power", None), "mehau-e4": ("Mehau E4", None),
-    "gearbox-gbx-power-v2": ("Gearbox GBX Power", None),
+    "gearbox-gbx-power-v2": ("Gearbox GBX Power", None), "slapp-sho-x-hybrid": ("Slapp Sho", None),
 }
 
 
@@ -1297,7 +1297,7 @@ collection_fig = card_fig(GRID_IMG, f"<strong>All {len(LABS['grit'])} paddles</s
 new_gallery = gallery([
     ("card-slapp-sho.jpg", "<strong>Slapp Sho</strong> &middot; 3K woven carbon fiber, M lens", "Slapp Sho 3K carbon weave under the microscope"),
     ("card-gearbox-gbx-power-v1.jpg", "<strong>Gearbox GBX Power V1 (Gen 3)</strong> &middot; T700 carbon, L lens", "Gearbox GBX Power V1 T700 carbon weave under the microscope"),
-    ("card-arronax-kvl-005-starry.jpg", "<strong>Arronax KVL 005 (Starry)</strong> &middot; Starry Grit, M lens", "Arronax KVL 005 Starry Grit surface under the microscope"),
+    ("card-arronax-kvl-005-starry.jpg", "<strong>Arronax KVL 005 Starry Series</strong> &middot; GritBite coating, M lens", "Arronax KVL 005 Starry Series GritBite surface under the microscope"),
     ("card-engage-axiom.jpg", "<strong>Engage Axiom</strong> &middot; Durable Grit Carbon Fiber, M lens", "Engage Axiom Durable Grit surface under the microscope"),
     ("card-gearbox-gbx-power.jpg", "<strong>Gearbox GBX Power</strong> &middot; SpinLock grit, M lens", "Gearbox GBX Power SpinLock grit under the microscope"),
     ("card-gearbox-gbx-power-lm.jpg", "<strong>Gearbox GBX Power</strong> &middot; SpinLock grit, L and M lenses", "Gearbox GBX Power at the L and M lenses"),
@@ -1313,10 +1313,10 @@ new_gallery = gallery([
     ("card-loco2-m.jpg", "<strong>Bread &amp; Butter LOCO 2</strong> &middot; Space Dust Grit, M lens", "Bread and Butter LOCO 2 at the M lens"),
 ], 260)
 starry_gallery = gallery([
-    ("ig-kvl005-starry-1.jpg", "Arronax KVL 005 (Starry) &middot; M lens", "Arronax KVL 005 Starry Grit, M lens"),
+    ("ig-kvl005-starry-1.jpg", "Arronax KVL 005 Starry Series &middot; M lens", "Arronax KVL 005 Starry Series GritBite coating, M lens"),
     ("ig-kvl005-starry-2.jpg", "Gold hex flakes &middot; close-up", "Arronax KVL 005 gold hexagonal flakes, close-up"),
     ("ig-kvl005-starry-3.jpg", "White grit particles &middot; close-up", "Arronax KVL 005 white grit particles, close-up"),
-    ("ig-kvl005-starry-4.jpg", "Starry Grit vs peel-ply KVL 005", "Two Arronax KVL 005 surfaces compared"),
+    ("ig-kvl005-starry-4.jpg", "Starry Series (GritBite) vs peel-ply KVL 005", "Two Arronax KVL 005 surfaces compared"),
 ], 180)
 axiom_gallery = gallery([
     ("ig-engage-axiom-1.jpg", "Engage Axiom &middot; L lens", "Engage Axiom face, L lens"),
@@ -1370,7 +1370,7 @@ write("grit.html", page("Grit Lab: pickleball paddle grit under a microscope | P
   <h2>Newest additions</h2>
   <div class="tools">{note_cards}</div>
   {new_gallery}
-  {('<h3 style="margin-top:26px">Arronax KVL 005 (Starry), more angles</h3>' + starry_gallery) if starry_gallery else ""}
+  {('<h3 style="margin-top:26px">Arronax KVL 005 Starry Series, more angles</h3>' + starry_gallery) if starry_gallery else ""}
   {('<h3 style="margin-top:26px">Engage Axiom, more angles</h3>' + axiom_gallery) if axiom_gallery else ""}
   {('<h3 style="margin-top:26px">Arronax Boost-1, more angles</h3>' + ig_gallery) if ig_gallery else ""}
 </section>

@@ -46,7 +46,7 @@ GRIT = [
  ("Diadem Edge BluCore", "Triaxial 3D 18K carbon"),
  ("Gearbox GBX Power", "SpinLock grit"),
  ("Engage Axiom", "Durable Grit Carbon Fiber"),
- ("Arronax KVL 005 (Starry)", "Starry Grit"),
+ ("Arronax KVL 005 Starry Series", "GritBite coating"),
  ("RPM Q2 (16mm)", "CarbonBite surface"),
  ("Gearbox GBX Power V1 (Gen 3)", "T700 + unidirectional carbon"),
  ("Slapp Sho", "3K woven carbon fiber"),
@@ -72,7 +72,7 @@ COMPARE = [
 GRIT_NOTES = [
  ("Slapp Sho", "3K woven carbon fiber. A 3K plain weave with a matte, frosted finish on the tows. The texture comes from the raw carbon weave itself, with no added grit."),
  ("Gearbox GBX Power V1 (Gen 3)", "T700 carbon plus unidirectional carbon fiber. The woven T700 face is a tight, regular plain weave with a glossy finish, and the texture comes from the carbon weave itself. This is the first-generation Gen 3 GBX Power, not the V2 (#41)."),
- ("Arronax KVL 005 (Starry)", "Gold and amber hexagonal flakes plus small white grit particles over a tight plain carbon weave. \"Starry Grit\" is our name for the finish; Arronax doesn't publish one. Separate from the peel-ply KVL 005 (#37)."),
+ ("Arronax KVL 005 Starry Series", "GritBite coating. Gold and amber hexagonal flakes plus small white grit particles over a tight plain carbon weave. Separate from the peel-ply KVL 005 (#37)."),
  ("Engage Axiom", "Durable Grit Carbon Fiber. A dense layer of multicolor grit (blue, teal, purple, pink and gold) covers a tight carbon weave, bonded on the tows and packed into the gaps between them."),
  ("Gearbox GBX Power", "SpinLock grit. Fine, sparkly grit is spread evenly over a tight plain carbon weave, on the tows and packed into the gaps between them."),
  ("Diadem Edge BluCore", "Diadem lists the face as \"Triaxial Weave 3D 18K Carbon Fiber.\" Under the microscope, the tows sit in staggered, offset rows instead of a regular checkerboard, with a frosted texture and fine granules packed along the tow edges. It is textured carbon, not a separate grit layer, and the offset pattern is even across the face at the L lens."),
