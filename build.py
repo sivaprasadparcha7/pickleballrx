@@ -87,13 +87,14 @@ LINKS = {  # X-ray slug -> (grit collection name, spin table name)
     "grit-e2-cf": (None, "Grit E2CF"), "holbrook-fuze": ("Holbrook Fuze VantaGrit", "Holbrook Fuze"),
     "honolulu-j6cr": ("Honolulu J6CR", "Honolulu J6CR"), "luzz-inferno-2": ("Luzz Inferno2", None),
     "pickle-poppers-pop-n-treasure": ("Pickle Poppers Pop n Treasure", None), "pickle-poppers-pop-n-rush": ("Pickle Poppers Pop N Rush", "Pop N Rush"),
-    "pact-teflon": ("PACT Teflon Evolve", None), "rpm-jade": ("RPM Jade", "RPM Jade"), "mark-unmarked-2026": ("MARK unMARKed 2026", "Mark Unmarked 2026"),
+    "pact-teflon": ("PACT Teflon Evolve", None), "rpm-jade": ("RPM Jade", "RPM Jade"), "rpm-q2": ("RPM Q2 (16mm)", None), "mark-unmarked-2026": ("MARK unMARKed 2026", "Mark Unmarked 2026"),
     "zcebra-gazelle": ("Zcebra Gazelle", "Zcebra Gazelle"),
     "luzz-cannon-xpp": ("Luzz Cannon XPP M1", "Luzz Cannon XPP"), "luzz-glider-2026": ("Luzz Glider 2026", None),
     "mehau-e5": ("Mehau E5", None), "mehau-s5": ("Mehau S5", None), "sypik-triton-5": ("Sypik Triton 5", None),
     "vanwin-alpha-control": ("VANWIN Alpha Control", None), "proton-project-coyote": ("Proton Project Coyote", None), "spartus-spitfire": ("Spartus Spitfire", "Spartus Spitfire"),
     "arronax-boost-1": ("Arronax Boost-1", "Arronax Boost"), "selkirk-labs-project-boomstik": ("Selkirk LABS Project Boomstik", None),
     "speedup-tide": ("Speed Up Tide", "Speed Up Tide"), "vanwin-alpha-power": ("VANWIN Alpha Power", None), "mehau-e4": ("Mehau E4", None),
+    "gearbox-gbx-power-v2": ("Gearbox GBX Power", None), "slapp-sho-x-hybrid": ("Slapp Sho", None),
 }
 
 
@@ -383,7 +384,7 @@ import re as _re
 _slug = lambda t: _re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
 # (brand, model, X-ray slug, spin table name, grit collection name, spec card id, note)
 LEADERBOARD = [
-    ("Gearbox", "GBX Power V2", None, None, None, "gearbox-gbx-power", ""),
+    ("Gearbox", "GBX Power V2", "gearbox-gbx-power-v2", None, "Gearbox GBX Power", "gearbox-gbx-power", ""),
     ("Gearbox", "Pressure X 8E", "gearbox-pressure-x-8e", "Gearbox Pressure XE", "Gearbox Pressure X 8E", "gearbox-8e", ""),
     ("Luzz", "Cannon XPP", "luzz-cannon-xpp", "Luzz Cannon XPP", "Luzz Cannon XPP M1", "luzz-cannon", ""),
     ("Bread & Butter", "Loco 2 Elongated", "bread-butter-loco-2", "Bread & Butter Loco 2 Elongated", "Bread & Butter LOCO 2", "bnb-loco", ""),
@@ -472,8 +473,8 @@ UPCOMING = [
     dict(brand="Gearbox", name="GBX Power V2", status="Coming soon", anchor="gbx-power-v2",
          when="Flat Top, 16 mm &middot; $149.99 &middot; code PBRX saves 10% ($15)",
          photos=[("assets/news/gearbox-gbx-power-v2.jpg", "Gearbox GBX Power V2, coming soon")], square=True,
-         text="The new GBX Power from Gearbox, now in the top spot on our Leader Board. It's a Flat Top 16 mm paddle for $149.99, and code PBRX takes $15 off. Siva's verdict: best Gen 3 of the year, five stars. Order it at gearboxsports.com. In our Spec Lab it measured swing weight 118, twist weight 6.30 and 8.00 oz. X-rays, microscope scans and spin tests are next.",
-         links=[("Gearbox spotlight", "gearbox-pickleball.html#gbx-power-v2"), ("Measured specs", "specs.html#gearbox-gbx-power"), ("Order at Gearbox", "https://gearboxsports.com/"), ("X-ray: Pressure X 8E", "xray/gearbox-pressure-x-8e.html")],
+         text="The new GBX Power from Gearbox, now in the top spot on our Leader Board. It's a Flat Top 16 mm paddle for $149.99, and code PBRX takes $15 off. Siva's verdict: best Gen 3 of the year, five stars. Order it at gearboxsports.com. In our Spec Lab it measured swing weight 118, twist weight 6.30 and 8.00 oz. The X-ray shows a PP honeycomb core inside a two-zone foam ring. Spin tests are next.",
+         links=[("Gearbox spotlight", "gearbox-pickleball.html#gbx-power-v2"), ("Measured specs", "specs.html#gearbox-gbx-power"), ("Order at Gearbox", "https://gearboxsports.com/"), ("X-ray: GBX Power V2", "xray/gearbox-gbx-power-v2.html")],
          sources=[("Gearbox", "https://gearboxsports.com/")]),
     dict(brand="Proton", name="Series One: Project Bluejay and Project Cardinal", status="Pre-order",
          when="Elongated, 15 mm &middot; $295 pre-order price",
@@ -1048,7 +1049,7 @@ SPEC_LINKS = {  # spec card id -> (X-ray slug, spin table name, grit collection 
     "pop-n-rush": ("pickle-poppers-pop-n-rush", "Pop N Rush", "Pickle Poppers Pop N Rush"),
     "bnb-loco": ("bread-butter-loco-2", "Bread & Butter Loco 2 Elongated", "Bread & Butter LOCO 2"),
     "arronax-boost-1": ("arronax-boost-1", "Arronax Boost", "Arronax Boost-1"),
-    "gearbox-gbx-power": (None, None, None),
+    "gearbox-gbx-power": ("gearbox-gbx-power-v2", None, "Gearbox GBX Power"),
     "franklin-whip": ("franklin-dynasty-whip-16mm", None, None),
     "engage-axiom": (None, None, None),
 }
@@ -1294,7 +1295,9 @@ def gallery(items, min_w=300):
 GRID_IMG = f"all-{len(LABS['grit'])}-grit.jpg"  # rename the grid file when the collection grows
 collection_fig = card_fig(GRID_IMG, f"<strong>All {len(LABS['grit'])} paddles</strong> &middot; same 4K microscope, M lens &middot; tap to open full size", f"Grid of {len(LABS['grit'])} paddle faces under the microscope")
 new_gallery = gallery([
-    ("card-arronax-kvl-005-starry.jpg", "<strong>Arronax KVL 005 (Starry)</strong> &middot; Starry Grit, M lens", "Arronax KVL 005 Starry Grit surface under the microscope"),
+    ("card-slapp-sho.jpg", "<strong>Slapp Sho</strong> &middot; 3K woven carbon fiber, M lens", "Slapp Sho 3K carbon weave under the microscope"),
+    ("card-gearbox-gbx-power-v1.jpg", "<strong>Gearbox GBX Power V1 (Gen 3)</strong> &middot; T700 carbon, L lens", "Gearbox GBX Power V1 T700 carbon weave under the microscope"),
+    ("card-arronax-kvl-005-starry.jpg", "<strong>Arronax KVL 005 Starry Series</strong> &middot; GritBite coating, M lens", "Arronax KVL 005 Starry Series GritBite surface under the microscope"),
     ("card-engage-axiom.jpg", "<strong>Engage Axiom</strong> &middot; Durable Grit Carbon Fiber, M lens", "Engage Axiom Durable Grit surface under the microscope"),
     ("card-gearbox-gbx-power.jpg", "<strong>Gearbox GBX Power</strong> &middot; SpinLock grit, M lens", "Gearbox GBX Power SpinLock grit under the microscope"),
     ("card-gearbox-gbx-power-lm.jpg", "<strong>Gearbox GBX Power</strong> &middot; SpinLock grit, L and M lenses", "Gearbox GBX Power at the L and M lenses"),
@@ -1310,10 +1313,10 @@ new_gallery = gallery([
     ("card-loco2-m.jpg", "<strong>Bread &amp; Butter LOCO 2</strong> &middot; Space Dust Grit, M lens", "Bread and Butter LOCO 2 at the M lens"),
 ], 260)
 starry_gallery = gallery([
-    ("ig-kvl005-starry-1.jpg", "Arronax KVL 005 (Starry) &middot; M lens", "Arronax KVL 005 Starry Grit, M lens"),
+    ("ig-kvl005-starry-1.jpg", "Arronax KVL 005 Starry Series &middot; M lens", "Arronax KVL 005 Starry Series GritBite coating, M lens"),
     ("ig-kvl005-starry-2.jpg", "Gold hex flakes &middot; close-up", "Arronax KVL 005 gold hexagonal flakes, close-up"),
     ("ig-kvl005-starry-3.jpg", "White grit particles &middot; close-up", "Arronax KVL 005 white grit particles, close-up"),
-    ("ig-kvl005-starry-4.jpg", "Starry Grit vs peel-ply KVL 005", "Two Arronax KVL 005 surfaces compared"),
+    ("ig-kvl005-starry-4.jpg", "Starry Series (GritBite) vs peel-ply KVL 005", "Two Arronax KVL 005 surfaces compared"),
 ], 180)
 axiom_gallery = gallery([
     ("ig-engage-axiom-1.jpg", "Engage Axiom &middot; L lens", "Engage Axiom face, L lens"),
@@ -1367,7 +1370,7 @@ write("grit.html", page("Grit Lab: pickleball paddle grit under a microscope | P
   <h2>Newest additions</h2>
   <div class="tools">{note_cards}</div>
   {new_gallery}
-  {('<h3 style="margin-top:26px">Arronax KVL 005 (Starry), more angles</h3>' + starry_gallery) if starry_gallery else ""}
+  {('<h3 style="margin-top:26px">Arronax KVL 005 Starry Series, more angles</h3>' + starry_gallery) if starry_gallery else ""}
   {('<h3 style="margin-top:26px">Engage Axiom, more angles</h3>' + axiom_gallery) if axiom_gallery else ""}
   {('<h3 style="margin-top:26px">Arronax Boost-1, more angles</h3>' + ig_gallery) if ig_gallery else ""}
 </section>
@@ -2130,7 +2133,7 @@ write("gearbox-pickleball.html", page("Gearbox Pickleball: brand spotlight | Pic
       <p style="margin:10px 0 0"><strong>Measured in our <a href="specs.html#gearbox-gbx-power">Spec Lab</a>:</strong> swing weight 118, twist weight 6.30, static weight 8.00 oz.</p>
       {code_box("Gearbox")}
       <div class="btn-row"><a class="btn yellow" href="{GEARBOX_SHOP}" rel="sponsored noopener" target="_blank">Order at gearboxsports.com</a></div>
-      <p class="muted" style="font-size:.88rem;margin-top:12px">Next it goes through the same lab as the Pressure X 8E: X-ray, 4K microscope and the 960 fps spin rig. Results will show up here.</p>
+      <p class="muted" style="font-size:.88rem;margin-top:12px">It has been through our X-ray and 4K microscope (<a href="xray/gearbox-gbx-power-v2.html">X-ray</a>, <a href="grit.html#gearbox-gbx-power">SpinLock grit</a>). The 960 fps spin rig is next.</p>
     </div>
   </div>
 </section>
@@ -2143,6 +2146,7 @@ write("gearbox-pickleball.html", page("Gearbox Pickleball: brand spotlight | Pic
 <section style="padding-top:0">
   <h2>The paddles we've tested</h2>
   <div class="spot-grid">
+    {_gb_card("GBX Power V2", "assets/paddles/product/gearbox-gbx-power-v2.jpg", "gearbox-gbx-power-v2", None, "", "gearbox-gbx-power", "Number 1 on our Leader Board.")}
     {_gb_card("Pressure X 8E", "assets/paddles/product/gearbox-pressure-x-8e.jpg", "gearbox-pressure-x-8e", _gb_e, "gearbox-pressure-xe", "gearbox-pressure-x-8e", "Number 2 on our Leader Board, behind the GBX Power V2.")}
     {_gb_card("Pressure X 8M", "assets/paddles/product/gearbox-pressure-xm.jpg", "gearbox-pressure-xm", _gb_m, "gearbox-pressure-x-m", "", "The MPP-foam sibling of the 8E.")}
   </div>

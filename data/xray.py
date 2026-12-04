@@ -92,6 +92,8 @@ NAMES = {
  "arronax-boost-1-luminous": ("arronax-boost-1-luminous", "Arronax Boost-1 Luminous", "Arronax"),
  "rpm-v2-ella-oh-14mm": ("rpm-v2-ella-oh-14mm", "RPM V2 Ella Oh 14mm (Friction Pro V2)", "RPM"),
  "volair-cmd-hybrid": ("volair-cmd-hybrid", "Volair CMD Hybrid 16mm", "Volair"),
+ "gearbox-power-v2": ("gearbox-gbx-power-v2", "Gearbox GBX Power V2", "Gearbox"),
+ "slapp-sho-x-hybrid": ("slapp-sho-x-hybrid", "Slapp SHO-X Hybrid", "Slapp"),
 }
 
 REELS = {
