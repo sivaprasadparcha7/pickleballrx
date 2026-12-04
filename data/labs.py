@@ -1,4 +1,4 @@
-# Grit Lab and Spin Lab data, from Siva's summaries dated 2026-11-16 (Grit Lab collection updated 2026-11-30).
+# Grit Lab and Spin Lab data, from Siva's summaries dated 2026-11-16 (Grit Lab collection updated 2026-12-04).
 # Edit here, then run: python3 data/labs.py && python3 build.py
 import json, os
 D = os.path.dirname(os.path.abspath(__file__))
@@ -47,6 +47,9 @@ GRIT = [
  ("Gearbox GBX Power", "SpinLock grit"),
  ("Engage Axiom", "Durable Grit Carbon Fiber"),
  ("Arronax KVL 005 (Starry)", "Starry Grit"),
+ ("RPM Q2 (16mm)", "CarbonBite surface"),
+ ("Gearbox GBX Power V1 (Gen 3)", "T700 + unidirectional carbon"),
+ ("Slapp Sho", "3K woven carbon fiber"),
 ]
 
 WEAR = [
@@ -67,6 +70,8 @@ COMPARE = [
 ]
 
 GRIT_NOTES = [
+ ("Slapp Sho", "3K woven carbon fiber. A 3K plain weave with a matte, frosted finish on the tows. The texture comes from the raw carbon weave itself, with no added grit."),
+ ("Gearbox GBX Power V1 (Gen 3)", "T700 carbon plus unidirectional carbon fiber. The woven T700 face is a tight, regular plain weave with a glossy finish, and the texture comes from the carbon weave itself. This is the first-generation Gen 3 GBX Power, not the V2 (#41)."),
  ("Arronax KVL 005 (Starry)", "Gold and amber hexagonal flakes plus small white grit particles over a tight plain carbon weave. \"Starry Grit\" is our name for the finish; Arronax doesn't publish one. Separate from the peel-ply KVL 005 (#37)."),
  ("Engage Axiom", "Durable Grit Carbon Fiber. A dense layer of multicolor grit (blue, teal, purple, pink and gold) covers a tight carbon weave, bonded on the tows and packed into the gaps between them."),
  ("Gearbox GBX Power", "SpinLock grit. Fine, sparkly grit is spread evenly over a tight plain carbon weave, on the tows and packed into the gaps between them."),

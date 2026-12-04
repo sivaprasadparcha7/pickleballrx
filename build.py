@@ -87,7 +87,7 @@ LINKS = {  # X-ray slug -> (grit collection name, spin table name)
     "grit-e2-cf": (None, "Grit E2CF"), "holbrook-fuze": ("Holbrook Fuze VantaGrit", "Holbrook Fuze"),
     "honolulu-j6cr": ("Honolulu J6CR", "Honolulu J6CR"), "luzz-inferno-2": ("Luzz Inferno2", None),
     "pickle-poppers-pop-n-treasure": ("Pickle Poppers Pop n Treasure", None), "pickle-poppers-pop-n-rush": ("Pickle Poppers Pop N Rush", "Pop N Rush"),
-    "pact-teflon": ("PACT Teflon Evolve", None), "rpm-jade": ("RPM Jade", "RPM Jade"), "mark-unmarked-2026": ("MARK unMARKed 2026", "Mark Unmarked 2026"),
+    "pact-teflon": ("PACT Teflon Evolve", None), "rpm-jade": ("RPM Jade", "RPM Jade"), "rpm-q2": ("RPM Q2 (16mm)", None), "mark-unmarked-2026": ("MARK unMARKed 2026", "Mark Unmarked 2026"),
     "zcebra-gazelle": ("Zcebra Gazelle", "Zcebra Gazelle"),
     "luzz-cannon-xpp": ("Luzz Cannon XPP M1", "Luzz Cannon XPP"), "luzz-glider-2026": ("Luzz Glider 2026", None),
     "mehau-e5": ("Mehau E5", None), "mehau-s5": ("Mehau S5", None), "sypik-triton-5": ("Sypik Triton 5", None),
@@ -1295,6 +1295,8 @@ def gallery(items, min_w=300):
 GRID_IMG = f"all-{len(LABS['grit'])}-grit.jpg"  # rename the grid file when the collection grows
 collection_fig = card_fig(GRID_IMG, f"<strong>All {len(LABS['grit'])} paddles</strong> &middot; same 4K microscope, M lens &middot; tap to open full size", f"Grid of {len(LABS['grit'])} paddle faces under the microscope")
 new_gallery = gallery([
+    ("card-slapp-sho.jpg", "<strong>Slapp Sho</strong> &middot; 3K woven carbon fiber, M lens", "Slapp Sho 3K carbon weave under the microscope"),
+    ("card-gearbox-gbx-power-v1.jpg", "<strong>Gearbox GBX Power V1 (Gen 3)</strong> &middot; T700 carbon, L lens", "Gearbox GBX Power V1 T700 carbon weave under the microscope"),
     ("card-arronax-kvl-005-starry.jpg", "<strong>Arronax KVL 005 (Starry)</strong> &middot; Starry Grit, M lens", "Arronax KVL 005 Starry Grit surface under the microscope"),
     ("card-engage-axiom.jpg", "<strong>Engage Axiom</strong> &middot; Durable Grit Carbon Fiber, M lens", "Engage Axiom Durable Grit surface under the microscope"),
     ("card-gearbox-gbx-power.jpg", "<strong>Gearbox GBX Power</strong> &middot; SpinLock grit, M lens", "Gearbox GBX Power SpinLock grit under the microscope"),

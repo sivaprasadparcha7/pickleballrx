@@ -171,6 +171,18 @@
   {
    "name": "Arronax KVL 005 (Starry)",
    "surface": "Starry Grit"
+  },
+  {
+   "name": "RPM Q2 (16mm)",
+   "surface": "CarbonBite surface"
+  },
+  {
+   "name": "Gearbox GBX Power V1 (Gen 3)",
+   "surface": "T700 + unidirectional carbon"
+  },
+  {
+   "name": "Slapp Sho",
+   "surface": "3K woven carbon fiber"
   }
  ],
  "wear": [
@@ -228,6 +240,14 @@
   }
  ],
  "grit_notes": [
+  {
+   "paddle": "Slapp Sho",
+   "text": "3K woven carbon fiber. A 3K plain weave with a matte, frosted finish on the tows. The texture comes from the raw carbon weave itself, with no added grit."
+  },
+  {
+   "paddle": "Gearbox GBX Power V1 (Gen 3)",
+   "text": "T700 carbon plus unidirectional carbon fiber. The woven T700 face is a tight, regular plain weave with a glossy finish, and the texture comes from the carbon weave itself. This is the first-generation Gen 3 GBX Power, not the V2 (#41)."
+  },
   {
    "paddle": "Arronax KVL 005 (Starry)",
    "text": "Gold and amber hexagonal flakes plus small white grit particles over a tight plain carbon weave. \"Starry Grit\" is our name for the finish; Arronax doesn't publish one. Separate from the peel-ply KVL 005 (#37)."
