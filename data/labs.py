@@ -108,7 +108,7 @@ SPIN = [
 
 DURABILITY = [
  dict(paddle="Pop N Rush", time="50+ hours of play", result="2,025 new → 1,895 forehand, 1,970 backhand after 50+ hours (spin average)", verdict="Held: forehand −6%, backhand −3%", good=True,
-      image="assets/spin/pop-n-rush-durability.jpg", image_size=(1600, 2167),
+      image="assets/spin/pop-n-rush-durability.jpg", image_size=(1600, 2129),
       table=[["Test", "Face", "Play time", "Spin (average of best 3)", "Top spin (highest hit)", "Rebound speed", "Change vs new"],
              ["Nov 2", "Brand new", "0", "2,025 RPM", "2,095 RPM", "20.8 mph", ""],
              ["Nov 9", "Forehand", "", "1,850 RPM", "1,890 RPM", "19.6 mph", "−9%"],
@@ -119,8 +119,7 @@ DURABILITY = [
              ["Dec 4", "Backhand", "50+ hours", "1,970 RPM", "2,420 RPM", "23.1 mph", "−3%"]],
       notes=["Forehand 6% below new after 50+ hours, a very small loss. Backhand: no measurable loss.",
              "We tested the Pop N Rush brand new, then again after more than 50 hours of play, on both faces. The forehand read 6% below new. The backhand read 3% below new, which is inside the normal variation of our rig. Rebound speed did not drop.",
-             "Under the microscope, the centre of the forehand has lost about half its grit. The top, the throat and the backhand still look close to new. So why did the spin barely move?",
-             "Think of car tyres. A tyre with half its tread still grips a dry road as well as a new one. A ball can only pick up so much spin from one hit, and a new paddle has more grit than it needs to get there. The extra wears off first, so the spin number barely changes.",
+             "Why spin can hold as a paddle is played: think of car tyres. A tyre with half its tread still grips a dry road as well as a new one. A ball can only pick up so much spin from one hit, and a new paddle has more grit than it needs to get there. The extra wears off first, so the spin number barely changes.",
              "Where a worn face would show it is on heavy brushing shots and with dusty or damp balls, where every bit of grip counts.",
              "Same paddle each time, clamped in a vise; balls fed by a Rallie ball machine; filmed at 960 frames per second. Every value is scaled to a 37.5 mph incoming ball.",
              "On this rig the same paddle can read up to about 10% apart from one session to the next, so changes under 10% are small.",
