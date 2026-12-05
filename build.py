@@ -1414,7 +1414,7 @@ def dur_block(d):
     img = f'<img class="product-shot" src="{ph}" alt="{e(d["paddle"])}" width="96" height="144" style="float:right;margin:0 0 10px 16px">' if ph else ""
     fig = ""
     if d.get("image"):
-        fig = (f'<figure style="clear:both;margin:16px 0 0;max-width:760px"><a href="{d["image"]}"><img src="{d["image"]}" alt="{e(d["paddle"])} spin durability test results card" width="1200" height="928" loading="lazy" style="width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff"></a>'
+        fig = (f'<figure style="clear:both;margin:16px 0 0;max-width:760px"><a href="{d["image"]}"><img src="{d["image"]}" alt="{e(d["paddle"])} spin durability test results card" width="{d.get("image_size", (1200, 928))[0]}" height="{d.get("image_size", (1200, 928))[1]}" loading="lazy" style="width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff"></a>'
                f'<figcaption class="muted" style="font-size:.85rem;margin-top:6px">The results card as posted by Pickleball RX. Tap to enlarge.</figcaption></figure>')
     return f'<div class="card" id="dur-{slugify(d["paddle"])}" style="display:block">{img}<h3>{e(d["paddle"])} <span style="color:{"var(--good)" if d["good"] else "#b45309"};font-size:.9rem">&middot; {e(d["verdict"])}</span></h3>{t}<ul style="margin:0;padding-left:20px">' + "".join(f"<li>{e(n)}</li>" for n in d["notes"]) + f"</ul>{fig}</div>"
 dur_blocks = "".join(dur_block(d) for d in LABS["durability"])
