@@ -623,6 +623,13 @@ write("index.html", page("Pickleball Rx | The Wikipedia of Pickleball Paddles", 
     <p>A Flat Top 16 mm paddle from Gearbox, now in the top spot on our Leader Board. It's $149.99, and code <strong style="color:#fcb92d">PBRX</strong> takes 10% off, so you pay $134.99. Order at gearboxsports.com.</p>
     <span class="go">See the GBX Power V2 &rarr;</span></div>
   </a>
+  <a class="spotlight-band" id="usap-guess" href="https://www.instagram.com/picklebrx/" target="_blank" rel="noopener" style="margin-top:16px">
+    <img src="assets/news/usap-guess-paddle.jpg" alt="Guess which paddle just got USAP approved? Clue 1: Gen 3, perfected. Clue 2: maybe... perfected durable grit? Hint: it bites." width="135" height="240" loading="lazy" style="height:240px">
+    <div><span class="tag">Just approved &middot; guess the paddle</span><h2 style="margin:8px 0 6px">Guess which paddle just got USAP approved?</h2>
+    <p>A new paddle just made the USA Pickleball approved list, and we're keeping the name under tape for now. Clue #1: Gen 3, perfected. Clue #2: maybe... perfected durable grit? Hint: it bites, so look closely at the face.</p>
+    <p>Think you know it? Drop your guess on our Instagram. The reveal is coming soon.</p>
+    <span class="go">Guess on Instagram &rarr;</span></div>
+  </a>
 </section>
 <section id="leaderboard">
   <div class="section-head"><div><span class="tag">Rx top picks</span><h2 style="margin-top:8px">The Leader Board</h2>
