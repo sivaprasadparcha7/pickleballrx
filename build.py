@@ -1302,6 +1302,7 @@ def gallery(items, min_w=300):
 GRID_IMG = f"all-{len(LABS['grit'])}-grit.jpg"  # rename the grid file when the collection grows
 collection_fig = card_fig(GRID_IMG, f"<strong>All {len(LABS['grit'])} paddles</strong> &middot; same 4K microscope, M lens &middot; tap to open full size", f"Grid of {len(LABS['grit'])} paddle faces under the microscope")
 new_gallery = gallery([
+    ("card-luzz-inferno2-m3.jpg", "<strong>Luzz Inferno2 M3</strong> &middot; Aero-Green SiC, M lens", "Luzz Inferno2 M3 green silicon carbide crystals under the microscope"),
     ("card-slapp-sho.jpg", "<strong>Slapp Sho</strong> &middot; 3K woven carbon fiber, M lens", "Slapp Sho 3K carbon weave under the microscope"),
     ("card-gearbox-gbx-power-v1.jpg", "<strong>Gearbox GBX Power V1 (Gen 3)</strong> &middot; T700 carbon, L lens", "Gearbox GBX Power V1 T700 carbon weave under the microscope"),
     ("card-arronax-kvl-005-starry.jpg", "<strong>Arronax KVL 005 Starry Series</strong> &middot; GritBite coating, M lens", "Arronax KVL 005 Starry Series GritBite surface under the microscope"),

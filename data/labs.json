@@ -183,6 +183,10 @@
   {
    "name": "Slapp Sho",
    "surface": "3K woven carbon fiber"
+  },
+  {
+   "name": "Luzz Inferno2 M3",
+   "surface": "Aero-Green silicon carbide"
   }
  ],
  "wear": [
@@ -240,6 +244,10 @@
   }
  ],
  "grit_notes": [
+  {
+   "paddle": "Luzz Inferno2 M3",
+   "text": "Aero-Green SiC. Angular green silicon carbide crystals with sharp, glassy edges, evenly scattered over a tight plain carbon weave. Separate from the Aero-Black Inferno2 (#8)."
+  },
   {
    "paddle": "Slapp Sho",
    "text": "3K woven carbon fiber. A 3K plain weave with a matte, frosted finish on the tows. The texture comes from the raw carbon weave itself, with no added grit."
