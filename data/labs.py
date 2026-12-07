@@ -1,4 +1,4 @@
-# Grit Lab and Spin Lab data, from Siva's summaries dated 2026-11-16 (Grit Lab collection updated 2026-12-04).
+# Grit Lab and Spin Lab data, from Siva's summaries dated 2026-11-16 (Grit Lab collection updated 2026-12-07).
 # Edit here, then run: python3 data/labs.py && python3 build.py
 import json, os
 D = os.path.dirname(os.path.abspath(__file__))
@@ -50,6 +50,7 @@ GRIT = [
  ("RPM Q2 (16mm)", "CarbonBite surface"),
  ("Gearbox GBX Power V1 (Gen 3)", "T700 + unidirectional carbon"),
  ("Slapp Sho", "3K woven carbon fiber"),
+ ("Luzz Inferno2 M3", "Aero-Green silicon carbide"),
 ]
 
 WEAR = [
@@ -70,6 +71,7 @@ COMPARE = [
 ]
 
 GRIT_NOTES = [
+ ("Luzz Inferno2 M3", "Aero-Green SiC. Angular green silicon carbide crystals with sharp, glassy edges, evenly scattered over a tight plain carbon weave. Separate from the Aero-Black Inferno2 (#8)."),
  ("Slapp Sho", "3K woven carbon fiber. A 3K plain weave with a matte, frosted finish on the tows. The texture comes from the raw carbon weave itself, with no added grit."),
  ("Gearbox GBX Power V1 (Gen 3)", "T700 carbon plus unidirectional carbon fiber. The woven T700 face is a tight, regular plain weave with a glossy finish, and the texture comes from the carbon weave itself. This is the first-generation Gen 3 GBX Power, not the V2 (#41)."),
  ("Arronax KVL 005 Starry Series", "GritBite coating. Gold and amber hexagonal flakes plus small white grit particles over a tight plain carbon weave. Separate from the peel-ply KVL 005 (#37)."),
