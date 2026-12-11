@@ -3,7 +3,7 @@
   "updated": "Dec 11, 2026",
   "arm_tested": "Nov 21, 2026 (Franklin Dynasty Whip: Nov 23, second tester; † paddles: Nov 30, second session; ‡ paddles: Dec 11, forehand score)",
   "reference": "Grit E2 CF (new)",
-  "headline": "The Evolv (6 months of use) and the RPM Jade are still the most arm-friendly on forehand blocks; of the newest paddles, the Facolos Elite X was the gentlest across forehand and backhand.",
+  "headline": "The Evolv (6 months of use) and the RPM Jade are still the most arm-friendly on forehand blocks; of the newest paddles, the Facolos Elite X 2.0 was the gentlest across forehand and backhand.",
   "weights": [
     [
       "Shock to wrist",
@@ -68,13 +68,15 @@
       "session": "dec11"
     },
     {
-      "paddle": "Facolos Elite X",
+      "paddle": "Facolos Elite X 2.0",
       "score": 117,
       "shock": null,
       "buzz": null,
       "fade": null,
       "twist": null,
-      "session": "dec11"
+      "session": "dec11",
+      "xray": "facolos-elite-x-2-0",
+      "photo": "facolos-elite-x-2-0.jpg"
     },
     {
       "paddle": "Evolv Origin",
@@ -269,7 +271,7 @@
       "tested": "Nov 20 and 21, 2026"
     },
     {
-      "paddle": "Facolos Elite X",
+      "paddle": "Facolos Elite X 2.0",
       "hz": 384,
       "tested": "Dec 11, 2026"
     },
@@ -391,7 +393,7 @@
       ],
       "rows": [
         [
-          "Facolos Elite X",
+          "Facolos Elite X 2.0",
           117,
           140,
           129,
@@ -421,7 +423,7 @@
       ],
       "points": [
         [
-          "Facolos Elite X",
+          "Facolos Elite X 2.0",
           "the gentlest overall. On backhands it sent 20% less shock, about half the buzz and a third less twist than the Grit. It has a fairly firm face but damps vibration very well."
         ],
         [
@@ -442,10 +444,11 @@
     "date": "Dec 11, 2026",
     "rows": [
       {
-        "paddle": "Facolos Elite X",
+        "paddle": "Facolos Elite X 2.0",
         "score": 110,
         "fh": 112,
-        "bh": 107
+        "bh": 107,
+        "photo": "facolos-elite-x-2-0.jpg"
       },
       {
         "paddle": "CRBN TruFoam Genesis",
