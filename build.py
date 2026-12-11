@@ -1562,7 +1562,8 @@ def arm_num(v, f="{:.2f}"):
 def arm_session_chip(p, link=True):
     s = VIB.get("sessions", {}).get(p.get("session"))
     if not s: return ""
-    return f' <a class="arm-chip session" href="arm-score.html#{p["session"]}">{e(s["label"])}&dagger;</a>' if link else f' <span class="arm-chip session">{e(s["label"])}&dagger;</span>'
+    m = e(s.get("mark", "†"))
+    return f' <a class="arm-chip session" href="arm-score.html#{p["session"]}">{e(s["label"])}{m}</a>' if link else f' <span class="arm-chip session">{e(s["label"])}{m}</span>'
 
 
 _arm = sorted(VIB["arm"], key=lambda p: -p["score"])
@@ -1590,6 +1591,29 @@ session_html = ""
 for _sk, _s in VIB.get("sessions", {}).items():
     _sp = [p for p in _arm if p.get("session") == _sk]
     if not _sp: continue
+    _m = e(_s.get("mark", "†"))
+    if _s.get("columns"):  # a session with its own table (e.g. Dec 11: forehand / backhand)
+        _byname = {p["paddle"]: p for p in _sp}
+        def _cell(name):
+            p = _byname.get(name)
+            if p and p.get("xray") and os.path.exists(os.path.join(OUT, "xray", p["xray"] + ".html")): return f'<a href="xray/{p["xray"]}.html">{e(name)}</a>'
+            if p and p.get("link"): return f'<a href="{p["link"]}">{e(name)}</a>'
+            return f'<strong>{e(name)}</strong>'
+        _rows = "".join(
+            f'<tr class="tier-{arm_tier(r[3])[0]}"><td>{_cell(r[0])}</td>'
+            + "".join(f'<td class="num{" arm-col" if j == 2 else ""}">' + (f'<span class="arm-pill">{v}</span>' if j == 2 else e(str(v))) + '</td>' for j, v in enumerate(r[1:]))
+            + '</tr>' for r in _s["rows"])
+        _pts = "".join(f'<li><strong>{e(a)}:</strong> {e(b)}</li>' for a, b in _s.get("points", []))
+        session_html += f"""<section id="{_sk}" style="padding-top:0">
+  <div class="section-head"><div><span class="tag">{e(_s["label"])} &middot; {e(_s["date"])}</span><h2 style="margin-top:8px">{e(_s["title"])}</h2>
+  <p class="section-lead">{e(_s["copy"])}</p></div></div>
+  <div class="table-wrap"><table class="db arm-table session-table" style="min-width:640px">
+    <thead><tr><th>Paddle ({e(_s["label"].replace(" session", ""))})</th>{"".join(f'<th{" class=\"arm-col\"" if j == 2 else ""}>{e(c)}</th>' for j, c in enumerate(_s["columns"]))}</tr></thead>
+    <tbody>{_rows}</tbody></table></div>
+  {f'<ul class="arm-limits" style="margin-top:16px">{_pts}</ul>' if _pts else ""}
+  <p class="arm-foot"><strong>{_m} {e(_s["label"])}.</strong> {e(_s["note"])}</p>
+</section>"""
+        continue
     _rows = "".join(
         f'<tr class="tier-{arm_tier(p["score"])[0]}"><td data-v="{e(p["paddle"])}">' + (f'<a href="{p["link"]}">{e(p["paddle"])}</a>' if p.get("link") else f'<strong>{e(p["paddle"])}</strong>') + '</td>'
         f'<td class="num arm-col" data-v="{p["score"]}"><span class="arm-pill">{p["score"]}</span></td>'
@@ -1601,7 +1625,7 @@ for _sk, _s in VIB.get("sessions", {}).items():
   <div class="table-wrap"><table class="db arm-table session-table" style="min-width:720px">
     <thead><tr><th>Paddle ({e(_s["label"].replace(" session", ""))})</th><th class="arm-col">Arm Score</th><th>Shock vs Grit</th><th>Buzz vs Grit</th><th>Twist vs Grit</th><th>Weight / SW / TW</th></tr></thead>
     <tbody>{_rows}</tbody></table></div>
-  <p class="arm-foot"><strong>&dagger; {e(_s["label"])}.</strong> {e(_s["note"])}</p>
+  <p class="arm-foot"><strong>{_m} {e(_s["label"])}.</strong> {e(_s["note"])}</p>
 </section>"""
 # Elbow Score: sensor on the outer elbow, backhand blocks (own tab next to the Arm Score).
 EL = VIB.get("elbow")
@@ -1609,8 +1633,10 @@ elbow_ladder = "".join(
     f'<li class="arm-row tier-elbow" id="elbow-{arm_anchor(p)[4:]}"><span class="arm-rank">{i}</span>{arm_thumb(p)}'
     f'<div class="arm-main"><div class="arm-name">{e(p["paddle"])}' + (' <span class="arm-chip ref">Reference</span>' if p.get("reference") else "")
     + f'</div><div class="arm-track"><span class="arm-fill" style="width:{p["score"] / _arm_max * 100:.1f}%"></span><span class="arm-ref" style="left:{100 / _arm_max * 100:.1f}%" title="Reference = 100"></span></div></div>'
-    f'<div class="arm-score"><b>{p["score"]}</b><span>{e(p["vs_ref"]) + " shock vs Grit" if p.get("vs_ref") else "Reference"}</span></div></li>'
+    f'<div class="arm-score"><b>{p["score"]}</b><span>{"Reference" if p.get("reference") else "FH " + str(p["fh"]) + " &middot; BH " + str(p["bh"])}</span></div></li>'
     for i, p in enumerate(sorted(EL["rows"], key=lambda p: -p["score"]), 1)) if EL else ""
+elbow_earlier = "".join(f'<tr><td><strong>{e(n)}</strong></td><td class="num arm-col"><span class="arm-pill">{v}</span></td></tr>' for n, v in EL["earlier"]["rows"]) if EL and EL.get("earlier") else ""
+elbow_dec = "".join(f'<tr><td><strong>{e(p["paddle"])}</strong></td><td class="num">{p["fh"]}</td><td class="num">{p["bh"]}</td><td class="num arm-col"><span class="arm-pill">{p["score"]}</span></td></tr>' for p in sorted(EL["rows"], key=lambda p: -p["score"])) if EL else ""
 elbow_points = "".join(f'<li><strong>{e(a)}:</strong> {e(b)}</li>' for a, b in EL["points"]) if EL else ""
 _stf = sorted(VIB["stiffness"], key=lambda p: -p["hz"])
 _stf_max = 600
@@ -1644,7 +1670,7 @@ glossary = [
     ("Buzz fade", "How long the paddle keeps ringing after the hit. Shorter feels cleaner."),
     ("Wrist twist", "How hard the hit rotates your wrist. Lower means a more stable paddle."),
     ("Ring frequency", "The pitch the paddle vibrates at. A higher pitch means a stiffer, firmer face."),
-    ("Elbow Score", "How much impact and vibration reach the outer elbow on backhand blocks, scored the same way. Higher is gentler; 100 = the reference paddle."),
+    ("Elbow Score", "How much impact reaches the outer elbow on forehand and backhand blocks: mainly shock, plus ringing time and twist (buzz at the elbow measures essentially zero). Higher is gentler; 100 = the reference paddle."),
 ]
 glossary_html = "".join(f'<div class="gl"><dt>{e(t)}</dt><dd>{e(d)}</dd></div>' for t, d in glossary)
 write("arm-score.html", page("Arm Score: Pickleball Paddle Vibration Test, Arm-Friendly Paddles | Pickleball Rx", f"""
@@ -1677,7 +1703,13 @@ write("arm-score.html", page("Arm Score: Pickleball Paddle Vibration Test, Arm-F
   <div class="section-head"><div><span class="tag">Elbow Score &middot; New</span><h2 style="margin-top:8px">The Elbow Score</h2>
   <p class="section-lead"><strong>{e(EL["headline"])}</strong></p>
   <p class="muted" style="max-width:75ch">{e(EL["lead"])}</p></div></div>
+  <div class="arm-factory" style="margin-bottom:18px"><div class="ico">!</div><div><strong>Correction ({e(EL["date"].replace(", 2026", ""))}):</strong> {e(EL["correction"])}</div></div>
+  <h3>Elbow Score, {e(EL["date"])} (average of forehand and backhand)</h3>
   <ol class="arm-ladder">{elbow_ladder}</ol>
+  {f"""<h3 style="margin-top:22px">Earlier elbow test: Nov 30, backhand only (recalculated without buzz)</h3>
+  <div class="table-wrap" style="max-width:520px"><table class="db arm-table" style="min-width:0;width:100%">
+    <thead><tr><th>Paddle ({e(EL["earlier"]["label"])})</th><th class="arm-col">Elbow Score</th></tr></thead>
+    <tbody>{elbow_earlier}</tbody></table></div>""" if elbow_earlier else ""}
   <ul class="arm-limits" style="margin-top:16px">{elbow_points}</ul>
   <p class="arm-tie"><strong>Read close scores as ties.</strong> As with the Arm Score, scores within about 15 points are effectively tied.</p>
   </div>""" if EL else ""}
@@ -1802,13 +1834,14 @@ write(TENNIS_ELBOW, page("Best Pickleball Paddles for Tennis Elbow (Measured Vib
     <tbody>{te_rows}</tbody>
   </table></div>
   {f'<p class="muted" style="font-size:.9rem">We also measured {" and ".join(e(p["paddle"]) for p in _te_used)}. Those were used paddles (months of play), so they are left out of this ranking of new paddles. See them on the <a href="arm-score.html">Arm Score page</a>.</p>' if _te_used else ""}
-  {"".join(f'<p class="muted" style="font-size:.9rem">&dagger; {e(_s["label"])}: {e(_s["note"])}</p>' for _k, _s in VIB.get("sessions", {}).items() if any(p.get("session") == _k for p in _te))}
+  {"".join(f'<p class="muted" style="font-size:.9rem">{e(_s.get("mark", "†"))} {e(_s["label"])}: {e(_s["note"])}</p>' for _k, _s in VIB.get("sessions", {}).items() if any(p.get("session") == _k for p in _te))}
   {f"""<h2>At the elbow: the new Elbow Score</h2>
   <p>{e(EL["lead"])}</p>
   <div class="table-wrap"><table class="specs arm-table">
-    <thead><tr><th>Paddle</th><th class="arm-col">Elbow Score</th><th>Shock at elbow vs Grit</th></tr></thead>
-    <tbody>{"".join(f'<tr><td><strong>{e(p["paddle"])}</strong></td><td class="num arm-col"><span class="arm-pill" style="background:var(--tier-firm-bg);color:var(--ink)">{p["score"]}</span></td><td class="num">{e(p["vs_ref"]) if p.get("vs_ref") else "&ndash;"}</td></tr>' for p in sorted(EL["rows"], key=lambda p: -p["score"]))}</tbody>
+    <thead><tr><th>Paddle ({e(EL["date"].replace(", 2026", ""))})</th><th>Forehand</th><th>Backhand</th><th class="arm-col">Elbow Score (average)</th></tr></thead>
+    <tbody>{elbow_dec}</tbody>
   </table></div>
+  <p class="muted" style="font-size:.9rem"><strong>Correction:</strong> {e(EL["correction"])}</p>
   <ul>{elbow_points}</ul>
   <p><a href="arm-score.html#elbow-score">See the Elbow Score on the Arm Score page &rarr;</a></p>""" if EL else ""}
   <h2>What we learned</h2>
