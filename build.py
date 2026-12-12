@@ -67,7 +67,7 @@ def product_photo(slug):
 
 # Product photos keyed by the paddle name used in the lab data.
 NAME_PHOTO = {"Gearbox Pressure XE": "gearbox-pressure-x-8e", "Gearbox Pressure X 8E": "gearbox-pressure-x-8e", "Gearbox Pressure X M": "gearbox-pressure-xm", "RPM Friction Pro V2": "rpm-v2", "Evolv Origin (CarbonSkyn)": "evolv-origin", "Luzz Cannon XPP": "luzz-cannon-xpp",
-              "Grit E2CF": "grit-e2-cf", "Grit E1 CW": "grit-e1-cw", "Grit E1 TW": "grit-e1-tw",
+              "Grit E2CF": "grit-e2-cf", "Grit Pickleball E2CF": "grit-e2-cf", "RPM Q2 (16mm)": "rpm-q2", "Grit E1 CW": "grit-e1-cw", "Grit E1 TW": "grit-e1-tw",
               "Holbrook Fuze": "holbrook-fuze", "Holbrook Fuze VantaGrit": "holbrook-fuze", "Mark Unmarked 2026": "mark-unmarked-2026",
               "MARK unMARKed 2026": "mark-unmarked-2026", "Luzz Inferno M2": "luzz-inferno-2", "Luzz Inferno2": "luzz-inferno-2",
               "CPX Hyper+": "cpx-hyper-plus", "E6 Ignis": "e6-ignis",
@@ -84,7 +84,7 @@ LINKS = {  # X-ray slug -> (grit collection name, spin table name)
     "crush-covert": ("Crush Covert", None), "cpx-hyper-plus": ("CPX Hyper+", None), "e6-ignis": ("E6 Ignis", None),
     "evolv-origin": ("Evolv", "Evolv Origin"), "friday-aura-pro-tour": ("Friday Aura Pro Tour (beta)", "Friday Aura Pro Tour (Beta)"),
     "gearbox-pressure-x-8e": ("Gearbox Pressure X 8E", "Gearbox Pressure XE"), "gearbox-pressure-xm": (None, "Gearbox Pressure X M"),
-    "grit-e2-cf": (None, "Grit E2CF"), "holbrook-fuze": ("Holbrook Fuze VantaGrit", "Holbrook Fuze"),
+    "grit-e2-cf": ("Grit Pickleball E2CF", "Grit E2CF"), "holbrook-fuze": ("Holbrook Fuze VantaGrit", "Holbrook Fuze"),
     "honolulu-j6cr": ("Honolulu J6CR", "Honolulu J6CR"), "luzz-inferno-2": ("Luzz Inferno2", None),
     "pickle-poppers-pop-n-treasure": ("Pickle Poppers Pop n Treasure", None), "pickle-poppers-pop-n-rush": ("Pickle Poppers Pop N Rush", "Pop N Rush"),
     "pact-teflon": ("PACT Teflon Evolve", None), "rpm-jade": ("RPM Jade", "RPM Jade"), "rpm-q2": ("RPM Q2 (16mm)", None), "mark-unmarked-2026": ("MARK unMARKed 2026", "Mark Unmarked 2026"),
@@ -1264,7 +1264,7 @@ for _old, _new in XRAY_MOVED.items():
     write(f"xray/{_old}.html", f'<!doctype html><meta charset="utf-8"><title>Moved | Pickleball Rx</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={_new}.html"><link rel="canonical" href="{SITE_URL}/xray/{_new}.html"><a href="{_new}.html">This page moved</a>')
 
 # ---------- Grit Lab ----------
-GRIT_DISCLAIMER = "Microscope images were taken on an Elikliv 4K digital microscope. Wear percentages are conservative visual estimates comparing each paddle's hitting zone with its own low-contact throat under matched zoom and lighting. They are not profilometer measurements, and results vary with play style, ball and court surface. Surface names are as published by each brand."
+GRIT_DISCLAIMER = "Microscope images were taken on an Elikliv 4K digital microscope and, from December 2026, a Hayear 4K stereo zoom microscope. Wear percentages are conservative visual estimates comparing each paddle's hitting zone with its own low-contact throat under matched zoom and lighting. They are not profilometer measurements, and results vary with play style, ball and court surface. Surface names are as published by each brand."
 
 
 def grit_img(name):
@@ -1303,6 +1303,8 @@ def gallery(items, min_w=300):
 GRID_IMG = f"all-{len(LABS['grit'])}-grit.jpg"  # rename the grid file when the collection grows
 collection_fig = card_fig(GRID_IMG, f"<strong>All {len(LABS['grit'])} paddles</strong> &middot; same 4K microscope, M lens &middot; tap to open full size", f"Grid of {len(LABS['grit'])} paddle faces under the microscope")
 new_gallery = gallery([
+    ("card-grit-e2cf.jpg", '<img class="product-thumb" src="assets/paddles/product/grit-e2-cf.jpg" alt="Grit E2CF" width="40" height="60" loading="lazy"><strong>Grit Pickleball E2CF</strong> &middot; carbon weave, Hayear 4K', "Grit Pickleball E2CF carbon weave under the microscope"),
+    ("card-rpm-q2.jpg", "<strong>RPM Q2 (16mm)</strong> &middot; CarbonBite surface, M lens", "RPM Q2 CarbonBite surface under the microscope"),
     ("card-luzz-inferno2-m3.jpg", "<strong>Luzz Inferno2 M3</strong> &middot; Aero-Green SiC, M lens", "Luzz Inferno2 M3 green silicon carbide crystals under the microscope"),
     ("card-slapp-sho.jpg", "<strong>Slapp Sho</strong> &middot; 3K woven carbon fiber, M lens", "Slapp Sho 3K carbon weave under the microscope"),
     ("card-gearbox-gbx-power-v1.jpg", "<strong>Gearbox GBX Power V1 (Gen 3)</strong> &middot; T700 carbon, L lens", "Gearbox GBX Power V1 T700 carbon weave under the microscope"),
@@ -1346,6 +1348,10 @@ wear_gallery = gallery([
     ("wear-rpm-jade-scan.jpg", "<strong>RPM Jade (SICmatrix)</strong> &middot; L lens scan summary", "RPM Jade L lens scan summary"),
 ])
 cmp_gallery = gallery([
+    ("cmp-look-alike-grits.jpg", "<strong>Look-alike grits</strong> &middot; HexGrit family, Pop N Rush vs J6CR, SpinLock family", "Look-alike grit surfaces compared"),
+    ("cmp-loco2-vs-hexgrit-hayear.jpg", "<strong>LOCO 2 vs 11SIX24 HexGrit</strong> &middot; Hayear 4K follow-up, same light and zoom", "LOCO 2 versus HexGrit on the Hayear 4K microscope"),
+    ("cmp-pop-n-rush-vs-j6cr.jpg", "<strong>Pop N Rush (MagmaGrit) vs Honolulu J6CR</strong> &middot; Hayear 4K, same zoom", "Pop N Rush versus Honolulu J6CR crystals"),
+    ("layup-speed-up-tide.jpg", "<strong>Speed Up Tide</strong> &middot; carbon fiber layup, labeled", "Speed Up Tide carbon weave with labels"),
     ("cmp-loco2-vs-hexgrit.jpg", "<strong>LOCO 2 (Space Dust) vs 11SIX24 HexGrit</strong> &middot; L and M lenses", "LOCO 2 versus HexGrit comparison"),
     ("cmp-volair-vs-hexgrit.jpg", "<strong>Volair CMD vs 11SIX24 HexGrit</strong> &middot; L and M lenses", "Volair CMD versus HexGrit comparison"),
     ("cmp-rpm-jade-vs-friction-pro-v2.jpg", "<strong>RPM Jade (SICmatrix) vs Friction Pro V2 (CarbonBite)</strong> &middot; L and M lenses", "RPM Jade versus RPM Friction Pro V2 comparison"),
@@ -1363,7 +1369,7 @@ write("grit.html", page("Grit Lab: pickleball paddle grit under a microscope | P
 <section>
   <h2>How we test</h2>
   <div class="tools">
-    <div class="tool"><div class="ico">W</div><h3>Three lenses</h3><p>Elikliv 4K digital microscope. W: whole area. L: about 10 to 20 weave squares across. M: about 5 to 7 squares across, the standard lens for the collection.</p></div>
+    <div class="tool"><div class="ico">W</div><h3>Two 4K microscopes</h3><p>Elikliv 4K digital microscope with three lenses for most of the collection. W: whole area. L: about 10 to 20 weave squares across. M: about 5 to 7 squares across, the standard lens for the collection. From December 2026 we also use a Hayear 4K stereo zoom microscope (0.7&ndash;4.5x) with a ring light.</p></div>
     <div class="tool"><div class="ico">ID</div><h3>Surface ID</h3><p>Every surface is photographed, then matched to the brand's own published name for its grit, so labels reflect what the brand calls it.</p></div>
     <div class="tool"><div class="ico">%</div><h3>Wear against the throat</h3><p>The throat barely touches the ball, so it shows what the grit looked like new. We compare hitting zones to it at the same zoom and light, and judge only sharp frames from a full-face video scan.</p></div>
   </div>
@@ -2016,7 +2022,7 @@ GRIT_SHOP = "https://www.grit-shop.com/"
 GRIT_LINEUP = [
     dict(slug="grit-e2-cf", name="E2-CF", spin="Grit E2CF", usap=True,
          text="16 mm flex-foam paddle. Comes in several colorways, including the green Launch Edition, pink and white.",
-         links=[("X-ray", "xray/grit-e2-cf.html"), ("Spin", "spin.html#grit-e2cf"), ("Spin durability", "spin.html#dur-grit-e2cf")]),
+         links=[("X-ray", "xray/grit-e2-cf.html"), ("Microscope", "grit.html#grit-pickleball-e2cf"), ("Spin", "spin.html#grit-e2cf"), ("Spin durability", "spin.html#dur-grit-e2cf")]),
     dict(slug="grit-e1-cw", name="E1-CW", spin="Grit E1 CW", usap=False,
          text="16 mm, elongated, with a tight plain carbon weave under a thin glossy coat. Made for recreational play.",
          links=[("Spin", "spin.html#grit-e1-cw"), ("Microscope", "grit.html#grit-e1")]),
@@ -2075,7 +2081,7 @@ write("grit-pickleball.html", page("Grit Pickleball: brand spotlight | Picklebal
     <a class="tool" href="spin.html"><div class="ico">RPM</div><h3>Top of our spin chart</h3><p>The E1-TW and E1-CW hold the two highest spin averages we've recorded on our rig. They're not USAP approved, so we show them for reference.</p><span class="go">See spin results &rarr;</span></a>
     <a class="tool" href="spin.html#dur-grit-e2cf"><div class="ico">&#8635;</div><h3>Spin that lasts</h3><p>We re-tested the E2-CF after {e(_dur["time"]) if _dur else "real play"} of play. Verdict: {e(_dur["verdict"].split(":")[-1].strip()) if _dur else "see results"}{", about 2,020 RPM on the used paddle" if _dur else ""}.</p><span class="go">See durability &rarr;</span></a>
     <a class="tool" href="xray/grit-e2-cf.html"><div class="ico">X</div><h3>E2-CF X-ray</h3><p>See inside the E2-CF: core, perimeter ring and handle, labeled from the X-ray.</p><span class="go">See inside &rarr;</span></a>
-    <a class="tool" href="grit.html#grit-e1"><div class="ico">&micro;</div><h3>Under the microscope</h3><p>E1-CW versus E1-TW at the L and M lenses: plain carbon weave versus a titanium grid.</p><span class="go">See the grit &rarr;</span></a>
+    <a class="tool" href="grit.html#grit-pickleball-e2cf"><div class="ico">&micro;</div><h3>Under the microscope</h3><p>The E2-CF is #48 in our grit collection: flat, wide carbon tows under a smooth clear coat. Plus E1-CW versus E1-TW: plain carbon weave versus a titanium grid.</p><span class="go">See the grit &rarr;</span></a>
   </div>
 </section>
 </div>""", 0, "", desc="Grit Pickleball brand spotlight: a Baton Rouge paddle brand, with Pickleball RX X-ray, microscope and spin results.", image="assets/paddles/product/grit-e2-cf.jpg", image_alt="Grit E2-CF pickleball paddle", crumbs=[("Grit Pickleball", None)]))

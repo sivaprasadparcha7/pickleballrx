@@ -1,4 +1,4 @@
-# Grit Lab and Spin Lab data, from Siva's summaries dated 2026-11-16 (Grit Lab collection updated 2026-12-07).
+# Grit Lab and Spin Lab data, from Siva's summaries dated 2026-11-16 (Grit Lab collection updated 2026-12-12).
 # Edit here, then run: python3 data/labs.py && python3 build.py
 import json, os
 D = os.path.dirname(os.path.abspath(__file__))
@@ -51,6 +51,7 @@ GRIT = [
  ("Gearbox GBX Power V1 (Gen 3)", "T700 + unidirectional carbon"),
  ("Slapp Sho", "3K woven carbon fiber"),
  ("Luzz Inferno2 M3", "Aero-Green silicon carbide"),
+ ("Grit Pickleball E2CF", "Carbon fiber face"),
 ]
 
 WEAR = [
@@ -63,16 +64,21 @@ WEAR = [
 ]
 
 COMPARE = [
- ("Bread & Butter LOCO 2 (Space Dust) vs 11SIX24 HexGrit", "A close cousin of HexGrit, but with larger, more raised beads. L and M lenses, matched light."),
+ ("Bread & Butter LOCO 2 (Space Dust) vs 11SIX24 HexGrit", "A close cousin of HexGrit, but with larger, more raised beads. L and M lenses, matched light. Hayear 4K follow-up (Dec 2026): at the throat of both paddles, under matched ring light and side light, the two could not be told apart. Sparkle counts and sizes overlapped, and dark pooled patches covered about 4–7% of the frame on both. Visual only, not a chemistry test."),
  ("Volair CMD vs 11SIX24 HexGrit", "The same kind of HexGrit surface. L and M lenses, matched light."),
  ("Evolv vs 11SIX24 HexGrit Power 2", "A used-paddle wear comparison."),
  ("RPM Jade (SICmatrix) vs RPM Friction Pro V2 (CarbonBite)", "The same brand with two approaches. The Jade has fine grit in the coating, while the V2 gets its texture from the carbon face itself. L and M lenses, matched light."),
  ("Grit Pickleball E1 CW vs E1 TW", "The same tight plain carbon weave. The TW adds titanium strands woven through in a grid every few squares; the CW is a uniform dark weave under a thin glossy coat."),
+ ("Pickle Poppers Pop N Rush (MagmaGrit) vs Honolulu J6CR (Crystal Blue)", "Hayear 4K at the same zoom: the same type of clear, angular, glassy crystal on the same kind of carbon weave, each crystal set in a pool of resin. The obvious difference is resin color (pink-red vs blue). Pop N Rush showed noticeably more crystals per area, but the two paddles were not the same age."),
+ ("Speed Up Tide carbon layup (labeled)", "A woven plain weave of T700 carbon: two sets of tows crossing at 90°, over one and under one. Speed Up lists it as ±45° T700, meaning the weave is laid diagonally to the paddle's length."),
+ ("Look-alike grits", "Surfaces that look the same under our microscopes. The HexGrit family: 11SIX24 HexGrit, Volair CMD (licensed HexGrit) and Bread & Butter LOCO 2 (Space Dust Grit). Pop N Rush and Honolulu J6CR: same type of crystal, different resin color. The SpinLock family: Gearbox Pressure X 8E and Gearbox GBX Power. Visual only: not a chemistry, durability or play test."),
 ]
 
 GRIT_NOTES = [
- ("Luzz Inferno2 M3", "Aero-Green SiC. Angular green silicon carbide crystals with sharp, glassy edges, evenly scattered over a tight plain carbon weave. Separate from the Aero-Black Inferno2 (#8)."),
- ("Slapp Sho", "3K woven carbon fiber. A 3K plain weave with a matte, frosted finish on the tows. The texture comes from the raw carbon weave itself, with no added grit."),
+ ("Grit Pickleball E2CF", "Carbon fiber face. A regular plain carbon weave with flat, wide tows under a smooth clear coat; the texture comes from the carbon weave itself. Similar in look to the E1 CW. Imaged on the new Hayear 4K microscope."),
+ ("RPM Q2 (16mm)", "CarbonBite Surface Technology, the same surface RPM uses on the Friction Pro V2 (#38). Crisp plain carbon weave with a glossy finish; the texture comes from the carbon itself."),
+ ("Luzz Inferno2 M3", "Aero-Green SiC. Angular green silicon carbide crystals with sharp, glassy edges, evenly scattered (roughly one crystal every 2–4 weave squares) over a tight plain carbon weave. Separate from the Aero-Black Inferno2 (#8). The first paddle imaged on the new Hayear 4K microscope."),
+ ("Slapp Sho", "3K woven carbon fiber. A 3K plain weave with a matte, frosted finish on the tows. The texture comes from the raw carbon weave itself, with no added grit. Compared with the glossy GBX Power V1 (#45), the surface looks rougher and more matte. The paddle photographed is a used one, cleaned before imaging."),
  ("Gearbox GBX Power V1 (Gen 3)", "T700 carbon plus unidirectional carbon fiber. The woven T700 face is a tight, regular plain weave with a glossy finish, and the texture comes from the carbon weave itself. This is the first-generation Gen 3 GBX Power, not the V2 (#41)."),
  ("Arronax KVL 005 Starry Series", "GritBite coating. Gold and amber hexagonal flakes plus small white grit particles over a tight plain carbon weave. Separate from the peel-ply KVL 005 (#37)."),
  ("Engage Axiom", "Durable Grit Carbon Fiber. A dense layer of multicolor grit (blue, teal, purple, pink and gold) covers a tight carbon weave, bonded on the tows and packed into the gaps between them."),
@@ -174,6 +180,6 @@ json.dump(dict(grit=[dict(name=n, surface=s) for n, s in GRIT],
                spin_extra=[dict(paddle="Zcebra Gazelle", condition="Used 6 months", avg=1640, top=1705, note="Shot on a different day's setup; no new-paddle baseline, so no durability claim")],
                spin_detail=[dict(paddle="Arronax Boost", condition="New", avg="1,990 (best 5)", top="2,055", rebound="19.8 mph", date="Nov 16", note="Shot about 2° steeper than the standard angle, which favors spin. At the standard angle the estimate is about 1,800–1,850."),
                             dict(paddle="Bread & Butter Loco 2 Elongated", condition="Brand new", avg="1,760 (best 5)", top="1,905", rebound="20.6 mph", date="Nov 13", note="")],
-               durability=DURABILITY, updated="2026-12-05"),
+               durability=DURABILITY, updated="2026-12-12"),
           open(os.path.join(D, "labs.json"), "w"), indent=1, ensure_ascii=False)
 print(len(GRIT), "grit,", len(SPIN), "spin")
