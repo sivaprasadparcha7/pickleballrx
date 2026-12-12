@@ -4072,5 +4072,428 @@
    ]
   ],
   "specs_sources": "Sources: slapplife.com (SHO-X Hybrid). Scale from 7.70 in width. Strip and staple roles inferred. Labels interpret the X-ray, not a cutaway."
+ },
+ {
+  "paddle": "CRBN³ TRUFOAM BARRAGE",
+  "file": "crbn-trufoam-barrage-labeled.png",
+  "core": "TruFoam floating full foam, Gen 4 (blend not disclosed)",
+  "cell_size": "None (foam) · 38 round voids ≈ 11 mm",
+  "perimeter_ring": "≈ 23 ± 2 mm: edge band ≈ 8 mm + EVA ring ≈ 11 mm",
+  "thickness": "14 mm (only option)",
+  "face": "Raw Toray T700 carbon fiber",
+  "weight": "≈ 8.0 oz ± 0.2 / 227 g",
+  "size": "16.5\" × 7.5\" elongated (CRBN³, assumed)",
+  "source_file": "crbn-trufoam-barrage-labeled.png",
+  "specs": [
+   [
+    "Core type",
+    "TruFoam floating full foam, Gen 4 (blend not disclosed)"
+   ],
+   [
+    "Cell size",
+    "None (foam) · 38 round voids ≈ 11 mm"
+   ],
+   [
+    "Core thickness",
+    "14 mm (only option)"
+   ],
+   [
+    "Perimeter",
+    "≈ 23 ± 2 mm: edge band ≈ 8 mm + EVA ring ≈ 11 mm"
+   ],
+   [
+    "Face",
+    "Raw Toray T700 carbon fiber"
+   ],
+   [
+    "Weight",
+    "≈ 8.0 oz ± 0.2 / 227 g"
+   ],
+   [
+    "Size",
+    "16.5\" × 7.5\" elongated (CRBN³, assumed)"
+   ],
+   [
+    "Handle / grip",
+    "5.5\" / 4.125\""
+   ]
+  ],
+  "specs_sources": "Specs: crbnpickleball.com (TFB³ Elongated), tennis-warehouse.com. Shape matched from head-to-width ratio; widths scaled to the 190.5 mm width. X-ray interpretation, not a cutaway."
+ },
+ {
+  "paddle": "DIADEM EDGE FLEX PRO",
+  "file": "diadem-flex-elongated-labeled.png",
+  "core": "EPP full foam (BluCore) + 2 foam rings, no honeycomb",
+  "cell_size": "n/a (foam core, no cells visible)",
+  "perimeter_ring": "≈ 21 mm two-zone foam ring (9 + 12), top ≈ 11 mm",
+  "thickness": "16 mm (14 mm also sold)",
+  "face": "Fused 18K carbon fibre (grit woven in), thermoformed",
+  "weight": "8.3 oz avg (235 g ± 5), 14 mm: 8.1 oz",
+  "size": "16.5 x 7.5 in, 16 mm assumed (14 mm also sold)",
+  "source_file": "diadem-flex-elongated-labeled.png",
+  "specs": [
+   [
+    "Core type",
+    "EPP full foam (BluCore) + 2 foam rings, no honeycomb"
+   ],
+   [
+    "Cell size",
+    "n/a (foam core, no cells visible)"
+   ],
+   [
+    "Perimeter",
+    "≈ 21 mm two-zone foam ring (9 + 12), top ≈ 11 mm"
+   ],
+   [
+    "Face",
+    "Fused 18K carbon fibre (grit woven in), thermoformed"
+   ],
+   [
+    "Weight",
+    "8.3 oz avg (235 g ± 5), 14 mm: 8.1 oz"
+   ],
+   [
+    "Size",
+    "16.5 x 7.5 in, 16 mm assumed (14 mm also sold)"
+   ],
+   [
+    "Shape",
+    "Elongated (Edge Flex Pro)"
+   ],
+   [
+    "Handle",
+    "5.7 in, grip 4.125 in"
+   ]
+  ],
+  "specs_sources": "Sources: Diadem Edge Flex tech brief, Pickleball Central, Pickleball Warehouse. Scale from 7.5 in width. Labels interpret the X-ray, not a cutaway."
+ },
+ {
+  "paddle": "DPRADIX INVICTA V",
+  "file": "dpradix-invicta-v-labeled.png",
+  "core": "EPP full foam centre + TPE perimeter, no face honeycomb",
+  "cell_size": "Face: none visible · throat ≈ 7 mm · handle ≈ 8.1 mm",
+  "perimeter_ring": "≈ 23 mm ring both sides (8 + 15), top ≈ 26 mm",
+  "thickness": "16 mm",
+  "face": "Kevlar",
+  "weight": "230 ± 5 g (8.1 oz), swing weight 85.5",
+  "size": "418 x 192 mm (16.5 x 7.6 in), 16 mm",
+  "source_file": "dpradix-invicta-v-labeled.png",
+  "specs": [
+   [
+    "Core type",
+    "EPP full foam centre + TPE perimeter, no face honeycomb"
+   ],
+   [
+    "Cell size",
+    "Face: none visible · throat ≈ 7 mm · handle ≈ 8.1 mm"
+   ],
+   [
+    "Perimeter",
+    "≈ 23 mm ring both sides (8 + 15), top ≈ 26 mm"
+   ],
+   [
+    "Face",
+    "Kevlar"
+   ],
+   [
+    "Weight",
+    "230 ± 5 g (8.1 oz), swing weight 85.5"
+   ],
+   [
+    "Size",
+    "418 x 192 mm (16.5 x 7.6 in), 16 mm"
+   ],
+   [
+    "Shape",
+    "Elongated · balance point 233 mm"
+   ],
+   [
+    "Handle",
+    "133 mm (5.2 in), grip 108 mm around"
+   ]
+  ],
+  "specs_sources": "Sources: dpradix.com Invicta V product page. Scale from 192 mm width. Labels interpret the X-ray, not a cutaway."
+ },
+ {
+  "paddle": "ENGAGE AXIOM ELONGATED",
+  "file": "engage-axiom-elongated-labeled.png",
+  "core": "Polymer (PP) honeycomb + dual-layer foam (Fusion Core)",
+  "cell_size": "≈ 10.3 mm (measured), large cell",
+  "perimeter_ring": "≈ 25 mm foam ring (±2)",
+  "thickness": "16 mm",
+  "face": "T700 Armor Carbon, Armor Grit, thermoformed",
+  "weight": "7.9 oz (static)",
+  "size": "16.5 x 7.5 in, 16 mm",
+  "source_file": "engage-axiom-elongated-labeled.png",
+  "specs": [
+   [
+    "Core type",
+    "Polymer (PP) honeycomb + dual-layer foam (Fusion Core)"
+   ],
+   [
+    "Cell size",
+    "≈ 10.3 mm (measured), large cell"
+   ],
+   [
+    "Perimeter",
+    "≈ 25 mm foam ring (±2)"
+   ],
+   [
+    "Face",
+    "T700 Armor Carbon, Armor Grit, thermoformed"
+   ],
+   [
+    "Weight",
+    "7.9 oz (static)"
+   ],
+   [
+    "Size",
+    "16.5 x 7.5 in, 16 mm"
+   ],
+   [
+    "Shape",
+    "Elongated"
+   ],
+   [
+    "Handle",
+    "5.5 in, grip 4.25 in"
+   ]
+  ],
+  "specs_sources": "Sources: Engage Pickleball (Axiom tech page), PPA Tour Paddle Lab, Pickleball Effect. Scale from 7.5 in width. Labels interpret the X-ray, not a cutaway."
+ },
+ {
+  "paddle": "ETHOS DUNAMIS PRO 16mm",
+  "file": "ethos-dunamis-pro-labeled.png",
+  "core": "PP honeycomb, thermoformed unibody",
+  "cell_size": "≈ 8.1 mm (measured)",
+  "perimeter_ring": "≈ 10 mm denser edge zone (±1.5), incl. edge guard",
+  "thickness": "16 mm",
+  "face": "Carbon fibre woven with Vectran / Kevlar-type aramid (retailers differ)",
+  "weight": "8.2-8.3 oz (tested), marketed as 8 oz",
+  "size": "16 x 8 in (406 x 203 mm), 16 mm",
+  "source_file": "ethos-dunamis-pro-labeled.png",
+  "specs": [
+   [
+    "Core type",
+    "PP honeycomb, thermoformed unibody"
+   ],
+   [
+    "Cell size",
+    "≈ 8.1 mm (measured)"
+   ],
+   [
+    "Perimeter",
+    "≈ 10 mm denser edge zone (±1.5), incl. edge guard"
+   ],
+   [
+    "Face",
+    "Carbon fibre woven with Vectran / Kevlar-type aramid (retailers differ)"
+   ],
+   [
+    "Weight",
+    "8.2-8.3 oz (tested), marketed as 8 oz"
+   ],
+   [
+    "Size",
+    "16 x 8 in (406 x 203 mm), 16 mm"
+   ],
+   [
+    "Shape",
+    "Widebody"
+   ],
+   [
+    "Handle",
+    "5.875 in, grip 4.25 in circumference"
+   ]
+  ],
+  "specs_sources": "Sources: Matt's Pickleball (Dunamis Pro 16mm), Pickleball Union review. Scale from 8 in width. Handle butt not in photo. Labels interpret the X-ray, not a cutaway."
+ },
+ {
+  "paddle": "FLiK FALCON",
+  "file": "flik-falcon-labeled.png",
+  "core": "EPP full foam, TerraCore (published)",
+  "cell_size": "None (foam) · 4 cork pads ≈ 47 mm seen (5 listed)",
+  "perimeter_ring": "Edge band ≈ 7 ± 1 mm incl. ≈ 3 mm guard",
+  "thickness": "13 mm",
+  "face": "3 layers raw T700 Toray carbon",
+  "weight": "≈ 8.0 oz / 227 g",
+  "size": "16.5\" × 7.5\" elongated",
+  "source_file": "flik-falcon-labeled.png",
+  "specs": [
+   [
+    "Core type",
+    "EPP full foam, TerraCore (published)"
+   ],
+   [
+    "Cell size",
+    "None (foam) · 4 cork pads ≈ 47 mm seen (5 listed)"
+   ],
+   [
+    "Core thickness",
+    "13 mm"
+   ],
+   [
+    "Perimeter",
+    "Edge band ≈ 7 ± 1 mm incl. ≈ 3 mm guard"
+   ],
+   [
+    "Face",
+    "3 layers raw T700 Toray carbon"
+   ],
+   [
+    "Weight",
+    "≈ 8.0 oz / 227 g"
+   ],
+   [
+    "Size",
+    "16.5\" × 7.5\" elongated"
+   ],
+   [
+    "Handle / grip",
+    "5.5\" solid PU / 4.15\""
+   ]
+  ],
+  "specs_sources": "Specs: flikpickleball.com (Falcon Elongated, dwell-pad blog), mattspickleball.com. Widths scaled to the 190.5 mm width. X-ray interpretation, not a cutaway."
+ },
+ {
+  "paddle": "LUZZ INFERNO 2 M3",
+  "file": "luzz-inferno-2-m3-labeled.png",
+  "core": "MPP2 foam (no honeycomb)",
+  "cell_size": "None in face; handle cells ≈ 7 mm",
+  "perimeter_ring": "≈ 27 mm two-zone ring (±1.5)",
+  "thickness": "16 mm",
+  "face": "AERO-GREEN SiC: carbon + green SiC grit",
+  "weight": "7.93 oz avg (±0.18)",
+  "size": "16.54 x 7.48 in, 16 mm",
+  "source_file": "luzz-inferno-2-m3-labeled.png",
+  "specs": [
+   [
+    "Core type",
+    "MPP2 foam (no honeycomb)"
+   ],
+   [
+    "Cell size",
+    "None in face; handle cells ≈ 7 mm"
+   ],
+   [
+    "Perimeter",
+    "≈ 27 mm two-zone ring (±1.5)"
+   ],
+   [
+    "Face",
+    "AERO-GREEN SiC: carbon + green SiC grit"
+   ],
+   [
+    "Weight",
+    "7.93 oz avg (±0.18)"
+   ],
+   [
+    "Size",
+    "16.54 x 7.48 in, 16 mm"
+   ],
+   [
+    "Shape",
+    "Round-shoulder elongated, SW 114, TW 6.5"
+   ],
+   [
+    "Handle",
+    "5.91 in, grip 4.13 in"
+   ]
+  ],
+  "specs_sources": "Sources: luzzpickleball.com (Inferno2 M3 page), badpickleball.com. Scale from 7.48 in width. Labels interpret the X-ray, not a cutaway."
+ },
+ {
+  "paddle": "PICKLEBALL FREAKSHOW",
+  "file": "pickleball-freakshow-labeled.png",
+  "core": "Polymer (PP) honeycomb, foam perimeter ring",
+  "cell_size": "≈ 8.1 mm (measured)",
+  "perimeter_ring": "≈ 23 mm cell-free foam ring (±1.5)",
+  "thickness": "Not published",
+  "face": "not found online",
+  "weight": "not found online",
+  "size": "≈ 7.5 in wide (assumed), head ≈ 10.6 in",
+  "source_file": "pickleball-freakshow-labeled.png",
+  "specs": [
+   [
+    "Core type",
+    "Polymer (PP) honeycomb, foam perimeter ring"
+   ],
+   [
+    "Cell size",
+    "≈ 8.1 mm (measured)"
+   ],
+   [
+    "Perimeter",
+    "≈ 23 mm cell-free foam ring (±1.5)"
+   ],
+   [
+    "Face",
+    "not found online"
+   ],
+   [
+    "Weight",
+    "not found online"
+   ],
+   [
+    "Size",
+    "≈ 7.5 in wide (assumed), head ≈ 10.6 in"
+   ],
+   [
+    "Shape",
+    "Long-handle, two-handed backhand"
+   ],
+   [
+    "Handle",
+    "Long (full length not in image), ≈ 31 mm wide"
+   ]
+  ],
+  "specs_sources": "No published maker specs found for this model. Scale assumes a 7.5 in wide face. Labels interpret the X-ray, not a cutaway."
+ },
+ {
+  "paddle": "THRIVE IGNITE ELONGATED",
+  "file": "thrive-ignite-elongated-labeled.png",
+  "core": "EPP full foam (no honeycomb, no visible cells)",
+  "cell_size": "n/a (foam core)",
+  "perimeter_ring": "≈ 7 mm TPE foam ring (±1)",
+  "thickness": "15.5 mm",
+  "face": "Raw carbon, Clear Fusion grit spray, thermoformed",
+  "weight": "7.9 oz (static)",
+  "size": "16.5 x 7.5 in, 15.5 mm",
+  "source_file": "thrive-ignite-elongated-labeled.png",
+  "specs": [
+   [
+    "Core type",
+    "EPP full foam (no honeycomb, no visible cells)"
+   ],
+   [
+    "Cell size",
+    "n/a (foam core)"
+   ],
+   [
+    "Perimeter",
+    "≈ 7 mm TPE foam ring (±1)"
+   ],
+   [
+    "Face",
+    "Raw carbon, Clear Fusion grit spray, thermoformed"
+   ],
+   [
+    "Weight",
+    "7.9 oz (static)"
+   ],
+   [
+    "Size",
+    "16.5 x 7.5 in, 15.5 mm"
+   ],
+   [
+    "Shape",
+    "Elongated"
+   ],
+   [
+    "Handle",
+    "5.5 in, grip 4.125 in"
+   ]
+  ],
+  "specs_sources": "Sources: Pickleball Effect, Matt's Pickleball, PPA Tour Paddle Lab. Scale from 7.5 in width. Labels interpret the X-ray, not a cutaway."
  }
 ]

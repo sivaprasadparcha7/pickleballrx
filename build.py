@@ -95,6 +95,7 @@ LINKS = {  # X-ray slug -> (grit collection name, spin table name)
     "arronax-boost-1": ("Arronax Boost-1", "Arronax Boost"), "selkirk-labs-project-boomstik": ("Selkirk LABS Project Boomstik", None),
     "speedup-tide": ("Speed Up Tide", "Speed Up Tide"), "vanwin-alpha-power": ("VANWIN Alpha Power", None), "mehau-e4": ("Mehau E4", None),
     "gearbox-gbx-power-v2": ("Gearbox GBX Power", None), "slapp-sho-x-hybrid": ("Slapp Sho", None),
+    "engage-axiom-elongated": ("Engage Axiom", None), "luzz-inferno-2-m3": ("Luzz Inferno2 M3", None),
 }
 
 
@@ -1058,7 +1059,7 @@ SPEC_LINKS = {  # spec card id -> (X-ray slug, spin table name, grit collection 
     "arronax-boost-1": ("arronax-boost-1", "Arronax Boost", "Arronax Boost-1"),
     "gearbox-gbx-power": ("gearbox-gbx-power-v2", None, "Gearbox GBX Power"),
     "franklin-whip": ("franklin-dynasty-whip-16mm", None, None),
-    "engage-axiom": (None, None, None),
+    "engage-axiom": ("engage-axiom-elongated", None, "Engage Axiom"),
 }
 
 
@@ -1133,7 +1134,7 @@ write("lab.html", page(f"Pickleball Paddle X-Rays: See Inside {len(XRAY)} Paddle
 <div class="wrap">
 <section>
   <div class="tools">
-    <div class="tool"><div class="ico">8</div><h3>Honeycomb cells are about 7 to 8.5 mm</h3><p>Nearly every honeycomb core we've measured falls in that range. The Vanwin Alpha Control and the 11SIX24 Hurache-X Alpha Pro Power, both at about 10 mm, are the only large-cell paddles so far.</p><a class="more xtag" href="?core=honeycomb#all-xrays" data-t="honeycomb">See all {XTAG_N["honeycomb"]} honeycomb paddles &rarr;</a></div>
+    <div class="tool"><div class="ico">8</div><h3>Honeycomb cells are about 7 to 8.5 mm</h3><p>Nearly every honeycomb core we've measured falls in that range. The Vanwin Alpha Control, the 11SIX24 Hurache-X Alpha Pro Power (both about 10 mm) and the Engage Axiom Elongated (about 10.3 mm) are the only large-cell paddles so far.</p><a class="more xtag" href="?core=honeycomb#all-xrays" data-t="honeycomb">See all {XTAG_N["honeycomb"]} honeycomb paddles &rarr;</a></div>
     <div class="tool"><div class="ico">F</div><h3>Foam has taken over</h3><p>{sum(1 for x in XRAY if "foam" in x["tags"])} of {len(XRAY)} paddles have no honeycomb in the face: full foam cores (EPP, MPP, EVA or dual-density), usually inside a denser perimeter ring.</p><a class="more xtag" href="?core=foam#all-xrays" data-t="foam">See all {XTAG_N["foam"]} full foam paddles &rarr;</a></div>
     <div class="tool"><div class="ico">R</div><h3>Rings range from about 7 to 28 mm</h3><p>Perimeter rings vary a lot, from about 7 to 8 mm (Jelly Bean 2, Kamito Dominus) to 26 to 28 mm (Facolos Elite X 2.0, Luzz Inferno 2).</p></div>
   </div>

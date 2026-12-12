@@ -3827,7 +3827,8 @@
      "size": "16.5\" x 7.5\"",
      "handle": "5.5\"",
      "grip": "4.125\"",
-     "approval": "USAP"
+     "approval": "USAP",
+     "tested": "thrive-ignite-elongated"
     },
     {
      "model": "Ignite Foam ARC Elongated",
@@ -4194,7 +4195,8 @@
      "shape": "Elongated",
      "price": 199.99,
      "url": "https://engagepickleball.com/products/engage-axiom-elongated-pickleball-paddle",
-     "face": "Gritted surface"
+     "face": "Gritted surface",
+     "tested": "engage-axiom-elongated"
     },
     {
      "model": "Axiom Widebody",
