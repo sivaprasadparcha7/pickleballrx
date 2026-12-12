@@ -94,6 +94,15 @@ NAMES = {
  "volair-cmd-hybrid": ("volair-cmd-hybrid", "Volair CMD Hybrid 16mm", "Volair"),
  "gearbox-power-v2": ("gearbox-gbx-power-v2", "Gearbox GBX Power V2", "Gearbox"),
  "slapp-sho-x-hybrid": ("slapp-sho-x-hybrid", "Slapp SHO-X Hybrid", "Slapp"),
+ "crbn-trufoam-barrage": ("crbn-trufoam-barrage", "CRBN TruFoam Barrage 14mm", "CRBN"),
+ "diadem-flex-elongated": ("diadem-edge-flex-pro", "Diadem Edge Flex Pro", "Diadem"),
+ "dpradix-invicta-v": ("dpradix-invicta-v", "DPRADIX Invicta V", "DPRADIX"),
+ "engage-axiom-elongated": ("engage-axiom-elongated", "Engage Axiom Elongated 16mm", "Engage"),
+ "ethos-dunamis-pro": ("ethos-dunamis-pro-16mm", "Ethos Dunamis Pro 16mm", "Ethos"),
+ "flik-falcon": ("flik-falcon", "FLiK Falcon Elongated", "FLiK"),
+ "luzz-inferno-2-m3": ("luzz-inferno-2-m3", "Luzz Inferno 2 M3", "Luzz"),
+ "pickleball-freakshow": ("pickleball-freak-show", "Pickleball Freak Show (two-handed backhand)", "Freak Show"),
+ "thrive-ignite-elongated": ("thrive-ignite-elongated", "Thrive Ignite Elongated", "Thrive"),
 }
 
 REELS = {
@@ -121,6 +130,7 @@ CENTER = {
  "gearbox-gx2": "carbon",                  # SST 2.0 carbon ribs, not honeycomb (Siva 2026-11-25)
  "gearbox-pressure-x-8e": "foam",          # carbon ribs inside foam: counts as foam (Siva 2026-11-25)
  "gearbox-pressure-xm": "foam",
+ "dpradix-invicta-v": "foam",              # EPP foam face; honeycomb only in the throat and handle
  # Li-Ning HyperPower 90C (MPP foam), Standout CF4 and Wika QD Fire 2 read as foam (Siva 2026-11-28).
 }
 
