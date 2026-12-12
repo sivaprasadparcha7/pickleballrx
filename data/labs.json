@@ -187,6 +187,10 @@
   {
    "name": "Luzz Inferno2 M3",
    "surface": "Aero-Green silicon carbide"
+  },
+  {
+   "name": "Grit Pickleball E2CF",
+   "surface": "Carbon fiber face"
   }
  ],
  "wear": [
@@ -224,7 +228,7 @@
  "compare": [
   {
    "title": "Bread & Butter LOCO 2 (Space Dust) vs 11SIX24 HexGrit",
-   "text": "A close cousin of HexGrit, but with larger, more raised beads. L and M lenses, matched light."
+   "text": "A close cousin of HexGrit, but with larger, more raised beads. L and M lenses, matched light. Hayear 4K follow-up (Dec 2026): at the throat of both paddles, under matched ring light and side light, the two could not be told apart. Sparkle counts and sizes overlapped, and dark pooled patches covered about 4–7% of the frame on both. Visual only, not a chemistry test."
   },
   {
    "title": "Volair CMD vs 11SIX24 HexGrit",
@@ -241,16 +245,36 @@
   {
    "title": "Grit Pickleball E1 CW vs E1 TW",
    "text": "The same tight plain carbon weave. The TW adds titanium strands woven through in a grid every few squares; the CW is a uniform dark weave under a thin glossy coat."
+  },
+  {
+   "title": "Pickle Poppers Pop N Rush (MagmaGrit) vs Honolulu J6CR (Crystal Blue)",
+   "text": "Hayear 4K at the same zoom: the same type of clear, angular, glassy crystal on the same kind of carbon weave, each crystal set in a pool of resin. The obvious difference is resin color (pink-red vs blue). Pop N Rush showed noticeably more crystals per area, but the two paddles were not the same age."
+  },
+  {
+   "title": "Speed Up Tide carbon layup (labeled)",
+   "text": "A woven plain weave of T700 carbon: two sets of tows crossing at 90°, over one and under one. Speed Up lists it as ±45° T700, meaning the weave is laid diagonally to the paddle's length."
+  },
+  {
+   "title": "Look-alike grits",
+   "text": "Surfaces that look the same under our microscopes. The HexGrit family: 11SIX24 HexGrit, Volair CMD (licensed HexGrit) and Bread & Butter LOCO 2 (Space Dust Grit). Pop N Rush and Honolulu J6CR: same type of crystal, different resin color. The SpinLock family: Gearbox Pressure X 8E and Gearbox GBX Power. Visual only: not a chemistry, durability or play test."
   }
  ],
  "grit_notes": [
   {
+   "paddle": "Grit Pickleball E2CF",
+   "text": "Carbon fiber face. A regular plain carbon weave with flat, wide tows under a smooth clear coat; the texture comes from the carbon weave itself. Similar in look to the E1 CW. Imaged on the new Hayear 4K microscope."
+  },
+  {
+   "paddle": "RPM Q2 (16mm)",
+   "text": "CarbonBite Surface Technology, the same surface RPM uses on the Friction Pro V2 (#38). Crisp plain carbon weave with a glossy finish; the texture comes from the carbon itself."
+  },
+  {
    "paddle": "Luzz Inferno2 M3",
-   "text": "Aero-Green SiC. Angular green silicon carbide crystals with sharp, glassy edges, evenly scattered over a tight plain carbon weave. Separate from the Aero-Black Inferno2 (#8)."
+   "text": "Aero-Green SiC. Angular green silicon carbide crystals with sharp, glassy edges, evenly scattered (roughly one crystal every 2–4 weave squares) over a tight plain carbon weave. Separate from the Aero-Black Inferno2 (#8). The first paddle imaged on the new Hayear 4K microscope."
   },
   {
    "paddle": "Slapp Sho",
-   "text": "3K woven carbon fiber. A 3K plain weave with a matte, frosted finish on the tows. The texture comes from the raw carbon weave itself, with no added grit."
+   "text": "3K woven carbon fiber. A 3K plain weave with a matte, frosted finish on the tows. The texture comes from the raw carbon weave itself, with no added grit. Compared with the glossy GBX Power V1 (#45), the surface looks rougher and more matte. The paddle photographed is a used one, cleaned before imaging."
   },
   {
    "paddle": "Gearbox GBX Power V1 (Gen 3)",
@@ -747,5 +771,5 @@
    ]
   }
  ],
- "updated": "2026-12-05"
+ "updated": "2026-12-12"
 }
