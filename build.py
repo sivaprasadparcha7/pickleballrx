@@ -1359,11 +1359,65 @@ cmp_gallery = gallery([
     ("card-grit-e1-cw.jpg", f'<img class="product-thumb" src="assets/paddles/product/grit-e1-cw.jpg" alt="Grit E1 CW" width="40" height="60" loading="lazy">' + f"<strong>Grit E1 CW</strong> &middot; L and M lenses {NOT_USAP}", "Grit E1 CW under the microscope"),
     ("card-grit-e1-tw.jpg", f'<img class="product-thumb" src="assets/paddles/product/grit-e1-tw.jpg" alt="Grit E1 TW" width="40" height="60" loading="lazy">' + f"<strong>Grit E1 TW</strong> &middot; L and M lenses {NOT_USAP}", "Grit E1 TW under the microscope"),
 ])
+# Grit in 3D: rotating 3D views made from 4K microscope photos (Siva's grit library, Dec 2026).
+# (slug in assets/grit/3d/, name, surface, text, Grit Lab collection name to link to or None)
+GRIT_3D = [
+    ("pop-n-rush", "Pop N Rush", "MagmaGrit", "Tall, tightly packed clear crystals set in a pink-red resin. The most dramatic peaks in our collection: the grit stands well above the carbon weave.", "Pickle Poppers Pop N Rush"),
+    ("luzz-cannon-xpp", "Luzz Cannon XPP", "Green SiC", "Large clear-to-green silicon carbide crystals that sit up like mounds on a coarser carbon weave.", "Luzz Cannon XPP M1"),
+    ("honolulu-j6cr", "Honolulu J6CR", "Crystal Blue", "Clear, angular crystals scattered over a blue resin. Fewer crystals than Pop N Rush, but each one stands out as a distinct peak.", "Honolulu J6CR"),
+    ("luzz-inferno2-m3", "Luzz Inferno2 M3", "Aero-Green SiC", "Angular green silicon carbide (Aero-Green SiC) spread evenly across the face, giving a field of small, sharp peaks.", "Luzz Inferno2 M3"),
+    ("arronax-kvl-005-starry", "Arronax KVL 005 Starry Series", "Grit + gold flakes", "Scattered grit peaks across the weave. The gold flakes are decorative and lie flat, so we kept them flat in the 3D view.", "Arronax KVL 005 Starry Series"),
+    ("rpm-jade", "RPM Jade", "SICmatrix", "A fine, dense texture with small SICmatrix crystals scattered across it. Peaks are short compared with the big-crystal grits.", "RPM Jade"),
+    ("11six24-jelly-bean-2", "11SIX24 Jelly Bean 2", "HexGrit", "A fine, beaded texture: lots of small grit bumps spread across the weave rather than a few tall crystals.", "11SIX24 HexGrit"),
+    ("bread-butter-loco-2", "Bread & Butter LOCO 2", "Space Dust", "A fine, beaded texture with small bumps, looking much like HexGrit under our microscope.", "Bread & Butter LOCO 2"),
+    ("facolos-elite-x-v2", "Facolos Elite X V2.0", "TrueGrit", "Small grit points spread over the weave, giving a fine, even texture.", "Facolos TrueGrit"),
+    ("gearbox-spinlock", "Gearbox SpinLock", "SpinLock", "Fine, dense grit packed low into the weave. Grip comes from many small points rather than a few tall crystals.", None),
+    ("aireo-cyclone", "Aireo Cyclone", "Nanograph", "A fine, even surface with very low relief and only a few tiny bumps.", None),
+    ("evolv-carbonskyn", "Evolv CarbonSkyn", "CarbonSkyn", "A textured carbon surface with low, even relief across the whole weave and no tall peaks.", "Evolv"),
+    ("speed-up-tide", "Speed Up Tide", "T700 carbon", "Raw T700 carbon weave texture. The relief comes from the weave itself; there are no grit peaks.", "Speed Up Tide"),
+]
+GRIT_3D_DISCLAIMER = "3D illustrations made from microscope photos. Peak height is shaded from the image, not measured, and the views compare how the grit looks, not how it plays. Paddles shot at a different zoom (Inferno2 M3, Cannon XPP) should be compared by look, not crystal size."
+_grit_collection = {g["name"] for g in LABS["grit"]}
+
+
+def grit3d_card(i, item):
+    slug, name, surface, text, coll = item
+    base = f"assets/grit/3d/{slug}"
+    if not os.path.exists(os.path.join(OUT, base + ".mp4")):
+        return ""
+    alt = f"3D microscope view of the {name} paddle face showing its {surface} grit."
+    links = f'<a href="{base}.jpg">3D still</a>'
+    if coll in _grit_collection:
+        links += f' &middot; <a href="#{slugify(coll)}">Microscope photo</a>'
+    return (f'<figure class="lab-item" id="3d-{slug}">'
+            f'<video data-lazy-src="{base}.mp4" poster="{base}-poster.jpg" muted loop playsinline preload="none" width="540" height="960" aria-label="{e(alt)}"></video>'
+            f'<figcaption><span class="muted" style="font-size:.78rem">#{i + 1}</span> <strong style="color:var(--ink)">{e(name)}</strong> &middot; {e(surface)}'
+            f'<p>{e(text)}</p><p style="font-size:.8rem">{links}</p></figcaption></figure>')
+
+
+grit3d_cards = "".join(grit3d_card(i, g) for i, g in enumerate(GRIT_3D))
+grit3d_all = "assets/grit/3d/grit-3d-all.jpg"
+grit3d_section = "" if not grit3d_cards else f"""
+<section id="grit-in-3d">
+  <div class="section-head"><div><h2>Grit in 3D</h2><p class="section-lead">See paddle grit the way the ball feels it. We photograph each paddle face under a 4K microscope and turn the image into a rotating 3D view, so you can see which grits stand tall and which ones form a fine, even texture.</p></div></div>
+  <div class="note">{GRIT_3D_DISCLAIMER}</div>
+  <h3>How we make these</h3>
+  <ul class="g3d-method">
+    <li>Each paddle face is photographed under a 4K digital microscope (Hayear 4K; Inferno2 M3 and Cannon XPP were shot at a different zoom).</li>
+    <li>Crystals and grit particles are picked out from the weave by their shape, brightness and color; thin, straight fiber highlights are filtered out so they are not counted as grit.</li>
+    <li>Decorative flakes (for example Arronax's gold flakes) are kept flat.</li>
+    <li>The result is rendered as a slowly rotating 3D surface.</li>
+  </ul>
+  {f'<figure style="max-width:700px;margin:22px auto 6px"><a href="{grit3d_all}"><img src="{grit3d_all}" alt="Grid of 13 rotating 3D microscope views of pickleball paddle grit, from Pop N Rush&#39;s tall crystals to Speed Up Tide&#39;s raw carbon weave." width="1400" height="1678" loading="lazy" style="width:100%;height:auto;border-radius:10px"></a><figcaption class="muted" style="font-size:.88rem;margin-top:6px;text-align:center">13 paddles in 3D, from the tallest crystals to the finest texture.</figcaption></figure>' if os.path.exists(os.path.join(OUT, grit3d_all)) else ""}
+  <h3 style="margin-top:22px">Tallest crystals to finest texture</h3>
+  <div class="g3d-grid">{grit3d_cards}</div>
+</section>"""
 write("grit.html", page("Grit Lab: pickleball paddle grit under a microscope | Pickleball Rx", f"""
 <section class="hero" style="padding:44px 0"><div class="wrap" style="grid-template-columns:1fr"><div>
   <span class="tag">Grit Lab</span>
   <h1>{len(LABS["grit"])} paddle faces under a <em>4K microscope</em>.</h1>
   <p>We photograph every paddle's surface up close, match it to the brand's own name for its grit, and track how it wears after real play.</p>
+  {'<p><a class="btn" href="#grit-in-3d">New: see the grit in 3D &darr;</a></p>' if grit3d_cards else ''}
 </div></div></section>
 <div class="wrap">
 <section>
@@ -1380,7 +1434,7 @@ write("grit.html", page("Grit Lab: pickleball paddle grit under a microscope | P
   {('<div style="max-width:620px;margin:0 auto 26px">' + collection_fig + '</div>') if collection_fig else ""}
   <h3>Each paddle up close</h3>
   <div class="lab-grid">{grit_cards}</div>
-</section>
+</section>{grit3d_section}
 <section>
   <h2>Newest additions</h2>
   <div class="tools">{note_cards}</div>
