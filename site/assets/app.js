@@ -336,3 +336,24 @@
     a.parentNode.replaceChild(d, a);
   });
 })();
+
+/* ---------- Grit in 3D: load and play clips only while on screen ---------- */
+(function () {
+  var vids = document.querySelectorAll('video[data-lazy-src]');
+  if (!vids.length) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function load(v) { if (!v.src) { v.src = v.dataset.lazySrc; } }
+  if (reduce || !('IntersectionObserver' in window)) {
+    /* no autoplay: show the poster with controls; nothing downloads until play is pressed (preload=none) */
+    vids.forEach(function (v) { v.controls = true; load(v); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      var v = en.target;
+      if (en.isIntersecting) { load(v); var p = v.play(); if (p && p.catch) p.catch(function () { v.controls = true; }); }
+      else if (v.src) { v.pause(); }
+    });
+  }, { rootMargin: '200px 0px', threshold: 0.25 });
+  vids.forEach(function (v) { io.observe(v); });
+})();

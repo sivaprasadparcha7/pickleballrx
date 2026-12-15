@@ -480,3 +480,10 @@ tr.rx-hit > td, tr.rx-hit > th { animation: rx-hit-row 2.6s ease-out 1; }
 .arm-tabs:not([hidden]) ~ .elbow-card { margin-top: 0; }
 .elbow-card .arm-score span { display: block; max-width: 120px; }
 @media (max-width: 560px) { .arm-tabs { flex-wrap: nowrap; gap: 6px; } .arm-tabs button { flex: 1; padding: 9px 10px; font-size: .92rem; white-space: nowrap; } .arm-tabs button span { display: block; margin: 0; font-size: .68rem; } }
+/* Grit in 3D */
+.g3d-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); margin-top: 18px; align-items: start; }
+.g3d-grid .lab-item video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; background: #1a2240; }
+.g3d-grid .lab-item figcaption p { margin: 6px 0 0; font-size: .85rem; line-height: 1.45; }
+.g3d-method { margin: 10px 0 0; padding-left: 20px; }
+.g3d-method li { margin: 4px 0; }
+@media (max-width: 520px) { .g3d-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } .g3d-grid .lab-item figcaption { padding: 8px 10px; } }
