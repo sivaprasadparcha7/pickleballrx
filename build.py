@@ -1371,7 +1371,7 @@ GRIT_3D = [
     ("11six24-jelly-bean-2", "11SIX24 Jelly Bean 2", "HexGrit", "A fine, beaded texture: lots of small grit bumps spread across the weave rather than a few tall crystals.", "11SIX24 HexGrit"),
     ("bread-butter-loco-2", "Bread & Butter LOCO 2", "Space Dust", "A fine, beaded texture with small bumps, looking much like HexGrit under our microscope.", "Bread & Butter LOCO 2"),
     ("facolos-elite-x-v2", "Facolos Elite X V2.0", "TrueGrit", "Small grit points spread over the weave, giving a fine, even texture.", "Facolos TrueGrit"),
-    ("gearbox-spinlock", "Gearbox SpinLock", "SpinLock", "Fine, dense grit packed low into the weave. Grip comes from many small points rather than a few tall crystals.", None),
+    ("gearbox-spinlock", "Gearbox SpinLock", "SpinLock", "Fine, dense grit packed low into the weave. Grip comes from many small points rather than a few tall crystals. SpinLock is the same grit on all Gearbox paddles.", ["Gearbox Pressure X 8E", "Gearbox GBX Power"]),
     ("aireo-cyclone", "Aireo Cyclone", "Nanograph", "A fine, even surface with very low relief and only a few tiny bumps.", None),
     ("evolv-carbonskyn", "Evolv CarbonSkyn", "CarbonSkyn", "A textured carbon surface with low, even relief across the whole weave and no tall peaks.", "Evolv"),
     ("speed-up-tide", "Speed Up Tide", "T700 carbon", "Raw T700 carbon weave texture. The relief comes from the weave itself; there are no grit peaks.", "Speed Up Tide"),
@@ -1387,8 +1387,9 @@ def grit3d_card(i, item):
         return ""
     alt = f"3D microscope view of the {name} paddle face showing its {surface} grit."
     links = f'<a href="{base}.jpg">3D still</a>'
-    if coll in _grit_collection:
-        links += f' &middot; <a href="#{slugify(coll)}">Microscope photo</a>'
+    colls = [c for c in (coll if isinstance(coll, list) else [coll]) if c in _grit_collection]
+    for c in colls:
+        links += f' &middot; <a href="#{slugify(c)}">Microscope photo' + (f' ({e(c)})' if len(colls) > 1 else '') + '</a>'
     return (f'<figure class="lab-item" id="3d-{slug}">'
             f'<video data-lazy-src="{base}.mp4" poster="{base}-poster.jpg" muted loop playsinline preload="none" width="540" height="960" aria-label="{e(alt)}"></video>'
             f'<figcaption><span class="muted" style="font-size:.78rem">#{i + 1}</span> <strong style="color:var(--ink)">{e(name)}</strong> &middot; {e(surface)}'
