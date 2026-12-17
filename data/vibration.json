@@ -1,7 +1,7 @@
 {
   "_how_to_edit": "Arm Lab (vibration test) data. Add a paddle to 'arm', 'elbow', 'offcenter' and/or 'stiffness', change 'updated', then run python3 build.py. Arm Score: higher = more arm-friendly, reference paddle = 100. Optional keys: link (page the name links to when there is no X-ray), photo (file in site/assets/paddles/product/), xray (slug in site/xray/), used, reference, second_tester (shows the 'Second tester' chip and the footnote in 'second_tester_note'), approx (stiffness value shown with ~). A paddle from a later session: set session (a key in 'sessions'), leave shock/buzz/fade/twist as null (shown as dashes) and add vs_ref {shock, buzz, twist} and specs; it then also appears in that session's table. A session may also carry its own 'columns'/'rows' table, 'points' and a footnote 'mark' (†, ‡). Elbow: 'rows' (latest session, score = average of fh and bh) and 'earlier' (older session table).",
   "updated": "Dec 16, 2026",
-  "arm_tested": "Nov 21, 2026 (Franklin Dynasty Whip: Nov 23, second tester; † paddles: Nov 30, second session; ‡ paddles: Dec 11, forehand score; § paddles: Dec 16, forehand score)",
+  "arm_tested": "Nov 21, 2026 (Franklin Dynasty Whip: Nov 23, second tester; † paddles: Nov 30, second session; ‡ paddles: Dec 11, forehand score; § paddles: Dec 16, average of forehand and backhand)",
   "reference": "Grit E2 CF (new)",
   "headline": "The Evolv (6 months of use) is still the most arm-friendly, and our Dec 16 repeat confirmed it; of the newest paddles, the Aireo Cyclone and Mon Ami Square were the gentlest, and the Speedup Tide Hybrid was the harshest at the wrist.",
   "weights": [
@@ -197,7 +197,7 @@
     },
     {
       "paddle": "Aireo Cyclone",
-      "score": 114,
+      "score": 108,
       "xray": "aireo-cyclone",
       "shock": null,
       "buzz": null,
@@ -216,7 +216,7 @@
     },
     {
       "paddle": "Pickle Poppers Pop N Rush",
-      "score": 104,
+      "score": 89,
       "xray": "pickle-poppers-pop-n-rush",
       "shock": null,
       "buzz": null,
@@ -226,7 +226,7 @@
     },
     {
       "paddle": "CRBN TruFoam Barrage",
-      "score": 87,
+      "score": 83,
       "xray": "crbn-trufoam-barrage",
       "shock": null,
       "buzz": null,
@@ -236,7 +236,7 @@
     },
     {
       "paddle": "Speedup Tide Hybrid (new)",
-      "score": 77,
+      "score": 74,
       "shock": null,
       "buzz": null,
       "fade": null,
@@ -516,7 +516,7 @@
       "mark": "§",
       "title": "Five new paddles, plus repeats of the Evolv and the RPM Jade",
       "copy": "Sensors on the handle, wrist and elbow recorded the same hits, for forehand and backhand blocks. The Grit runs at the start and end of the session matched on backhands but drifted a lot on forehands, so the backhand scores are the more reliable ones this time.",
-      "note": "Tested Dec 16, 2026 with sensors on the handle, wrist and elbow, for forehand and backhand blocks. The main ranking shows the forehand score, matching the standard test. On forehands the Grit's readings dropped by about a third between the start and end of the session (softer blocks late in the session, or the ball machine slowing), so forehand scores are corrected for that drift and are tentative. Backhand scores barely needed correction. Face (ring) values were measured hand-held, so treat them as ±10%.",
+      "note": "Tested Dec 16, 2026 with sensors on the handle, wrist and elbow, for forehand and backhand blocks. The main ranking shows the average of the forehand and backhand scores. On forehands the Grit's readings dropped by about a third between the start and end of the session (softer blocks late in the session, or the ball machine slowing), so forehand scores are corrected for that drift and are tentative. Backhand scores barely needed correction. Face (ring) values were measured hand-held, so treat them as ±10%.",
       "columns": [
         "Arm Score forehand",
         "Arm Score backhand",
