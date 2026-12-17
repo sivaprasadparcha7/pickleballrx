@@ -1694,6 +1694,7 @@ EL = VIB.get("elbow")
 elbow_ladder = "".join(
     f'<li class="arm-row tier-elbow" id="elbow-{arm_anchor(p)[4:]}"><span class="arm-rank">{i}</span>{arm_thumb(p)}'
     f'<div class="arm-main"><div class="arm-name">{e(p["paddle"])}' + (' <span class="arm-chip ref">Reference</span>' if p.get("reference") else "")
+    + (f' <span class="arm-chip session">{e(p["tested"])}</span>' if p.get("tested") else "")
     + f'</div><div class="arm-track"><span class="arm-fill" style="width:{p["score"] / _arm_max * 100:.1f}%"></span><span class="arm-ref" style="left:{100 / _arm_max * 100:.1f}%" title="Reference = 100"></span></div></div>'
     f'<div class="arm-score"><b>{p["score"]}</b><span>{"Reference" if p.get("reference") else "FH " + str(p["fh"]) + " &middot; BH " + str(p["bh"])}</span></div></li>'
     for i, p in enumerate(sorted(EL["rows"], key=lambda p: -p["score"]), 1)) if EL else ""
@@ -1707,7 +1708,7 @@ stiff_bars = "".join(
     + (' <span class="arm-chip">No Arm Score yet</span>' if p.get("no_arm") else "")
     + (' <span class="arm-chip second">Second tester</span>' if p.get("second_tester") else "")
     + f'<span class="muted stf-date">Tested {e(p["tested"])}</span></div>'
-    f'<div class="stf-track"><span class="stf-fill" style="width:{p["hz"] / _stf_max * 100:.1f}%"></span><b>{"~" if p.get("approx") else ""}{p["hz"]} Hz</b></div></li>'
+    f'<div class="stf-track"><span class="stf-fill" style="width:{p["hz"] / _stf_max * 100:.1f}%"></span><b>{"~" if p.get("approx") else ""}{e(p.get("label") or str(p["hz"]))} Hz</b></div></li>'
     for p in _stf)
 stiff_flags = "".join(f'<li>* {e(p["flag"])}</li>' for p in _stf if p.get("flag"))
 no_arm = [p["paddle"] for p in _stf if p.get("no_arm")]
@@ -1766,8 +1767,9 @@ write("arm-score.html", page("Arm Score: Pickleball Paddle Vibration Test, Arm-F
   <p class="section-lead"><strong>{e(EL["headline"])}</strong></p>
   <p class="muted" style="max-width:75ch">{e(EL["lead"])}</p></div></div>
   <div class="arm-factory" style="margin-bottom:18px"><div class="ico">!</div><div><strong>Correction ({e(EL["date"].replace(", 2026", ""))}):</strong> {e(EL["correction"])}</div></div>
-  <h3>Elbow Score, {e(EL["date"])} (average of forehand and backhand)</h3>
+  <h3>{e(EL.get("title") or "Elbow Score, " + EL["date"] + " (average of forehand and backhand)")}</h3>
   <ol class="arm-ladder">{elbow_ladder}</ol>
+  {f'<p class="arm-foot">{e(EL["session_note"])}</p>' if EL.get("session_note") else ""}
   {f"""<h3 style="margin-top:22px">Earlier elbow test: Nov 30, backhand only (recalculated without buzz)</h3>
   <div class="table-wrap" style="max-width:520px"><table class="db arm-table" style="min-width:0;width:100%">
     <thead><tr><th>Paddle ({e(EL["earlier"]["label"])})</th><th class="arm-col">Elbow Score</th></tr></thead>
@@ -1844,6 +1846,7 @@ write("arm-score.html", page("Arm Score: Pickleball Paddle Vibration Test, Arm-F
     <li><strong>Paddle age matters:</strong> the Evolv (6 months) and Speedup Tide were used paddles; a new copy may score differently.</li>
     <li><strong>Not medical advice:</strong> the test measures vibration and comfort, not injury risk.</li>
     <li><strong>Nov 30 session:</strong> those four paddles are scored against the reference with a drift correction, so their scores are tentative until repeated.</li>
+    <li><strong>Dec 16 session:</strong> forehand readings on the reference paddle drifted a lot during the session, so those forehand scores are corrected for it and tentative; backhand scores are reliable.</li>
     <li><strong>Second tester:</strong> the Franklin Dynasty Whip was tested by a second player (Daniel) and scaled to the shared reference paddle; compare it loosely.</li>
     <li><strong>Coming next:</strong> more paddles, repeat runs on different days, more second-tester checks, and a blind feel test against the Arm Score.</li>
   </ul>
