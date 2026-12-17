@@ -1,9 +1,9 @@
 {
   "_how_to_edit": "Arm Lab (vibration test) data. Add a paddle to 'arm', 'elbow', 'offcenter' and/or 'stiffness', change 'updated', then run python3 build.py. Arm Score: higher = more arm-friendly, reference paddle = 100. Optional keys: link (page the name links to when there is no X-ray), photo (file in site/assets/paddles/product/), xray (slug in site/xray/), used, reference, second_tester (shows the 'Second tester' chip and the footnote in 'second_tester_note'), approx (stiffness value shown with ~). A paddle from a later session: set session (a key in 'sessions'), leave shock/buzz/fade/twist as null (shown as dashes) and add vs_ref {shock, buzz, twist} and specs; it then also appears in that session's table. A session may also carry its own 'columns'/'rows' table, 'points' and a footnote 'mark' (†, ‡). Elbow: 'rows' (latest session, score = average of fh and bh) and 'earlier' (older session table).",
-  "updated": "Dec 11, 2026",
-  "arm_tested": "Nov 21, 2026 (Franklin Dynasty Whip: Nov 23, second tester; † paddles: Nov 30, second session; ‡ paddles: Dec 11, forehand score)",
+  "updated": "Dec 16, 2026",
+  "arm_tested": "Nov 21, 2026 (Franklin Dynasty Whip: Nov 23, second tester; † paddles: Nov 30, second session; ‡ paddles: Dec 11, forehand score; § paddles: Dec 16, forehand score)",
   "reference": "Grit E2 CF (new)",
-  "headline": "The Evolv (6 months of use) and the RPM Jade are still the most arm-friendly on forehand blocks; of the newest paddles, the Facolos Elite X 2.0 was the gentlest across forehand and backhand.",
+  "headline": "The Evolv (6 months of use) is still the most arm-friendly, and our Dec 16 repeat confirmed it; of the newest paddles, the Aireo Cyclone and Mon Ami Square were the gentlest, and the Speedup Tide Hybrid was the harshest at the wrist.",
   "weights": [
     [
       "Shock to wrist",
@@ -194,6 +194,54 @@
         "twist": "about the same"
       },
       "specs": "7.70 oz / 111 / 6.15"
+    },
+    {
+      "paddle": "Aireo Cyclone",
+      "score": 114,
+      "xray": "aireo-cyclone",
+      "shock": null,
+      "buzz": null,
+      "fade": null,
+      "twist": null,
+      "session": "dec16"
+    },
+    {
+      "paddle": "Mon Ami Square",
+      "score": 108,
+      "shock": null,
+      "buzz": null,
+      "fade": null,
+      "twist": null,
+      "session": "dec16"
+    },
+    {
+      "paddle": "Pickle Poppers Pop N Rush",
+      "score": 104,
+      "xray": "pickle-poppers-pop-n-rush",
+      "shock": null,
+      "buzz": null,
+      "fade": null,
+      "twist": null,
+      "session": "dec16"
+    },
+    {
+      "paddle": "CRBN TruFoam Barrage",
+      "score": 87,
+      "xray": "crbn-trufoam-barrage",
+      "shock": null,
+      "buzz": null,
+      "fade": null,
+      "twist": null,
+      "session": "dec16"
+    },
+    {
+      "paddle": "Speedup Tide Hybrid (new)",
+      "score": 77,
+      "shock": null,
+      "buzz": null,
+      "fade": null,
+      "twist": null,
+      "session": "dec16"
     }
   ],
   "offcenter_lead": "Off-center hits sent 38–114% more shock to the wrist than center hits; the Evolvs were the most forgiving and the RPM Jade the least.",
@@ -329,6 +377,31 @@
       "paddle": "CRBN TruFoam Genesis",
       "hz": 298,
       "tested": "Dec 11, 2026"
+    },
+    {
+      "paddle": "Aireo Cyclone",
+      "hz": 360,
+      "approx": true,
+      "tested": "Dec 16, 2026 (hand-held)"
+    },
+    {
+      "paddle": "Mon Ami Square",
+      "hz": 370,
+      "approx": true,
+      "tested": "Dec 16, 2026 (hand-held)"
+    },
+    {
+      "paddle": "Pickle Poppers Pop N Rush",
+      "hz": 369,
+      "approx": true,
+      "tested": "Dec 16, 2026 (hand-held)"
+    },
+    {
+      "paddle": "CRBN TruFoam Barrage",
+      "hz": 318,
+      "approx": true,
+      "tested": "Dec 16, 2026 (hand-held)",
+      "label": "315–320"
     }
   ],
   "grip_test": {
@@ -436,10 +509,112 @@
           "a little gentler than the Grit on both shots, with one of the softest faces we've tested and low buzz on forehands."
         ]
       ]
+    },
+    "dec16": {
+      "label": "Dec 16 session",
+      "date": "Dec 16, 2026",
+      "mark": "§",
+      "title": "Five new paddles, plus repeats of the Evolv and the RPM Jade",
+      "copy": "Sensors on the handle, wrist and elbow recorded the same hits, for forehand and backhand blocks. The Grit runs at the start and end of the session matched on backhands but drifted a lot on forehands, so the backhand scores are the more reliable ones this time.",
+      "note": "Tested Dec 16, 2026 with sensors on the handle, wrist and elbow, for forehand and backhand blocks. The main ranking shows the forehand score, matching the standard test. On forehands the Grit's readings dropped by about a third between the start and end of the session (softer blocks late in the session, or the ball machine slowing), so forehand scores are corrected for that drift and are tentative. Backhand scores barely needed correction. Face (ring) values were measured hand-held, so treat them as ±10%.",
+      "columns": [
+        "Arm Score forehand",
+        "Arm Score backhand",
+        "Average",
+        "Face (ring)"
+      ],
+      "rows": [
+        [
+          "Evolv (6 months of use)",
+          123,
+          123,
+          123,
+          "~414 Hz"
+        ],
+        [
+          "Aireo Cyclone",
+          114,
+          101,
+          108,
+          "~360 Hz"
+        ],
+        [
+          "Mon Ami Square",
+          108,
+          108,
+          108,
+          "~370 Hz"
+        ],
+        [
+          "Grit E2 CF (reference)",
+          100,
+          100,
+          100,
+          "~399 Hz"
+        ],
+        [
+          "RPM Jade",
+          113,
+          83,
+          98,
+          "~600 Hz"
+        ],
+        [
+          "Pickle Poppers Pop N Rush",
+          104,
+          74,
+          89,
+          "~369 Hz"
+        ],
+        [
+          "CRBN TruFoam Barrage",
+          87,
+          79,
+          83,
+          "~315–320 Hz"
+        ],
+        [
+          "Speedup Tide Hybrid (new)",
+          77,
+          71,
+          74,
+          "–"
+        ]
+      ],
+      "points": [
+        [
+          "Evolv (6 months of use)",
+          "the most arm-friendly again, repeating its Nov 21 result. Its edge is low buzz: about 45% less than the Grit on both forehands and backhands."
+        ],
+        [
+          "Aireo Cyclone",
+          "the gentlest new paddle. Its edge is lower shock on forehands, including 22% less shock at the elbow than the Grit. On backhands it was about even with the Grit at the wrist."
+        ],
+        [
+          "Mon Ami Square",
+          "steady on both shots: on backhands it sent 11% less shock to the wrist and the elbow, and it twisted the least of any paddle in the session. It is sold with handle vibration damping; we saw lower handle buzz on forehands only."
+        ],
+        [
+          "RPM Jade",
+          "a split result: about half the Grit's buzz on forehands, but 63% more on backhands."
+        ],
+        [
+          "Pickle Poppers Pop N Rush",
+          "close to the Grit on forehands, but on backhands it sent 29% more shock and 76% more buzz."
+        ],
+        [
+          "CRBN TruFoam Barrage",
+          "more buzz than the Grit (50% more on forehands, 85% more on backhands), and about even with the Grit at the elbow."
+        ],
+        [
+          "Speedup Tide Hybrid (new)",
+          "the harshest at the wrist, with nearly twice the Grit's buzz on forehands and more than double on backhands. Yet it was gentler than the Grit at the elbow: the forearm filters out most of that buzz."
+        ]
+      ]
     }
   },
   "elbow": {
-    "headline": "At the elbow, the differences between paddles shrink: the forearm absorbs most of the jolt before it gets there. The Grit E2 CF has been among the gentlest at the elbow in both sessions so far.",
+    "headline": "At the elbow, the differences between paddles shrink: the forearm absorbs most of the jolt before it gets there. The Aireo Cyclone has the highest Elbow Score so far, and the Speedup Tide Hybrid, the harshest paddle at the wrist on Dec 16, was among the gentlest at the elbow.",
     "lead": "A separate sensor sits on the outer elbow bone (lateral epicondyle), where the forearm extensor tendons attach. Since Dec 11 it records the same hits as the wrist sensor, for forehand and backhand blocks. The Elbow Score compares shock reaching the elbow (the main part), how long the paddle keeps ringing and how much the hit twists the arm, against the reference paddle.",
     "correction": "Our first elbow test (Nov 30) suggested that buzz travels up to the elbow almost undiminished. With the improved setup, buzz at the elbow measures essentially zero: the earlier reading came through the sensor cable, not the arm. Buzz is no longer part of the Elbow Score, and the Nov 30 scores below are recalculated without it.",
     "date": "Dec 11, 2026",
@@ -449,20 +624,23 @@
         "score": 110,
         "fh": 112,
         "bh": 107,
-        "photo": "facolos-elite-x-2-0.jpg"
+        "photo": "facolos-elite-x-2-0.jpg",
+        "tested": "Dec 11"
       },
       {
         "paddle": "CRBN TruFoam Genesis",
         "score": 105,
         "fh": 107,
-        "bh": 102
+        "bh": 102,
+        "tested": "Dec 11"
       },
       {
         "paddle": "Luzz Inferno (new)",
         "score": 103,
         "fh": 117,
         "bh": 89,
-        "photo": "luzz-inferno.jpg"
+        "photo": "luzz-inferno.jpg",
+        "tested": "Dec 11"
       },
       {
         "paddle": "Grit E2 CF (reference)",
@@ -471,6 +649,56 @@
         "bh": 100,
         "reference": true,
         "photo": "grit-e2-cf.jpg"
+      },
+      {
+        "paddle": "Aireo Cyclone",
+        "score": 119,
+        "fh": 122,
+        "bh": 116,
+        "tested": "Dec 16"
+      },
+      {
+        "paddle": "Evolv (6 months of use)",
+        "score": 115,
+        "fh": 110,
+        "bh": 119,
+        "tested": "Dec 16"
+      },
+      {
+        "paddle": "Mon Ami Square",
+        "score": 115,
+        "fh": 104,
+        "bh": 126,
+        "tested": "Dec 16"
+      },
+      {
+        "paddle": "Speedup Tide Hybrid (new)",
+        "score": 111,
+        "fh": 115,
+        "bh": 106,
+        "tested": "Dec 16"
+      },
+      {
+        "paddle": "Pickle Poppers Pop N Rush",
+        "score": 99,
+        "fh": 106,
+        "bh": 91,
+        "tested": "Dec 16"
+      },
+      {
+        "paddle": "RPM Jade",
+        "score": 98,
+        "fh": 90,
+        "bh": 105,
+        "tested": "Dec 16",
+        "photo": "rpm-jade.jpg"
+      },
+      {
+        "paddle": "CRBN TruFoam Barrage",
+        "score": 97,
+        "fh": 96,
+        "bh": 97,
+        "tested": "Dec 16"
       }
     ],
     "earlier": {
@@ -501,12 +729,14 @@
       ],
       [
         "Wrist and elbow rankings can differ",
-        "the Luzz Inferno was the gentlest at the wrist on forehands, but slightly harsher than the Grit at the elbow on backhands. Most Elbow Scores are within the 15-point tie range."
+        "the Speedup Tide Hybrid was the harshest at the wrist on Dec 16 but gentler than the Grit at the elbow, and the Luzz Inferno was the gentlest at the wrist on Dec 11 forehands but slightly harsher than the Grit at the elbow on backhands. Most Elbow Scores are within the 15-point tie range."
       ],
       [
         "What it is and isn't",
         "the Elbow Score measures how much impact reaches the elbow. It's a comfort measure, not a medical claim that a paddle prevents or helps tennis elbow."
       ]
-    ]
+    ],
+    "title": "Elbow Score, Dec 11 and Dec 16 sessions (average of forehand and backhand)",
+    "session_note": "Each session is scored against the Grit E2 CF run at its start and end, so Dec 11 and Dec 16 scores line up. Dec 16 forehand scores are corrected for a large drift in the Grit's readings during that session and are tentative; backhand scores are reliable."
   }
 }
