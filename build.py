@@ -1300,9 +1300,13 @@ def gallery(items, min_w=300):
     return f'<div class="lab-grid" style="grid-template-columns:repeat(auto-fill,minmax({min_w}px,1fr));margin-top:18px;align-items:start">{figs}</div>' if figs else ""
 
 
-GRID_IMG = f"all-{len(LABS['grit'])}-grit.jpg"  # rename the grid file when the collection grows
-collection_fig = card_fig(GRID_IMG, f"<strong>All {len(LABS['grit'])} paddles</strong> &middot; same 4K microscope, M lens &middot; tap to open full size", f"Grid of {len(LABS['grit'])} paddle faces under the microscope")
+# The grid image can lag the collection: use the newest all-<N>-grit.jpg and say how many it shows.
+_grids = sorted((int(m.group(1)), f) for f in os.listdir(os.path.join(OUT, "assets/grit/cards")) for m in [re.match(r"all-(\d+)-grit\.jpg$", f)] if m)
+GRID_N, GRID_IMG = _grids[-1] if _grids else (len(LABS['grit']), f"all-{len(LABS['grit'])}-grit.jpg")
+_grid_more = "" if GRID_N >= len(LABS['grit']) else f" &middot; #{GRID_N + 1}{'' if len(LABS['grit']) == GRID_N + 1 else '&ndash;' + str(len(LABS['grit']))} is in the newest cards below"
+collection_fig = card_fig(GRID_IMG, f"<strong>{'All ' if GRID_N >= len(LABS['grit']) else 'The first '}{GRID_N} paddles</strong> &middot; same 4K microscope, M lens{_grid_more} &middot; tap to open full size", f"Grid of {GRID_N} paddle faces under the microscope")
 new_gallery = gallery([
+    ("card-thrive-ignite.jpg", "<strong>Thrive Ignite</strong> &middot; Clear Fusion Grit, Hayear 4K", "Thrive Ignite clear grit over T700 carbon under the microscope"),
     ("card-grit-e2cf.jpg", '<img class="product-thumb" src="assets/paddles/product/grit-e2-cf.jpg" alt="Grit E2CF" width="40" height="60" loading="lazy"><strong>Grit Pickleball E2CF</strong> &middot; carbon weave, Hayear 4K', "Grit Pickleball E2CF carbon weave under the microscope"),
     ("card-rpm-q2.jpg", "<strong>RPM Q2 (16mm)</strong> &middot; CarbonBite surface, M lens", "RPM Q2 CarbonBite surface under the microscope"),
     ("card-luzz-inferno2-m3.jpg", "<strong>Luzz Inferno2 M3</strong> &middot; Aero-Green SiC, M lens", "Luzz Inferno2 M3 green silicon carbide crystals under the microscope"),
@@ -1375,8 +1379,14 @@ GRIT_3D = [
     ("aireo-cyclone", "Aireo Cyclone", "Nanograph", "A fine, even surface with very low relief and only a few tiny bumps.", None),
     ("evolv-carbonskyn", "Evolv CarbonSkyn", "CarbonSkyn", "A textured carbon surface with low, even relief across the whole weave and no tall peaks.", "Evolv"),
     ("speed-up-tide", "Speed Up Tide", "T700 carbon", "Raw T700 carbon weave texture. The relief comes from the weave itself; there are no grit peaks.", "Speed Up Tide"),
+    ("grit-e2cf", "Grit E2CF", "Carbon fiber face", "Smooth weave relief: a plain carbon weave under a clear coat. The texture comes from the weave itself.", "Grit Pickleball E2CF"),
+    ("rpm-friction-pro-v2", "RPM Friction Pro V2", "Fine textured coating", "A fine, even texture: a frosty, grainy coating over a plain carbon weave.", "RPM Friction Pro V2"),
+    ("sypik-triton-5", "Sypik Triton 5", "Textured carbon face", "Raised, glossy squiggle ridges across the weave, the most textured of the coated faces.", "Sypik Triton 5"),
+    ("grit-e1-tw", "Grit E1 TW", "Carbon + titanium weave", "Crisp weave relief. Grit describes the face as unidirectional carbon fiber woven with PET electroplated fiber (\"titanium\").", None),
+    ("grit-e1-cw", "Grit E1 CW", "3K carbon weave", "Raised carbon fiber ridges stand up across every tow. The relief is turned up in this view to show them, so don't compare its peak height with the other paddles.", None),
+    ("thrive-ignite", "Thrive Ignite", "Clear Fusion Grit", "A crisp plain T700 carbon weave under a clear, glassy coat. Thrive's Clear Fusion Grit is clear, so it shows as small glassy flecks rather than tall crystals.", "Thrive Ignite"),
 ]
-GRIT_3D_DISCLAIMER = "3D illustrations made from microscope photos. Peak height is shaded from the image, not measured, and the views compare how the grit looks, not how it plays. Paddles shot at a different zoom (Inferno2 M3, Cannon XPP) should be compared by look, not crystal size."
+GRIT_3D_DISCLAIMER = "3D illustrations made from microscope photos. Peak height is shaded from the image, not measured, and the views compare how the grit looks, not how it plays. Paddles shot at a different zoom (Inferno2 M3, Cannon XPP) should be compared by look, not crystal size. Grit E1 CW&rsquo;s relief is turned up to show its raised fibers."
 _grit_collection = {g["name"] for g in LABS["grit"]}
 
 
@@ -1392,7 +1402,7 @@ def grit3d_card(i, item):
         links += f' &middot; <a href="#{slugify(c)}">Microscope photo' + (f' ({e(c)})' if len(colls) > 1 else '') + '</a>'
     return (f'<figure class="lab-item" id="3d-{slug}">'
             f'<video data-lazy-src="{base}.mp4" poster="{base}-poster.jpg" muted loop playsinline preload="none" width="540" height="960" aria-label="{e(alt)}"></video>'
-            f'<figcaption><span class="muted" style="font-size:.78rem">#{i + 1}</span> <strong style="color:var(--ink)">{e(name)}</strong> &middot; {e(surface)}'
+            f'<figcaption><span class="muted" style="font-size:.78rem">#{i + 1}</span> <strong style="color:var(--ink)">{e(name)}</strong> &middot; {e(surface)}' + (f' {NOT_USAP}' if name.startswith("Grit E1") else "") +
             f'<p>{e(text)}</p><p style="font-size:.8rem">{links}</p></figcaption></figure>')
 
 
@@ -1409,7 +1419,7 @@ grit3d_section = "" if not grit3d_cards else f"""
     <li>Decorative flakes (for example Arronax's gold flakes) are kept flat.</li>
     <li>The result is rendered as a slowly rotating 3D surface.</li>
   </ul>
-  {f'<figure style="max-width:700px;margin:22px auto 6px"><a href="{grit3d_all}"><img src="{grit3d_all}" alt="Grid of 13 rotating 3D microscope views of pickleball paddle grit, from Pop N Rush&#39;s tall crystals to Speed Up Tide&#39;s raw carbon weave." width="1400" height="1678" loading="lazy" style="width:100%;height:auto;border-radius:10px"></a><figcaption class="muted" style="font-size:.88rem;margin-top:6px;text-align:center">13 paddles in 3D, from the tallest crystals to the finest texture.</figcaption></figure>' if os.path.exists(os.path.join(OUT, grit3d_all)) else ""}
+  {f'<figure style="max-width:700px;margin:22px auto 6px"><a href="{grit3d_all}"><img src="{grit3d_all}" alt="Grid of 13 rotating 3D microscope views of pickleball paddle grit, from Pop N Rush&#39;s tall crystals to Speed Up Tide&#39;s raw carbon weave." width="1400" height="1678" loading="lazy" style="width:100%;height:auto;border-radius:10px"></a><figcaption class="muted" style="font-size:.88rem;margin-top:6px;text-align:center">The first 13 paddles in 3D, from the tallest crystals to the finest texture. All {len([g for g in GRIT_3D if os.path.exists(os.path.join(OUT, f"assets/grit/3d/{g[0]}.mp4"))])} are below.</figcaption></figure>' if os.path.exists(os.path.join(OUT, grit3d_all)) else ""}
   <h3 style="margin-top:22px">Tallest crystals to finest texture</h3>
   <div class="g3d-grid">{grit3d_cards}</div>
 </section>"""

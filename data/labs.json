@@ -191,6 +191,10 @@
   {
    "name": "Grit Pickleball E2CF",
    "surface": "Carbon fiber face"
+  },
+  {
+   "name": "Thrive Ignite",
+   "surface": "Clear Fusion Grit"
   }
  ],
  "wear": [
@@ -260,6 +264,10 @@
   }
  ],
  "grit_notes": [
+  {
+   "paddle": "Thrive Ignite",
+   "text": "Clear Fusion Grit. A crisp plain T700 carbon weave under a clear, glassy coat. The grit is clear, so it shows as small glassy flecks rather than tall crystals. Imaged on the Hayear 4K microscope."
+  },
   {
    "paddle": "Grit Pickleball E2CF",
    "text": "Carbon fiber face. A regular plain carbon weave with flat, wide tows under a smooth clear coat; the texture comes from the carbon weave itself. Similar in look to the E1 CW. Imaged on the new Hayear 4K microscope."
