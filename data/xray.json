@@ -3075,6 +3075,59 @@
    "unreleased": false
   },
   {
+   "slug": "mint-thunderbolt",
+   "name": "Mint Thunderbolt",
+   "brand": "Mint",
+   "image": "mint-thunderbolt-labeled.png",
+   "core": "Polymer (PP) honeycomb, foam perimeter ring",
+   "cell_size": "≈ 8.4 mm (measured)",
+   "ring": "≈ 10 mm sides, ≈ 21 mm top, ≈ 25 mm at side blocks",
+   "thickness": "",
+   "face": "not found online",
+   "weight": "not found online",
+   "size": "≈ 16.5 x 7.5 in (assumed)",
+   "specs": [
+    [
+     "Core type",
+     "Polymer (PP) honeycomb, foam perimeter ring"
+    ],
+    [
+     "Cell size",
+     "≈ 8.4 mm (measured)"
+    ],
+    [
+     "Perimeter",
+     "≈ 10 mm sides, ≈ 21 mm top, ≈ 25 mm at side blocks"
+    ],
+    [
+     "Face",
+     "not found online"
+    ],
+    [
+     "Weight",
+     "not found online"
+    ],
+    [
+     "Size",
+     "≈ 16.5 x 7.5 in (assumed)"
+    ],
+    [
+     "Shape",
+     "Elongated (assumed from X-ray proportions)"
+    ],
+    [
+     "Handle",
+     "≈ 34 mm wide, 4 grip rings, nails at butt"
+    ]
+   ],
+   "sources": "No published maker specs found for a Mint Thunderbolt. Scale assumes a 7.5 in wide face. Labels interpret the X-ray, not a cutaway.",
+   "tags": [
+    "honeycomb"
+   ],
+   "reel": "",
+   "unreleased": false
+  },
+  {
    "slug": "nordic-dots",
    "name": "Nordic Dots Pro Series SE",
    "brand": "Nordic",
