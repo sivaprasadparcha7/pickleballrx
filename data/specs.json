@@ -1,6 +1,6 @@
 {
   "brand": "Pickleball RX",
-  "updated": "2026-11-30",
+  "updated": "2026-12-19",
   "paddles": [
     {
       "card": 1,
@@ -243,7 +243,7 @@
       "card": 10,
       "id": "bnb-loco",
       "brand": "Bread & Butter",
-      "model": "Loco Elongated 16mm",
+      "model": "Loco 2 Elongated 16mm",
       "shape": "Elongated",
       "measured": {
         "swingWeight": 120,
@@ -265,10 +265,10 @@
         "Length and width measured by Pickleball RX. The published width is 7.375″."
       ],
       "source": {
-        "name": "Spinwave Pickleball",
-        "url": "https://spinwavepickleball.com/products/the-loco-16mm-pickleball-paddle-elongated"
+        "name": "Pickleball Central",
+        "url": "https://pickleballcentral.com/bread-butter-the-loco-2-16mm-elongated-pickleball-paddle/"
       },
-      "cardImage": "cards/10-bread-butter-loco-elongated-16mm.webp"
+      "cardImage": "cards/10-bread-butter-loco-2-elongated-16mm.webp"
     },
     {
       "card": 11,
@@ -393,6 +393,148 @@
         "url": null
       },
       "cardImage": "cards/14-engage-axiom-elongated-16mm.webp"
+    },
+    {
+      "card": 15,
+      "id": "luzz-inferno-2-m3",
+      "brand": "Luzz",
+      "model": "Inferno 2 M3 16mm",
+      "shape": "Elongated",
+      "measured": {
+        "swingWeight": 115,
+        "twistWeight": 6.4,
+        "staticWeightOz": 7.9
+      },
+      "dimensions": {
+        "lengthIn": 16.54,
+        "widthIn": 7.48,
+        "thicknessMm": 16,
+        "handleIn": 5.52,
+        "measuredByPickleballRx": []
+      },
+      "photo": "images/luzz-inferno-2-m3.jpg",
+      "notes": [
+        "Luzz hasn't published official M3 dimensions yet. These are from an early retailer listing and match the Inferno 2 M1. Shape is assumed elongated."
+      ],
+      "source": {
+        "name": "PicklePlay",
+        "url": "https://pickleplay.vn/en/products/vot-pickleball-luzz-inferno2-m3"
+      },
+      "cardImage": "cards/15-luzz-inferno-2-m3-16mm.webp"
+    },
+    {
+      "card": 16,
+      "id": "gearbox-8e-flat-top",
+      "brand": "Gearbox",
+      "model": "Pressure X 8E Flat Top Hybrid 16mm",
+      "shape": "Hybrid",
+      "measured": {
+        "swingWeight": 119,
+        "twistWeight": 6.34,
+        "staticWeightOz": 8.04
+      },
+      "dimensions": {
+        "lengthIn": 16.2,
+        "widthIn": 7.8,
+        "thicknessMm": 16,
+        "handleIn": 5.65,
+        "measuredByPickleballRx": []
+      },
+      "photo": null,
+      "notes": [
+        "Newer flat top hybrid shape. Dimensions are from the Pressure X 8E Hybrid listing, because the flat top version has no separate listing yet."
+      ],
+      "source": {
+        "name": "Pickleball Central",
+        "url": "https://pickleballcentral.com/gearbox-pressure-x-8e-16mm-hybrid-pickleball-paddle/"
+      },
+      "cardImage": "cards/16-gearbox-pressure-x-8e-flat-top-hybrid-16mm.webp"
+    },
+    {
+      "card": 17,
+      "id": "gearbox-8m-flat-top",
+      "brand": "Gearbox",
+      "model": "Pressure X 8M Flat Top Hybrid 16mm",
+      "shape": "Hybrid",
+      "measured": {
+        "swingWeight": 119,
+        "twistWeight": 6.33,
+        "staticWeightOz": 8.04
+      },
+      "dimensions": {
+        "lengthIn": 16.2,
+        "widthIn": 7.8,
+        "thicknessMm": 16,
+        "handleIn": 5.65,
+        "measuredByPickleballRx": []
+      },
+      "photo": null,
+      "notes": [
+        "Newer flat top hybrid shape. Dimensions are from the Pressure X 8M Hybrid listing, because the flat top version has no separate listing yet."
+      ],
+      "source": {
+        "name": "Pickleball Central",
+        "url": "https://pickleballcentral.com/gearbox-pressure-x-8m-16mm-hybrid-pickleball-paddle/"
+      },
+      "cardImage": "cards/17-gearbox-pressure-x-8m-flat-top-hybrid-16mm.webp"
+    },
+    {
+      "card": 18,
+      "id": "thrive-ignite",
+      "brand": "Thrive",
+      "model": "Ignite Elongated 15.5mm",
+      "shape": "Elongated",
+      "measured": {
+        "swingWeight": 119,
+        "twistWeight": 6.5,
+        "staticWeightOz": 7.78
+      },
+      "dimensions": {
+        "lengthIn": 16.5,
+        "widthIn": 7.5,
+        "thicknessMm": 15.5,
+        "handleIn": 5.5,
+        "measuredByPickleballRx": []
+      },
+      "photo": "images/thrive-ignite.jpg",
+      "notes": [
+        "Static weight is the 8.04 oz scale reading minus 0.26 oz for the overgrip.",
+        "15.5mm foam core, as printed on the paddle face."
+      ],
+      "source": {
+        "name": "Pickleball Effect",
+        "url": "https://pickleballeffect.com/paddles/thrive-ignite-elongated/"
+      },
+      "cardImage": "cards/18-thrive-ignite-elongated-15-5mm.webp"
+    },
+    {
+      "card": 19,
+      "id": "pop-n-treasure",
+      "brand": "Pickle Poppers",
+      "model": "Pop N Treasure Elongated 16mm",
+      "shape": "Elongated",
+      "measured": {
+        "swingWeight": 122,
+        "twistWeight": 6.2,
+        "staticWeightOz": 7.92
+      },
+      "dimensions": {
+        "lengthIn": 16.54,
+        "widthIn": 7.44,
+        "thicknessMm": 16,
+        "handleIn": 5.79,
+        "measuredByPickleballRx": []
+      },
+      "photo": "images/pop-n-treasure.jpg",
+      "notes": [
+        "Static weight is the 8.18 oz scale reading minus 0.26 oz for the overgrip.",
+        "Matt's Pickleball lists it slightly differently: 16.5″ × 7.6″ with a 5.75″ handle."
+      ],
+      "source": {
+        "name": "PPA Tour Paddle Lab",
+        "url": "https://www.ppatour.com/paddle-lab/pickle-poppers-pop-n-treasure-elongated-16mm/"
+      },
+      "cardImage": "cards/19-pickle-poppers-pop-n-treasure-elongated-16mm.webp"
     }
   ]
 }

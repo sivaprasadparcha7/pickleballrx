@@ -1060,6 +1060,9 @@ SPEC_LINKS = {  # spec card id -> (X-ray slug, spin table name, grit collection 
     "gearbox-gbx-power": ("gearbox-gbx-power-v2", None, "Gearbox GBX Power"),
     "franklin-whip": ("franklin-dynasty-whip-16mm", None, None),
     "engage-axiom": ("engage-axiom-elongated", None, "Engage Axiom"),
+    "luzz-inferno-2-m3": ("luzz-inferno-2-m3", None, "Luzz Inferno2 M3"),
+    "thrive-ignite": ("thrive-ignite-elongated", None, None),
+    "pop-n-treasure": ("pickle-poppers-pop-n-treasure", None, "Pickle Poppers Pop n Treasure"),
 }
 
 
