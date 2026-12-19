@@ -103,6 +103,7 @@ NAMES = {
  "luzz-inferno-2-m3": ("luzz-inferno-2-m3", "Luzz Inferno 2 M3", "Luzz"),
  "pickleball-freakshow": ("pickleball-freak-show", "Pickleball Freak Show (two-handed backhand)", "Freak Show"),
  "thrive-ignite-elongated": ("thrive-ignite-elongated", "Thrive Ignite Elongated", "Thrive"),
+ "mint-thunderbolt": ("mint-thunderbolt", "Mint Thunderbolt", "Mint"),
 }
 
 REELS = {
