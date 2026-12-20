@@ -104,6 +104,9 @@ NAMES = {
  "pickleball-freakshow": ("pickleball-freak-show", "Pickleball Freak Show (two-handed backhand)", "Freak Show"),
  "thrive-ignite-elongated": ("thrive-ignite-elongated", "Thrive Ignite Elongated", "Thrive"),
  "mint-thunderbolt": ("mint-thunderbolt", "Mint Thunderbolt", "Mint"),
+ "maverix-havik-2": ("maverix-havik-2", "Maverix Havik 2 15mm", "Maverix"),
+ "grit-e1-cw": ("grit-e1-cw", "Grit E1-CW (not USAP approved)", "Grit"),
+ "grit-e1-tw": ("grit-e1-tw", "Grit E1-TW (not USAP approved)", "Grit"),
 }
 
 REELS = {
