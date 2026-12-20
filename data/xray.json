@@ -1733,6 +1733,112 @@
    "unreleased": false
   },
   {
+   "slug": "grit-e1-cw",
+   "name": "Grit E1-CW (not USAP approved)",
+   "brand": "Grit",
+   "image": "grit-e1-cw-labeled.png",
+   "core": "Unibody large-cell PP honeycomb + dual-density foam",
+   "cell_size": "≈ 10 mm (measured)",
+   "ring": "foam-filled ≈ 21 mm sides, ≈ 22 mm top, ≈ 14 mm low sides",
+   "thickness": "16 mm",
+   "face": "Unidirectional 3K carbon fiber weave",
+   "weight": "7.9 – 8.15 oz",
+   "size": "16.5 x 7.5 in, 16 mm, Elongated",
+   "specs": [
+    [
+     "Core type",
+     "Unibody large-cell PP honeycomb + dual-density foam"
+    ],
+    [
+     "Cell size",
+     "≈ 10 mm (measured)"
+    ],
+    [
+     "Perimeter",
+     "foam-filled ≈ 21 mm sides, ≈ 22 mm top, ≈ 14 mm low sides"
+    ],
+    [
+     "Face",
+     "Unidirectional 3K carbon fiber weave"
+    ],
+    [
+     "Weight",
+     "7.9 – 8.15 oz"
+    ],
+    [
+     "Size",
+     "16.5 x 7.5 in, 16 mm, Elongated"
+    ],
+    [
+     "Handle",
+     "5.6 in, 4.25 in grip"
+    ],
+    [
+     "USAP",
+     "not approved (face grit too aggressive, per maker)"
+    ]
+   ],
+   "sources": "Specs: grit-shop.com E1-CW Elongated page. The E1-CW and E1-TW share one X-ray scan: same core, only the face differs, and which variant was scanned is unknown. Scale assumes the 7.5 in face width. Labels interpret the X-ray, not a cutaway.",
+   "tags": [
+    "honeycomb"
+   ],
+   "reel": "",
+   "unreleased": false
+  },
+  {
+   "slug": "grit-e1-tw",
+   "name": "Grit E1-TW (not USAP approved)",
+   "brand": "Grit",
+   "image": "grit-e1-tw-labeled.png",
+   "core": "Unibody large-cell PP honeycomb + dual-density foam",
+   "cell_size": "≈ 10 mm (measured)",
+   "ring": "foam-filled ≈ 21 mm sides, ≈ 22 mm top, ≈ 14 mm low sides",
+   "thickness": "16 mm",
+   "face": "Carbon + PET electroplated 'titanium' weave",
+   "weight": "7.9 – 8.15 oz",
+   "size": "16.5 x 7.5 in, 16 mm, Elongated",
+   "specs": [
+    [
+     "Core type",
+     "Unibody large-cell PP honeycomb + dual-density foam"
+    ],
+    [
+     "Cell size",
+     "≈ 10 mm (measured)"
+    ],
+    [
+     "Perimeter",
+     "foam-filled ≈ 21 mm sides, ≈ 22 mm top, ≈ 14 mm low sides"
+    ],
+    [
+     "Face",
+     "Carbon + PET electroplated 'titanium' weave"
+    ],
+    [
+     "Weight",
+     "7.9 – 8.15 oz"
+    ],
+    [
+     "Size",
+     "16.5 x 7.5 in, 16 mm, Elongated"
+    ],
+    [
+     "Handle",
+     "5.6 in, 4.25 in grip"
+    ],
+    [
+     "USAP",
+     "not approved (face grit too aggressive, per maker)"
+    ]
+   ],
+   "sources": "Specs: grit-shop.com E1-TW Elongated page. The E1-CW and E1-TW share one X-ray scan: same core, only the face differs, and which variant was scanned is unknown. Scale assumes the 7.5 in face width. Labels interpret the X-ray, not a cutaway.",
+   "tags": [
+    "honeycomb"
+   ],
+   "reel": "",
+   "unreleased": false
+  },
+  {
    "slug": "grit-e2-cf",
    "name": "Grit E2-CF",
    "brand": "Grit",
@@ -2803,6 +2909,61 @@
     "foam",
     "epp",
     "voids"
+   ],
+   "reel": "",
+   "unreleased": false
+  },
+  {
+   "slug": "maverix-havik-2",
+   "name": "Maverix Havik 2 15mm",
+   "brand": "Maverix",
+   "image": "maverix-havik-2-labeled.png",
+   "core": "Full foam, multi-density EPP + EVA (floating)",
+   "cell_size": "",
+   "ring": "two-zone foam ring ≈ 25–33 mm sides, ≈ 20 mm top",
+   "thickness": "15 mm",
+   "face": "T700 raw carbon (3-layer), peel-ply texture",
+   "weight": "≈ 8.0 oz (static)",
+   "size": "16.5 x 7.5 in, Elongated",
+   "specs": [
+    [
+     "Core type",
+     "Full foam, multi-density EPP + EVA (floating)"
+    ],
+    [
+     "Core density",
+     "not disclosed"
+    ],
+    [
+     "Core thickness",
+     "15 mm"
+    ],
+    [
+     "Perimeter",
+     "two-zone foam ring ≈ 25–33 mm sides, ≈ 20 mm top"
+    ],
+    [
+     "Face",
+     "T700 raw carbon (3-layer), peel-ply texture"
+    ],
+    [
+     "Weight",
+     "≈ 8.0 oz (static)"
+    ],
+    [
+     "Size",
+     "16.5 x 7.5 in, Elongated"
+    ],
+    [
+     "Handle",
+     "5.5 in, 4.125 in circumference"
+    ]
+   ],
+   "sources": "Sources: Matt's Pickleball, Pickleheads (Havik 2 15mm). Scale from 7.5 in width. Labels interpret the X-ray, not a cutaway.",
+   "tags": [
+    "foam",
+    "epp",
+    "floating"
    ],
    "reel": "",
    "unreleased": false

@@ -2098,10 +2098,10 @@ GRIT_LINEUP = [
          links=[("X-ray", "xray/grit-e2-cf.html"), ("Microscope", "grit.html#grit-pickleball-e2cf"), ("Spin", "spin.html#grit-e2cf"), ("Spin durability", "spin.html#dur-grit-e2cf")]),
     dict(slug="grit-e1-cw", name="E1-CW", spin="Grit E1 CW", usap=False,
          text="16 mm, elongated, with a tight plain carbon weave under a thin glossy coat. Made for recreational play.",
-         links=[("Spin", "spin.html#grit-e1-cw"), ("Microscope", "grit.html#grit-e1")]),
+         links=[("X-ray", "xray/grit-e1-cw.html"), ("Spin", "spin.html#grit-e1-cw"), ("Microscope", "grit.html#grit-e1")]),
     dict(slug="grit-e1-tw", name="E1-TW", spin="Grit E1 TW", usap=False,
          text="16 mm, elongated. The same carbon weave with titanium strands woven through it in a grid. Made for recreational play.",
-         links=[("Spin", "spin.html#grit-e1-tw"), ("Microscope", "grit.html#grit-e1")]),
+         links=[("X-ray", "xray/grit-e1-tw.html"), ("Spin", "spin.html#grit-e1-tw"), ("Microscope", "grit.html#grit-e1")]),
 ]
 _NOT_USAP = '<span class="tag" style="background:#fde2e2;color:#8a1c1c">Not USAP approved</span>'
 

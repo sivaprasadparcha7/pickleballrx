@@ -4542,5 +4542,146 @@
    ]
   ],
   "specs_sources": "No published maker specs found for a Mint Thunderbolt. Scale assumes a 7.5 in wide face. Labels interpret the X-ray, not a cutaway."
+ },
+ {
+  "paddle": "GRIT. E1-CW",
+  "file": "grit-e1-cw-labeled.png",
+  "core": "Unibody large-cell PP honeycomb + dual-density foam",
+  "cell_size": "≈ 10 mm (measured)",
+  "perimeter_ring": "foam-filled ≈ 21 mm sides, ≈ 22 mm top, ≈ 14 mm low sides",
+  "thickness": "16 mm",
+  "face": "Unidirectional 3K carbon fiber weave",
+  "weight": "7.9 – 8.15 oz",
+  "size": "16.5 x 7.5 in, 16 mm, Elongated",
+  "source_file": "grit-e1-cw-labeled.png",
+  "specs": [
+   [
+    "Core type",
+    "Unibody large-cell PP honeycomb + dual-density foam"
+   ],
+   [
+    "Cell size",
+    "≈ 10 mm (measured)"
+   ],
+   [
+    "Perimeter",
+    "foam-filled ≈ 21 mm sides, ≈ 22 mm top, ≈ 14 mm low sides"
+   ],
+   [
+    "Face",
+    "Unidirectional 3K carbon fiber weave"
+   ],
+   [
+    "Weight",
+    "7.9 – 8.15 oz"
+   ],
+   [
+    "Size",
+    "16.5 x 7.5 in, 16 mm, Elongated"
+   ],
+   [
+    "Handle",
+    "5.6 in, 4.25 in grip"
+   ],
+   [
+    "USAP",
+    "not approved (face grit too aggressive, per maker)"
+   ]
+  ],
+  "specs_sources": "Specs: grit-shop.com E1-CW Elongated page. The E1-CW and E1-TW share one X-ray scan: same core, only the face differs, and which variant was scanned is unknown. Scale assumes the 7.5 in face width. Labels interpret the X-ray, not a cutaway."
+ },
+ {
+  "paddle": "GRIT. E1-TW",
+  "file": "grit-e1-tw-labeled.png",
+  "core": "Unibody large-cell PP honeycomb + dual-density foam",
+  "cell_size": "≈ 10 mm (measured)",
+  "perimeter_ring": "foam-filled ≈ 21 mm sides, ≈ 22 mm top, ≈ 14 mm low sides",
+  "thickness": "16 mm",
+  "face": "Carbon + PET electroplated 'titanium' weave",
+  "weight": "7.9 – 8.15 oz",
+  "size": "16.5 x 7.5 in, 16 mm, Elongated",
+  "source_file": "grit-e1-tw-labeled.png",
+  "specs": [
+   [
+    "Core type",
+    "Unibody large-cell PP honeycomb + dual-density foam"
+   ],
+   [
+    "Cell size",
+    "≈ 10 mm (measured)"
+   ],
+   [
+    "Perimeter",
+    "foam-filled ≈ 21 mm sides, ≈ 22 mm top, ≈ 14 mm low sides"
+   ],
+   [
+    "Face",
+    "Carbon + PET electroplated 'titanium' weave"
+   ],
+   [
+    "Weight",
+    "7.9 – 8.15 oz"
+   ],
+   [
+    "Size",
+    "16.5 x 7.5 in, 16 mm, Elongated"
+   ],
+   [
+    "Handle",
+    "5.6 in, 4.25 in grip"
+   ],
+   [
+    "USAP",
+    "not approved (face grit too aggressive, per maker)"
+   ]
+  ],
+  "specs_sources": "Specs: grit-shop.com E1-TW Elongated page. The E1-CW and E1-TW share one X-ray scan: same core, only the face differs, and which variant was scanned is unknown. Scale assumes the 7.5 in face width. Labels interpret the X-ray, not a cutaway."
+ },
+ {
+  "paddle": "MAVERIX HAVIK 2",
+  "file": "maverix-havik-2-labeled.png",
+  "core": "Full foam, multi-density EPP + EVA (floating)",
+  "cell_size": "",
+  "perimeter_ring": "two-zone foam ring ≈ 25–33 mm sides, ≈ 20 mm top",
+  "thickness": "15 mm",
+  "face": "T700 raw carbon (3-layer), peel-ply texture",
+  "weight": "≈ 8.0 oz (static)",
+  "size": "16.5 x 7.5 in, Elongated",
+  "source_file": "maverix-havik-2-labeled.png",
+  "specs": [
+   [
+    "Core type",
+    "Full foam, multi-density EPP + EVA (floating)"
+   ],
+   [
+    "Core density",
+    "not disclosed"
+   ],
+   [
+    "Core thickness",
+    "15 mm"
+   ],
+   [
+    "Perimeter",
+    "two-zone foam ring ≈ 25–33 mm sides, ≈ 20 mm top"
+   ],
+   [
+    "Face",
+    "T700 raw carbon (3-layer), peel-ply texture"
+   ],
+   [
+    "Weight",
+    "≈ 8.0 oz (static)"
+   ],
+   [
+    "Size",
+    "16.5 x 7.5 in, Elongated"
+   ],
+   [
+    "Handle",
+    "5.5 in, 4.125 in circumference"
+   ]
+  ],
+  "specs_sources": "Sources: Matt's Pickleball, Pickleheads (Havik 2 15mm). Scale from 7.5 in width. Labels interpret the X-ray, not a cutaway."
  }
 ]
