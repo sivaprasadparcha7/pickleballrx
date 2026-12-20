@@ -1670,7 +1670,7 @@ for _sk, _s in VIB.get("sessions", {}).items():
     if not _sp: continue
     _m = e(_s.get("mark", "†"))
     if _s.get("columns"):  # a session with its own table (e.g. Dec 11: forehand / backhand)
-        _byname = {p["paddle"]: p for p in _sp}
+        _byname = {**{p["paddle"]: p for p in _arm}, **{p["paddle"]: p for p in _sp}}  # repeats link from their earlier row
         def _cell(name):
             p = _byname.get(name)
             if p and p.get("xray") and os.path.exists(os.path.join(OUT, "xray", p["xray"] + ".html")): return f'<a href="xray/{p["xray"]}.html">{e(name)}</a>'
