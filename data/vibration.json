@@ -1,9 +1,9 @@
 {
   "_how_to_edit": "Arm Lab (vibration test) data. Add a paddle to 'arm', 'elbow', 'offcenter' and/or 'stiffness', change 'updated', then run python3 build.py. Arm Score: higher = more arm-friendly, reference paddle = 100. Optional keys: link (page the name links to when there is no X-ray), photo (file in site/assets/paddles/product/), xray (slug in site/xray/), used, reference, second_tester (shows the 'Second tester' chip and the footnote in 'second_tester_note'), approx (stiffness value shown with ~). A paddle from a later session: set session (a key in 'sessions'), leave shock/buzz/fade/twist as null (shown as dashes) and add vs_ref {shock, buzz, twist} and specs; it then also appears in that session's table. A session may also carry its own 'columns'/'rows' table, 'points' and a footnote 'mark' (†, ‡). Elbow: 'rows' (latest session, score = average of fh and bh) and 'earlier' (older session table).",
-  "updated": "Dec 16, 2026",
-  "arm_tested": "Nov 21, 2026 (Franklin Dynasty Whip: Nov 23, second tester; † paddles: Nov 30, second session; ‡ paddles: Dec 11, forehand score; § paddles: Dec 16, average of forehand and backhand)",
+  "updated": "Dec 20, 2026",
+  "arm_tested": "Nov 21, 2026 (Franklin Dynasty Whip: Nov 23, second tester; † paddles: Nov 30, second session; ‡ paddles: Dec 11, forehand score; § paddles: Dec 16, average of forehand and backhand; ¶ paddles: Dec 20, average of forehand and backhand)",
   "reference": "Grit E2 CF (new)",
-  "headline": "The Evolv (6 months of use) is still the most arm-friendly, and our Dec 16 repeat confirmed it; of the newest paddles, the Aireo Cyclone and Mon Ami Square were the gentlest, and the Speedup Tide Hybrid was the harshest at the wrist.",
+  "headline": "The Evolv (6 months of use) is still the most arm-friendly, and our Dec 16 repeat confirmed it; of the newest paddles, the Aireo Cyclone and Mon Ami Square were the gentlest at the wrist, and on Dec 20 the Arronax KVL 005 and Aireo Cyclone were the most elbow-friendly.",
   "weights": [
     [
       "Shock to wrist",
@@ -242,6 +242,26 @@
       "fade": null,
       "twist": null,
       "session": "dec16"
+    },
+    {
+      "paddle": "Arronax KVL 005",
+      "score": 100,
+      "xray": "arronax-kvl-005",
+      "shock": null,
+      "buzz": null,
+      "fade": null,
+      "twist": null,
+      "session": "dec20"
+    },
+    {
+      "paddle": "Mint Thunderbolt",
+      "score": 91,
+      "xray": "mint-thunderbolt",
+      "shock": null,
+      "buzz": null,
+      "fade": null,
+      "twist": null,
+      "session": "dec20"
     }
   ],
   "offcenter_lead": "Off-center hits sent 38–114% more shock to the wrist than center hits; the Evolvs were the most forgiving and the RPM Jade the least.",
@@ -611,10 +631,112 @@
           "the harshest at the wrist, with nearly twice the Grit's buzz on forehands and more than double on backhands. Yet it was gentler than the Grit at the elbow: the forearm filters out most of that buzz."
         ]
       ]
+    },
+    "dec20": {
+      "label": "Dec 20 session",
+      "date": "Dec 20, 2026",
+      "mark": "¶",
+      "title": "Two new paddles, plus repeats of the Aireo Cyclone, Pop N Rush and Gearbox 8M Hybrid",
+      "copy": "Five paddles, with sensors on the handle, wrist and elbow recording the same hits, for forehand and backhand blocks. Every score is against the Grit E2 CF (= 100), tested at the start and end of the session. Higher = gentler; within about 15 points = a tie.",
+      "note": "Tested Dec 20, 2026 with sensors on the handle, wrist and elbow, for forehand and backhand blocks. The main ranking shows the average of the forehand and backhand Arm Scores for the two new paddles; repeated paddles keep their earlier score there. As on Dec 16, the forehand reference drifted during the session, so backhand scores are the more reliable ones.",
+      "columns": [
+        "Arm FH",
+        "Arm BH",
+        "Arm avg",
+        "Elbow FH",
+        "Elbow BH",
+        "Elbow avg"
+      ],
+      "rows": [
+        [
+          "Aireo Cyclone",
+          84,
+          118,
+          101,
+          122,
+          116,
+          119
+        ],
+        [
+          "Arronax KVL 005",
+          84,
+          116,
+          100,
+          103,
+          145,
+          124
+        ],
+        [
+          "Grit E2 CF (reference)",
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+        ],
+        [
+          "Pickle Poppers Pop N Rush",
+          106,
+          84,
+          95,
+          121,
+          103,
+          112
+        ],
+        [
+          "Mint Thunderbolt",
+          78,
+          104,
+          91,
+          83,
+          121,
+          102
+        ],
+        [
+          "Gearbox Pressure X 8M Hybrid",
+          77,
+          83,
+          80,
+          96,
+          114,
+          105
+        ]
+      ],
+      "points": [
+        [
+          "Arronax KVL 005",
+          "about even with the Grit at the wrist, but the highest Elbow Score we've measured so far (124), with a backhand Elbow Score of 145."
+        ],
+        [
+          "Aireo Cyclone",
+          "an Elbow average of 119 in both the Dec 16 and Dec 20 sessions. It also cut elbow shock for a second tester on Dec 12."
+        ],
+        [
+          "Pickle Poppers Pop N Rush",
+          "backhand buzz was 74% higher than the Grit on Dec 20 and 76% higher on Dec 16: good forehands, buzzy backhands."
+        ],
+        [
+          "Gearbox Pressure X 8M Hybrid",
+          "a forehand Arm Score of 77 on Dec 20 and 80 on Nov 30, with about twice the Grit's buzz both times."
+        ],
+        [
+          "Speedup Tide Hybrid",
+          "the harshest at the wrist for both testers, yet above the Grit at the elbow, because the forearm absorbs most of the buzz."
+        ],
+        [
+          "Handle-damping claims",
+          "the Mon Ami Square and Mint Thunderbolt both advertise vibration damping in the handle. Each had lower handle buzz on forehands only, and neither lowered the buzz reaching the wrist overall."
+        ],
+        [
+          "Lead at the throat",
+          "adding 3 g of lead at the Grit's throat made no measurable difference."
+        ]
+      ]
     }
   },
   "elbow": {
-    "headline": "At the elbow, the differences between paddles shrink: the forearm absorbs most of the jolt before it gets there. The Aireo Cyclone has the highest Elbow Score so far, and the Speedup Tide Hybrid, the harshest paddle at the wrist on Dec 16, was among the gentlest at the elbow.",
+    "headline": "At the elbow, the differences between paddles shrink: the forearm absorbs most of the jolt before it gets there. The Arronax KVL 005 has the highest Elbow Score so far, the Aireo Cyclone scored 119 in two sessions, and the Speedup Tide Hybrid, the harshest paddle at the wrist on Dec 16, was among the gentlest at the elbow.",
     "lead": "A separate sensor sits on the outer elbow bone (lateral epicondyle), where the forearm extensor tendons attach. Since Dec 11 it records the same hits as the wrist sensor, for forehand and backhand blocks. The Elbow Score compares shock reaching the elbow (the main part), how long the paddle keeps ringing and how much the hit twists the arm, against the reference paddle.",
     "correction": "Our first elbow test (Nov 30) suggested that buzz travels up to the elbow almost undiminished. With the improved setup, buzz at the elbow measures essentially zero: the earlier reading came through the sensor cable, not the arm. Buzz is no longer part of the Elbow Score, and the Nov 30 scores below are recalculated without it.",
     "date": "Dec 11, 2026",
@@ -699,6 +821,27 @@
         "fh": 96,
         "bh": 97,
         "tested": "Dec 16"
+      },
+      {
+        "paddle": "Arronax KVL 005",
+        "score": 124,
+        "fh": 103,
+        "bh": 145,
+        "tested": "Dec 20"
+      },
+      {
+        "paddle": "Gearbox Pressure X 8M Hybrid",
+        "score": 105,
+        "fh": 96,
+        "bh": 114,
+        "tested": "Dec 20"
+      },
+      {
+        "paddle": "Mint Thunderbolt",
+        "score": 102,
+        "fh": 83,
+        "bh": 121,
+        "tested": "Dec 20"
       }
     ],
     "earlier": {
@@ -736,7 +879,7 @@
         "the Elbow Score measures how much impact reaches the elbow. It's a comfort measure, not a medical claim that a paddle prevents or helps tennis elbow."
       ]
     ],
-    "title": "Elbow Score, Dec 11 and Dec 16 sessions (average of forehand and backhand)",
-    "session_note": "Each session is scored against the Grit E2 CF run at its start and end, so Dec 11 and Dec 16 scores line up. Dec 16 forehand scores are corrected for a large drift in the Grit's readings during that session and are tentative; backhand scores are reliable."
+    "title": "Elbow Score, Dec 11, Dec 16 and Dec 20 sessions (average of forehand and backhand)",
+    "session_note": "Each session is scored against the Grit E2 CF run at its start and end, so Dec 11, Dec 16 and Dec 20 scores line up. Dec 16 and Dec 20 forehand scores are corrected for drift in the Grit's readings during those sessions and are tentative; backhand scores are more reliable. Paddles tested in more than one session show their first result here; the Dec 20 repeats are in the Dec 20 table."
   }
 }
