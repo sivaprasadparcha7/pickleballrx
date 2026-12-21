@@ -4871,5 +4871,99 @@
    ]
   ],
   "specs_sources": "Specs: Pickleball Central + Tennis Warehouse (Six Zero Black Opal). Model assumed Black Opal 14mm. Scale assumes a 7.5 in face. Labels interpret the X-ray, not a cutaway."
+ },
+ {
+  "paddle": "FRIDAY FEVER GEN 3",
+  "file": "friday-fever-gen3-labeled.png",
+  "core": "PP honeycomb (8 mm cells) + foam perimeter, 16 mm",
+  "cell_size": "≈ 7.9 mm measured (8 mm listed)",
+  "perimeter_ring": "≈ 22.5 mm foam ring incl. ≈ 3 mm edge guard",
+  "thickness": "16 mm",
+  "face": "T700 raw carbon fiber, peel-ply texture",
+  "weight": "≈ 7.7 oz (7.5–7.9 oz listed)",
+  "size": "16.5 x 7.5 in (Elongated, assumed)",
+  "source_file": "friday-fever-gen3-labeled.png",
+  "specs": [
+   [
+    "Core type",
+    "PP honeycomb (8 mm cells) + foam perimeter, 16 mm"
+   ],
+   [
+    "Cell size",
+    "≈ 7.9 mm measured (8 mm listed)"
+   ],
+   [
+    "Perimeter",
+    "≈ 22.5 mm foam ring incl. ≈ 3 mm edge guard"
+   ],
+   [
+    "Face",
+    "T700 raw carbon fiber, peel-ply texture"
+   ],
+   [
+    "Weight",
+    "≈ 7.7 oz (7.5–7.9 oz listed)"
+   ],
+   [
+    "Size",
+    "16.5 x 7.5 in (Elongated, assumed)"
+   ],
+   [
+    "Build",
+    "Gen 3 thermoformed (\"Foam Enhanced\")"
+   ],
+   [
+    "Handle",
+    "5.5 in, grip 4.25 in"
+   ]
+  ],
+  "specs_sources": "Specs: Friday Fever 16mm (Gen-3 Foam Enhanced) per mattspickleball.com + PickleballCentral Fever 101. Scale assumes a 7.5 in face. Labels interpret the X-ray, not a cutaway."
+ },
+ {
+  "paddle": "SELKIRK SLK ERA POWER",
+  "file": "selkirk-era-power-labeled.png",
+  "core": "PP honeycomb + EVA foam perimeter (Dynamic Fusion Core)",
+  "cell_size": "≈ 8.2 mm (measured)",
+  "perimeter_ring": "≈ 19 mm sides, ≈ 20 mm top, + foam-filled side cells",
+  "thickness": "16 mm",
+  "face": "T700 raw carbon fiber (some listings: carbon/fiberglass blend)",
+  "weight": "7.9 - 8.4 oz",
+  "size": "16.5 x 7.45 in, 16 mm thick (Elongated, matched from X-ray)",
+  "source_file": "selkirk-era-power-labeled.png",
+  "specs": [
+   [
+    "Core type",
+    "PP honeycomb + EVA foam perimeter (Dynamic Fusion Core)"
+   ],
+   [
+    "Cell size",
+    "≈ 8.2 mm (measured)"
+   ],
+   [
+    "Perimeter",
+    "≈ 19 mm sides, ≈ 20 mm top, + foam-filled side cells"
+   ],
+   [
+    "Face",
+    "T700 raw carbon fiber (some listings: carbon/fiberglass blend)"
+   ],
+   [
+    "Weight",
+    "7.9 - 8.4 oz"
+   ],
+   [
+    "Size",
+    "16.5 x 7.45 in, 16 mm thick (Elongated, matched from X-ray)"
+   ],
+   [
+    "Handle",
+    "5.8 in, 4 1/4 in grip"
+   ],
+   [
+    "Shape",
+    "Elongated (Widebody 15.95 x 8.0 in does not fit the proportions)"
+   ]
+  ],
+  "specs_sources": "Specs: selkirk.com, tennis-warehouse.com. Scale assumes the Elongated 7.45 in face. Labels interpret the X-ray, not a cutaway."
  }
 ]

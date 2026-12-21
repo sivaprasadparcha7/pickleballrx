@@ -35,7 +35,7 @@ REVIEWER_PICKS = [
     ("Six Zero", r"coral pro 16mm$", "matt-spin"), ("Honolulu", r"j6cr crystal blue", "matt-spin"), ("CRBN", r"trufoam", "matt-spin"),
     ("Spartus", r"p1", "matt-spin"), ("RPM", r"^q2", "matt-spin"), ("RPM", r"friction pro v2", "matt-spin"), ("Selkirk", r"boomstik", "matt-spin"),
     ("Six Zero", r"^coral 16mm$", "matt-ac"), ("Engage", r"^x2", "matt-ac"), ("Chorus", r"coda", "matt-ac"), ("Honolulu", r"^j2nf$", "matt-ac"),
-    ("Franklin", r"aurelius", "matt-ac"), ("Friday", r"fever", "matt-ac"), ("JOOLA", r"kosmos pro v", "matt-ac"), ("Ronbus", r"quanta r4", "matt-ac"),
+    ("Franklin", r"aurelius", "matt-ac"), ("Friday", r"fever 16mm standard", "matt-ac"), ("JOOLA", r"kosmos pro v", "matt-ac"), ("Ronbus", r"quanta r4", "matt-ac"),
     ("Honolulu", r"^j6fc\+", "matt-ac"), ("Vatic Pro", r"v-sol power flash", "matt-ac"),
     ("JOOLA", r"pro v$", "kitchen"), ("RPM", r"friction pro v2", "kitchen"), ("Paddletek", r"bantam jolt", "kitchen"), ("Honolulu", r"^j6cr$", "kitchen"),
     ("Selkirk", r"boomstik st", "kitchen"), ("RPM", r"^jade", "kitchen"), ("11SIX24", r"jelly bean 2", "kitchen"), ("Paddletek", r"tempest veyra", "kitchen"),
