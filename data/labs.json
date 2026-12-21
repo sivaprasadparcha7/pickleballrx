@@ -195,6 +195,10 @@
   {
    "name": "Thrive Ignite",
    "surface": "Clear Fusion Grit"
+  },
+  {
+   "name": "Luzz Glider M1 Gen 3",
+   "surface": "Black silicon carbide"
   }
  ],
  "wear": [
@@ -264,6 +268,10 @@
   }
  ],
  "grit_notes": [
+  {
+   "paddle": "Luzz Glider M1 Gen 3",
+   "text": "Black SiC grit. Dark, angular black silicon carbide crystals on a plain carbon weave. The crystals sit on and between the tows, and their edges sparkle under side light. Imaged on the Hayear 4K microscope."
+  },
   {
    "paddle": "Thrive Ignite",
    "text": "Clear Fusion Grit. A crisp plain T700 carbon weave under a clear, glassy coat. The grit is clear, so it shows as small glassy flecks rather than tall crystals. Imaged on the Hayear 4K microscope."
