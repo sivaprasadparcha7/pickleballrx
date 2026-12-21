@@ -4683,5 +4683,193 @@
    ]
   ],
   "specs_sources": "Sources: Matt's Pickleball, Pickleheads (Havik 2 15mm). Scale from 7.5 in width. Labels interpret the X-ray, not a cutaway."
+ },
+ {
+  "paddle": "MINT CANNON X",
+  "file": "mint-cannon-x-labeled.png",
+  "core": "PP8 polymer honeycomb, foam perimeter ring",
+  "cell_size": "≈ 8.5 mm (measured; maker: PP8)",
+  "perimeter_ring": "≈ 10 mm sides, ≈ 9.5 mm top",
+  "thickness": "16 mm",
+  "face": "Raw Toray T700 UD carbon, Torsion Locking Layer",
+  "weight": "7.9 – 8.3 oz (225 – 235 g)",
+  "size": "16.54 x 7.48 in, 16 mm, Elongated",
+  "source_file": "mint-cannon-x-labeled.png",
+  "specs": [
+   [
+    "Core type",
+    "PP8 polymer honeycomb, foam perimeter ring"
+   ],
+   [
+    "Cell size",
+    "≈ 8.5 mm (measured; maker: PP8)"
+   ],
+   [
+    "Perimeter",
+    "≈ 10 mm sides, ≈ 9.5 mm top"
+   ],
+   [
+    "Face",
+    "Raw Toray T700 UD carbon, Torsion Locking Layer"
+   ],
+   [
+    "Weight",
+    "7.9 – 8.3 oz (225 – 235 g)"
+   ],
+   [
+    "Size",
+    "16.54 x 7.48 in, 16 mm, Elongated"
+   ],
+   [
+    "Handle",
+    "5.5 in, 4.25 in grip, unibody thermoformed"
+   ],
+   [
+    "Swing / twist",
+    "115.5 / 6.16"
+   ]
+  ],
+  "specs_sources": "Specs: mintsport.com Cannon X (2nd Gen). Scale uses the 7.48 in face width. Top edge touches the X-ray field. Labels interpret the X-ray, not a cutaway."
+ },
+ {
+  "paddle": "MINT MON AMI²",
+  "file": "mint-mon-ami-2-labeled.png",
+  "core": "EPP full foam in a full EVA suspension halo",
+  "cell_size": "none (full foam, no honeycomb)",
+  "perimeter_ring": "≈ 24.5 mm: dense band ≈ 11.5 + lighter band ≈ 12.5",
+  "thickness": "16 mm",
+  "face": "Raw Toray T700 UD carbon, Torsion Locking Layer",
+  "weight": "7.9 – 8.3 oz (225 – 235 g)",
+  "size": "16.54 x 7.48 in, 16 mm, Elongated",
+  "source_file": "mint-mon-ami-2-labeled.png",
+  "specs": [
+   [
+    "Core type",
+    "EPP full foam in a full EVA suspension halo"
+   ],
+   [
+    "Cell size",
+    "none (full foam, no honeycomb)"
+   ],
+   [
+    "Perimeter",
+    "≈ 24.5 mm: dense band ≈ 11.5 + lighter band ≈ 12.5"
+   ],
+   [
+    "Face",
+    "Raw Toray T700 UD carbon, Torsion Locking Layer"
+   ],
+   [
+    "Weight",
+    "7.9 – 8.3 oz (225 – 235 g)"
+   ],
+   [
+    "Size",
+    "16.54 x 7.48 in, 16 mm, Elongated"
+   ],
+   [
+    "Handle",
+    "5.5 in, 4.25 in grip, PP8 honeycomb, VibraReduce"
+   ],
+   [
+    "Swing / twist",
+    "119.2 / 6.28"
+   ]
+  ],
+  "specs_sources": "Specs: mintsport.com Mon Ami² (4th Gen Full Foam). Scale uses the 7.48 in face width. Labels interpret the X-ray, not a cutaway."
+ },
+ {
+  "paddle": "SIX ZERO CORAL 16mm",
+  "file": "six-zero-coral-labeled.png",
+  "core": "Floating ProPulsion full foam (Tectonic Core Suspension)",
+  "cell_size": "none (full foam, no honeycomb)",
+  "perimeter_ring": "≈ 24.5 mm sides: band ≈ 9 mm + ring ≈ 15.5 mm",
+  "thickness": "16 mm",
+  "face": "Diamond Tough raw carbon fibre",
+  "weight": "8.0 – 8.3 oz (≈ 230 g)",
+  "size": "16.3 x 7.5 in, 16 mm, Hybrid (assumed)",
+  "source_file": "six-zero-coral-labeled.png",
+  "specs": [
+   [
+    "Core type",
+    "Floating ProPulsion full foam (Tectonic Core Suspension)"
+   ],
+   [
+    "Cell size",
+    "none (full foam, no honeycomb)"
+   ],
+   [
+    "Perimeter",
+    "≈ 24.5 mm sides: band ≈ 9 mm + ring ≈ 15.5 mm"
+   ],
+   [
+    "Face",
+    "Diamond Tough raw carbon fibre"
+   ],
+   [
+    "Weight",
+    "8.0 – 8.3 oz (≈ 230 g)"
+   ],
+   [
+    "Size",
+    "16.3 x 7.5 in, 16 mm, Hybrid (assumed)"
+   ],
+   [
+    "Handle",
+    "5.5 in, 4.0 – 4.13 in grip"
+   ],
+   [
+    "Swing / twist",
+    "114 / 6.7, USAP approved"
+   ]
+  ],
+  "specs_sources": "Specs: sixzeropickleball.com Coral 16mm, Pickleball Central, Tennis Warehouse. Scale assumes a 7.5 in face. Labels interpret the X-ray, not a cutaway."
+ },
+ {
+  "paddle": "SIX ZERO BLACK OPAL 14mm",
+  "file": "six-zero-opal-labeled.png",
+  "core": "G4 Aerospace solid foam + Power Gel layer",
+  "cell_size": "none (full foam, no honeycomb)",
+  "perimeter_ring": "≈ 17 mm sides, ≈ 15 mm top (incl. ≈ 5 mm wall)",
+  "thickness": "14 mm",
+  "face": "Diamond Tough raw carbon fibre",
+  "weight": "7.9 – 8.5 oz (avg 8.2 oz)",
+  "size": "16.3 x 7.5 in, 14 mm, Hybrid",
+  "source_file": "six-zero-opal-labeled.png",
+  "specs": [
+   [
+    "Core type",
+    "G4 Aerospace solid foam + Power Gel layer"
+   ],
+   [
+    "Cell size",
+    "none (full foam, no honeycomb)"
+   ],
+   [
+    "Perimeter",
+    "≈ 17 mm sides, ≈ 15 mm top (incl. ≈ 5 mm wall)"
+   ],
+   [
+    "Face",
+    "Diamond Tough raw carbon fibre"
+   ],
+   [
+    "Weight",
+    "7.9 – 8.5 oz (avg 8.2 oz)"
+   ],
+   [
+    "Size",
+    "16.3 x 7.5 in, 14 mm, Hybrid"
+   ],
+   [
+    "Handle",
+    "5.5 in, 4.125 in grip"
+   ],
+   [
+    "Swing / twist",
+    "114 / 6.4, USAP approved"
+   ]
+  ],
+  "specs_sources": "Specs: Pickleball Central + Tennis Warehouse (Six Zero Black Opal). Model assumed Black Opal 14mm. Scale assumes a 7.5 in face. Labels interpret the X-ray, not a cutaway."
  }
 ]

@@ -107,6 +107,10 @@ NAMES = {
  "maverix-havik-2": ("maverix-havik-2", "Maverix Havik 2 15mm", "Maverix"),
  "grit-e1-cw": ("grit-e1-cw", "Grit E1-CW (not USAP approved)", "Grit"),
  "grit-e1-tw": ("grit-e1-tw", "Grit E1-TW (not USAP approved)", "Grit"),
+ "mint-cannon-x": ("mint-cannon-x", "Mint Cannon X (2nd Gen) 16mm", "Mint"),
+ "mint-mon-ami-2": ("mint-mon-ami-2", "Mint Mon Ami² (4th Gen Full Foam) 16mm", "Mint"),
+ "six-zero-coral": ("six-zero-coral-16mm", "Six Zero Coral 16mm", "Six Zero"),
+ "six-zero-opal": ("six-zero-black-opal-14mm", "Six Zero Black Opal 14mm", "Six Zero"),
 }
 
 REELS = {
