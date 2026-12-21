@@ -4881,7 +4881,7 @@
   "thickness": "16 mm",
   "face": "T700 raw carbon fiber, peel-ply texture",
   "weight": "≈ 7.7 oz (7.5–7.9 oz listed)",
-  "size": "16.5 x 7.5 in (Elongated, assumed)",
+  "size": "16.5 x 7.5 in (Elongated)",
   "source_file": "friday-fever-gen3-labeled.png",
   "specs": [
    [
@@ -4906,7 +4906,7 @@
    ],
    [
     "Size",
-    "16.5 x 7.5 in (Elongated, assumed)"
+    "16.5 x 7.5 in (Elongated)"
    ],
    [
     "Build",
