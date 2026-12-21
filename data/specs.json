@@ -1,6 +1,6 @@
 {
   "brand": "Pickleball RX",
-  "updated": "2026-12-19",
+  "updated": "2026-12-21",
   "paddles": [
     {
       "card": 1,
@@ -535,6 +535,32 @@
         "url": "https://www.ppatour.com/paddle-lab/pickle-poppers-pop-n-treasure-elongated-16mm/"
       },
       "cardImage": "cards/19-pickle-poppers-pop-n-treasure-elongated-16mm.webp"
+    },
+    {
+      "card": 20,
+      "id": "luzz-glider-m1",
+      "brand": "Luzz",
+      "model": "Glider M1 Elongated 16mm",
+      "shape": "Elongated",
+      "measured": {
+        "swingWeight": 118,
+        "twistWeight": 6.15,
+        "staticWeightOz": 7.83
+      },
+      "dimensions": {
+        "lengthIn": 16.54,
+        "widthIn": 7.48,
+        "thicknessMm": 16,
+        "handleIn": 5.52,
+        "measuredByPickleballRx": []
+      },
+      "photo": "images/luzz-glider-m1.jpg",
+      "notes": [],
+      "source": {
+        "name": "Luzz Pickleball",
+        "url": "https://luzzpickleball.com/products/luzz-glider-m1"
+      },
+      "cardImage": "cards/20-luzz-glider-m1-elongated-16mm.webp"
     }
   ]
 }

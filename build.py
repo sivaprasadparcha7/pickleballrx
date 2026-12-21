@@ -1063,6 +1063,7 @@ SPEC_LINKS = {  # spec card id -> (X-ray slug, spin table name, grit collection 
     "luzz-inferno-2-m3": ("luzz-inferno-2-m3", None, "Luzz Inferno2 M3"),
     "thrive-ignite": ("thrive-ignite-elongated", None, "Thrive Ignite"),
     "pop-n-treasure": ("pickle-poppers-pop-n-treasure", None, "Pickle Poppers Pop n Treasure"),
+    "luzz-glider-m1": (None, None, "Luzz Glider M1 Gen 3"),
 }
 
 
