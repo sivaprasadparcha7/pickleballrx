@@ -1306,9 +1306,10 @@ def gallery(items, min_w=300):
 # The grid image can lag the collection: use the newest all-<N>-grit.jpg and say how many it shows.
 _grids = sorted((int(m.group(1)), f) for f in os.listdir(os.path.join(OUT, "assets/grit/cards")) for m in [re.match(r"all-(\d+)-grit\.jpg$", f)] if m)
 GRID_N, GRID_IMG = _grids[-1] if _grids else (len(LABS['grit']), f"all-{len(LABS['grit'])}-grit.jpg")
-_grid_more = "" if GRID_N >= len(LABS['grit']) else f" &middot; #{GRID_N + 1}{'' if len(LABS['grit']) == GRID_N + 1 else '&ndash;' + str(len(LABS['grit']))} is in the newest cards below"
+_grid_more = "" if GRID_N >= len(LABS['grit']) else f" &middot; #{GRID_N + 1}{'' if len(LABS['grit']) == GRID_N + 1 else '&ndash;' + str(len(LABS['grit']))} {'is' if len(LABS['grit']) == GRID_N + 1 else 'are'} in the newest cards below"
 collection_fig = card_fig(GRID_IMG, f"<strong>{'All ' if GRID_N >= len(LABS['grit']) else 'The first '}{GRID_N} paddles</strong> &middot; same 4K microscope, M lens{_grid_more} &middot; tap to open full size", f"Grid of {GRID_N} paddle faces under the microscope")
 new_gallery = gallery([
+    ("card-luzz-glider-m1-gen-3.jpg", "<strong>Luzz Glider M1 Gen 3</strong> &middot; Black SiC grit, Hayear 4K", "Luzz Glider M1 Gen 3 black silicon carbide crystals on a carbon weave under the microscope"),
     ("card-pop-n-treasure.jpg", "<strong>Pickle Poppers Pop N Treasure</strong> &middot; peel ply + spray-on grit, Hayear 4K", "Pickle Poppers Pop N Treasure peel-ply finish with spray-on grit under the microscope"),
     ("card-thrive-ignite.jpg", "<strong>Thrive Ignite</strong> &middot; Clear Fusion Grit, Hayear 4K", "Thrive Ignite clear grit over T700 carbon under the microscope"),
     ("card-grit-e2cf.jpg", '<img class="product-thumb" src="assets/paddles/product/grit-e2-cf.jpg" alt="Grit E2CF" width="40" height="60" loading="lazy"><strong>Grit Pickleball E2CF</strong> &middot; carbon weave, Hayear 4K', "Grit Pickleball E2CF carbon weave under the microscope"),
@@ -1390,6 +1391,7 @@ GRIT_3D = [
     ("grit-e1-cw", "Grit E1 CW", "3K carbon weave", "Raised carbon fiber ridges stand up across every tow. The relief is turned up in this view to show them, so don't compare its peak height with the other paddles.", None),
     ("thrive-ignite", "Thrive Ignite", "Clear Fusion Grit", "A crisp plain T700 carbon weave under a clear, glassy coat. Thrive's Clear Fusion Grit is clear, so it shows as small glassy flecks rather than tall crystals.", "Thrive Ignite"),
     ("pop-n-treasure", "Pop N Treasure", "Peel ply + spray-on grit", "A rough, matte peel-ply finish over the carbon weave, with low, rounded spray-on grit bumps on top rather than tall crystals.", "Pickle Poppers Pop n Treasure"),
+    ("luzz-glider-m1-gen-3", "Luzz Glider M1 Gen 3", "Black SiC grit", "Dark, angular black silicon carbide crystals rise from a plain carbon weave. The crystal edges sparkle under side light.", "Luzz Glider M1 Gen 3"),
 ]
 GRIT_3D_DISCLAIMER = "3D illustrations made from microscope photos. Peak height is shaded from the image, not measured, and the views compare how the grit looks, not how it plays. Paddles shot at a different zoom (Inferno2 M3, Cannon XPP) should be compared by look, not crystal size. Grit E1 CW&rsquo;s relief is turned up to show its raised fibers."
 _grit_collection = {g["name"] for g in LABS["grit"]}

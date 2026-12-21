@@ -1,4 +1,4 @@
-# Grit Lab and Spin Lab data, from Siva's summaries dated 2026-11-16 (Grit Lab collection updated 2026-12-18).
+# Grit Lab and Spin Lab data, from Siva's summaries dated 2026-11-16 (Grit Lab collection updated 2026-12-21).
 # Edit here, then run: python3 data/labs.py && python3 build.py
 import json, os
 D = os.path.dirname(os.path.abspath(__file__))
@@ -53,6 +53,7 @@ GRIT = [
  ("Luzz Inferno2 M3", "Aero-Green silicon carbide"),
  ("Grit Pickleball E2CF", "Carbon fiber face"),
  ("Thrive Ignite", "Clear Fusion Grit"),
+ ("Luzz Glider M1 Gen 3", "Black silicon carbide"),
 ]
 
 WEAR = [
@@ -76,6 +77,7 @@ COMPARE = [
 ]
 
 GRIT_NOTES = [
+ ("Luzz Glider M1 Gen 3", "Black SiC grit. Dark, angular black silicon carbide crystals on a plain carbon weave. The crystals sit on and between the tows, and their edges sparkle under side light. Imaged on the Hayear 4K microscope."),
  ("Thrive Ignite", "Clear Fusion Grit. A crisp plain T700 carbon weave under a clear, glassy coat. The grit is clear, so it shows as small glassy flecks rather than tall crystals. Imaged on the Hayear 4K microscope."),
  ("Grit Pickleball E2CF", "Carbon fiber face. A regular plain carbon weave with flat, wide tows under a smooth clear coat; the texture comes from the carbon weave itself. Similar in look to the E1 CW. Imaged on the new Hayear 4K microscope."),
  ("RPM Q2 (16mm)", "CarbonBite Surface Technology, the same surface RPM uses on the Friction Pro V2 (#38). Crisp plain carbon weave with a glossy finish; the texture comes from the carbon itself."),
