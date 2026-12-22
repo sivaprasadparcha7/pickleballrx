@@ -199,6 +199,10 @@
   {
    "name": "Luzz Glider M1 Gen 3",
    "surface": "Black silicon carbide"
+  },
+  {
+   "name": "Mehau S6",
+   "surface": "Flowgrit durable grit"
   }
  ],
  "wear": [
@@ -268,6 +272,10 @@
   }
  ],
  "grit_notes": [
+  {
+   "paddle": "Mehau S6",
+   "text": "Flowgrit durable grit. A tight carbon weave under a glossy, flowing textured coat. Fine ridges cover every tow, and side light shows dense sparkle points rather than tall crystals. Imaged on the Hayear 4K microscope."
+  },
   {
    "paddle": "Luzz Glider M1 Gen 3",
    "text": "Black SiC grit. Dark, angular black silicon carbide crystals on a plain carbon weave. The crystals sit on and between the tows, and their edges sparkle under side light. Imaged on the Hayear 4K microscope."
