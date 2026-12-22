@@ -1,6 +1,6 @@
 {
   "brand": "Pickleball RX",
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "paddles": [
     {
       "card": 1,
@@ -561,6 +561,32 @@
         "url": "https://luzzpickleball.com/products/luzz-glider-m1"
       },
       "cardImage": "cards/20-luzz-glider-m1-elongated-16mm.webp"
+    },
+    {
+      "card": 21,
+      "id": "mehau-s6",
+      "brand": "MEHAU",
+      "model": "S6 Gen 5 Airpoom Elongated 16mm",
+      "shape": "Elongated",
+      "measured": {
+        "swingWeight": 120,
+        "twistWeight": 5.93,
+        "staticWeightOz": 7.97
+      },
+      "dimensions": {
+        "lengthIn": 16.42,
+        "widthIn": 7.56,
+        "thicknessMm": 16,
+        "handleIn": 5.71,
+        "measuredByPickleballRx": []
+      },
+      "photo": "images/mehau-s6.jpg",
+      "notes": [],
+      "source": {
+        "name": "MEHAU",
+        "url": "https://mehaupickleball.com/products/mehau-s6-airpoom-injection-molded-core-pickleball-paddle"
+      },
+      "cardImage": "cards/21-mehau-s6-gen-5-airpoom-elongated-16mm.webp"
     }
   ]
 }
