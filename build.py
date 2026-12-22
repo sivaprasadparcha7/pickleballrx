@@ -2296,6 +2296,10 @@ def _pro_paddle(p):
     out = f'<strong>{e(p["brand"])}</strong> {e(p["paddle"])}'
     if p.get("status") == "sponsor":
         out += ' <span class="muted" style="font-size:.82rem">(paddle sponsor)</span>'
+    if p.get("note"):
+        note = e(p["note"])
+        if p.get("src"): note = f'<a href="{e(_PSRC[p["src"]]["url"])}" rel="noopener">{note}</a>'
+        out += f'<br><span class="muted" style="font-size:.82rem">{note}</span>'
     return out
 
 
@@ -2322,12 +2326,17 @@ _top_brands = sorted(_brand_n.items(), key=lambda kv: (-kv[1], kv[0]))[:6]
 _brand_tiles = "".join(f'<div style="background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px"><b style="font-size:1.5rem">{n}</b> <span style="font-weight:700">{e(b)}</span></div>' for b, n in _top_brands)
 _app_html = "".join(f'<h3 style="margin-top:22px">APP {e(d["division"].lower())}</h3>{_pro_table(d["players"], "app-" + slugify(d["division"]))}' for d in PROS["app"])
 _s = lambda k: f'<a href="{e(_PSRC[k]["url"])}" rel="noopener">{e(_PSRC[k]["name"])}</a>'
+_ppa_src_html = "; ".join(f'{e(x["who"][0].lower() + x["who"][1:])}: {_s(x["src"])} ({_fmt_date(_PSRC[x["src"]]["asof"])})' for x in PROS["ppa_paddle_sources"])
+_ev = PROS["last_event"]
+_ev_rows = "".join(
+    f'<tr><td style="white-space:normal">{e(w["event"]) if i == 0 else ""}</td><td style="white-space:normal"><strong>{e(p["name"])}</strong></td>'
+    f'<td style="white-space:normal">{_pro_paddle(p)}</td><td>{_pro_labs(p)}</td></tr>' for w in _ev["winners"] for i, p in enumerate(w["players"]))
 
 write("pros.html", page("What paddles do the pros use? PPA and APP | Pickleball Rx", f"""
 <section class="hero" style="padding:44px 0"><div class="wrap" style="grid-template-columns:1fr"><div>
   <span class="tag">Pro paddles</span>
   <h1>What the <em>top-ranked pros</em> play.</h1>
-  <p>The paddle each top PPA and APP player is using, ordered by current tour ranking. A reference list from public sources, updated {_fmt_date(PROS["updated"])}. This is not Pickleball RX testing.</p>
+  <p>The paddle each top PPA and APP player is using, ordered by current tour ranking. A reference list from public sources, updated {_fmt_date(PROS["updated"])} and refreshed every two weeks. This is not Pickleball RX testing.</p>
 </div></div></section>
 <div class="wrap">
 <section>
@@ -2335,9 +2344,14 @@ write("pros.html", page("What paddles do the pros use? PPA and APP | Pickleball 
   <p class="section-lead">Count of players in the PPA top 20 men and top 20 women using each brand.</p>
   <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px">{_brand_tiles}</div>
 </section>
+<section style="padding-top:0" id="last-event">
+  <h2>Last tournament: {e(_ev["name"])}</h2>
+  <p class="section-lead">The winners at the most recent {e(_ev["tour"])} stop (finals {_fmt_date(_ev["final_date"])}) and their paddles. Results: {_s(_ev["src"])}. {e(_ev["paddle_note"])}</p>
+  <div class="table-wrap"><table class="db" id="last-event-table" style="min-width:560px"><thead><tr><th>Event</th><th>Winner</th><th>Paddle</th><th>Our labs</th></tr></thead><tbody>{_ev_rows}</tbody></table></div>
+</section>
 <section style="padding-top:0" id="ppa-men">
   <h2>PPA Tour: top 20 men</h2>
-  <p class="section-lead">Ranking: {_s("ppa_rank")} (checked {_fmt_date(_PSRC["ppa_rank"]["checked"])}). These rankings combine doubles, mixed and singles. Paddles as seen at the PPA World Championships, per {_s("worlds")} ({_fmt_date(_PSRC["worlds"]["asof"])}).</p>
+  <p class="section-lead">Ranking: {_s("ppa_rank")} (checked {_fmt_date(_PSRC["ppa_rank"]["checked"])}). These rankings combine doubles, mixed and singles. Most recent paddle we could confirm. Sources: {_ppa_src_html}.</p>
   {_pro_table(PROS["ppa_men"], "ppa-men-table")}
 </section>
 <section style="padding-top:0" id="ppa-women">
