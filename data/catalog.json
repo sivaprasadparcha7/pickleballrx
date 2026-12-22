@@ -3065,6 +3065,22 @@
    "complete": true,
    "paddles": [
     {
+     "model": "S6 Gen 5 Airpoom",
+     "shape": "Elongated",
+     "price": 299,
+     "tested": "grit:Mehau S6",
+     "url": "https://mehaupickleball.com/products/mehau-s6-airpoom-injection-molded-core-pickleball-paddle",
+     "weight": "7.94oz (225g)",
+     "core": "Airpoom injection-molded core",
+     "face": "Carbon fiber",
+     "size": "16.42\" x 7.56\"",
+     "handle": "5.71\"",
+     "grip": "4.13\"",
+     "approval": "USAP, UPA-A",
+     "mm": "16",
+     "note": "First batch ships from Dec 22, 2026"
+    },
+    {
      "model": "S5 Airpoom",
      "shape": "Elongated",
      "price": 299,
