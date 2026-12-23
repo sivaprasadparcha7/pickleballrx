@@ -469,41 +469,6 @@ style_tiles = "".join(f'<a class="style-tile" href="best.html#{k}"><b>{l}</b><sp
 style_tiles += '<a class="style-tile" href="codes.html"><b>Deals</b><span>Discount codes</span></a>'
 style_tiles += '<a class="style-tile" href="pros.html"><b>Pro paddles</b><span>What the top pros play</span></a>'
 latest = "\n".join(card(p, 0) for p in PADDLES[:3])
-# ---------- Upcoming releases (public news only; mark unconfirmed items) ----------
-UPCOMING = [
-    dict(brand="Gearbox", name="GBX Power V2", status="Coming soon", anchor="gbx-power-v2",
-         when="Flat Top, 16 mm &middot; $149.99 &middot; code PBRX saves 10% ($15)",
-         photos=[("assets/news/gearbox-gbx-power-v2.jpg", "Gearbox GBX Power V2, coming soon")], square=True,
-         text="The new GBX Power from Gearbox, now in the top spot on our Leader Board. It's a Flat Top 16 mm paddle for $149.99, and code PBRX takes $15 off. Siva's verdict: best Gen 3 of the year, five stars. Order it at gearboxsports.com. In our Spec Lab it measured swing weight 118, twist weight 6.30 and 8.00 oz. The X-ray shows a PP honeycomb core inside a two-zone foam ring. Spin tests are next.",
-         links=[("Gearbox spotlight", "gearbox-pickleball.html#gbx-power-v2"), ("Measured specs", "specs.html#gearbox-gbx-power"), ("Order at Gearbox", "https://gearboxsports.com/"), ("X-ray: GBX Power V2", "xray/gearbox-gbx-power-v2.html")],
-         sources=[("Gearbox", "https://gearboxsports.com/")]),
-    dict(brand="Proton", name="Series One: Project Bluejay and Project Cardinal", status="Pre-order",
-         when="Elongated, 15 mm &middot; $295 pre-order price",
-         photos=[("assets/paddles/product/proton-project-bluejay.jpg", "Proton Project Bluejay"), ("assets/paddles/product/proton-project-cardinal.jpg", "Proton Project Cardinal")],
-         text="Proton's next paddles come in two colorways, Bluejay and Cardinal, both elongated at 15 mm. The new paddle was in the hands of pros at the Pickleball World Championships in early November, including Meghan Dizon, Zane Ford and Naomi Nguyen. Proton hasn't published full specs yet.",
-         links=[("X-ray: Project Coyote", "xray/proton-project-coyote.html"), ("X-ray: Project Peacock", "xray/proton-project-peacock.html"), ("Grit: Project Coyote", "grit.html#proton-project-coyote")],
-         sources=[("The Kitchen, Nov 6, 2026", "https://thekitchenpickle.com/blogs/gear/what-paddles-top-pickleball-pros-use-worlds-november-2026/"), ("Nico the Lefty release calendar", "https://www.nicothelefty.com/news")]),
-    dict(brand="Selkirk", name="Boomstik ST with Sharktooth Groove Technology", status="Just released",
-         when="Released Nov 10, 2026 &middot; $350",
-         photos=[("assets/paddles/product/selkirk-boomstik-st.jpg", "Selkirk Boomstik ST")],
-         text="The next version of the LABS Project Boomstik. Selkirk says its new InfiniGrit Ultra surface has four times the spin friction and twice the grit durability of the original InfiniGrit. It adds a perimeter Sharktooth groove and hand-adjustable perimeter weights, and keeps the BoomCore foam core.",
-         links=[("X-ray: original Project Boomstik", "xray/selkirk-labs-project-boomstik.html"), ("Grit: original Project Boomstik", "grit.html#selkirk-labs-project-boomstik")],
-         sources=[("Selkirk press release, Nov 10, 2026", "https://www.selkirk.com/pages/press-releases/selkirk-sport-launches-boomstik-st-the-next-evolution-of-its-premier-power-paddle")]),
-]
-
-
-def upcoming_card(u):
-    links = "".join(f'<a class="badge" href="{e(h)}">{e(t)}</a>' for t, h in u["links"])
-    srcs = " &middot; ".join(f'<a href="{e(h)}" rel="noopener">{e(t)}</a>' for t, h in u["sources"])
-    return (f'<div class="card" style="padding:18px"{f' id="{u["anchor"]}"' if u.get("anchor") else ""}><div class="muted" style="font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;font-weight:700">{e(u["brand"])}</div>'
-            + ('<div style="display:flex;gap:10px;margin:8px 0">' + "".join((f'<img src="{s}" alt="{e(a)}" width="160" height="160" loading="lazy" style="border-radius:8px;width:160px;height:160px;object-fit:cover">' if u.get("square") else f'<img src="{s}" alt="{e(a)}" width="80" height="120" loading="lazy" style="border-radius:8px;background:#fff;object-fit:contain">') for s, a in u["photos"]) + '</div>' if u.get("photos") else "")
-            + f'<h3 style="margin:4px 0 6px">{e(u["name"])}</h3><span class="tag" style="align-self:flex-start">{e(u["status"])}</span>'
-            f'<p class="muted" style="font-size:.88rem;margin:6px 0 8px">{u["when"]}</p><p style="font-size:.95rem">{e(u["text"])}</p>'
-            f'<div class="badges" style="margin-bottom:10px">{links}</div><div class="muted" style="font-size:.78rem">Sources: {srcs}</div></div>')
-
-
-upcoming_html = "".join(upcoming_card(u) for u in UPCOMING)
-
 # Reviewers we like and learn from. Links go to each reviewer's own public page.
 REVIEWERS = [
     ("John Kew", "Johnkew Pickleball", "Detailed paddle reviews and spin testing, plus The KewCast podcast.",
@@ -670,11 +635,6 @@ write("index.html", page("Pickleball Rx | The Wikipedia of Pickleball Paddles", 
     <a class="tool" href="paddles.html"><div class="ico">DB</div><h3>Paddle database</h3><p>Every paddle from 32 brands, with key specs, prices and links to each model. Filter by brand, shape, thickness and price.</p><span class="go">Open database &rarr;</span></a>
     <a class="tool" href="lab.html"><div class="ico">X</div><h3>X-Ray Rx</h3><p>{n_x} paddles X-rayed and labeled: core, ring, inserts and handle.</p><span class="go">See inside &rarr;</span></a>
   </div>
-</section>
-<section id="upcoming">
-  <div class="section-head"><div><span class="tag">On our radar</span><h2 style="margin-top:8px">Upcoming releases we're excited about</h2>
-  <p class="section-lead">New paddles we can't wait to get into the lab. Details come from public announcements and news, linked below each one. Anything a brand hasn't confirmed is marked.</p></div></div>
-  <div class="grid">{upcoming_html}</div>
 </section>
 <section id="reviewers">
   <div class="section-head"><div><span class="tag">Worth watching</span><h2 style="margin-top:8px">Our favorite reviewers</h2>
@@ -1952,61 +1912,16 @@ ccards = "\n".join(
     f'<div class="code-card"><h3>{e(c["brand"])}</h3><p class="muted" style="margin:0">{e(c["offer"][:1].upper() + c["offer"][1:])} with our code</p><code>{e(c["code"])}</code>'
     + (f'<p class="muted" style="margin:0;font-size:.85rem">Via {e(c["via"])}</p>' if c.get("via") else "")
     + (f'<a href="{e(c["url"])}" rel="sponsored noopener">Shop {e(c["brand"])} &rarr;</a>' if c["url"] else "") + '</div>' for c in CODES)
-# Black Friday deals: only deals seen on the brand's own site. Re-check before each upload.
-DEALS_CHECKED = "Nov 17, 2026"
-DEALS = [
-    dict(brand="Luzz", deal="Black Friday: 20% off select paddles and gear", code="", ends="Dec 1, 2026", url="https://luzzpickleball.com/",
-         tested=[("Cannon XPP", "xray/luzz-cannon-xpp.html"), ("Glider 2026", "xray/luzz-glider-2026.html"), ("Inferno 2", "xray/luzz-inferno-2.html")]),
-    dict(brand="Friday", deal="Black Friday early access: 30% off Aura Pro, 2 Friday Originals for $89, 30% off bags and gear", code="", ends="Nov 22, 2026", url="https://fridaypickle.com/products/aura-pro-paddle",
-         tested=[("Aura Pro", "xray/friday-aura-pro.html"), ("Aura Pro Tour", "xray/friday-aura-pro-tour.html")]),
-    dict(brand="Holbrook", deal="Early Black Friday: $100 off Arma and Aero paddles", code="BFCM", ends="Nov 24, 2026", url="https://holbrookpickleball.com/collections/arma-aero",
-         tested=[]),
-    dict(brand="11SIX24", deal="11/6 Sale: $50 off Power 2 paddles", code="", ends="Dec 4, 2026", url="https://11six24.com/pages/power-2",
-         tested=[]),
-    dict(brand="RPM", deal="Black Friday: 25% off apparel", code="", ends="Not stated", url="https://rpmpb.com/", checked="The Kitchen\u2019s tracker, Nov 16",
-         tested=[("Jade X-ray", "xray/rpm-jade.html"), ("Q2 X-ray", "xray/rpm-q2.html"), ("V2 X-ray", "xray/rpm-v2.html")]),
-    dict(brand="Selkirk", deal="Black Friday: up to 60% off paddles, 50% off apparel", code="", ends="Not stated", url="https://selkirk.com/paddles", checked="The Kitchen\u2019s tracker, Nov 16",
-         tested=[("Project Boomstik X-ray", "xray/selkirk-labs-project-boomstik.html"), ("Project Boomstik grit", "grit.html#selkirk-labs-project-boomstik")]),
-    dict(brand="Diadem", deal="Black Friday: up to 58% off paddles", code="", ends="Not stated", url="https://diademsports.com/", checked="The Kitchen\u2019s tracker, Nov 16",
-         tested=[]),
-    dict(brand="FLiK", deal="Black Friday: 2 paddles for $140", code="", ends="Nov 20, 2026", url="https://flikpickleball.com/", checked="The Kitchen\u2019s tracker, Nov 16",
-         tested=[("F1 X-ray", "xray/flik-f1.html")]),
-    dict(brand="MARK", label="Starts Nov 20", deal="Black Friday sale starts Nov 20. Details not announced yet.", code="", code_note="Details to come", ends="Not stated", url="https://markpickleball.com/", checked="The Kitchen\u2019s tracker, Nov 16",
-         tested=[("unMARKed 2026 X-ray", "xray/mark-unmarked-2026.html")]),
-    dict(brand="Grit", label="Sale price", deal="E2-CF $135 (was $175). E1-TW $110 (was $185); the E1 is not USA Pickleball approved.", code="", ends="Not stated", url="https://grit-shop.com/",
-         tested=[("E2-CF X-ray", "xray/grit-e2-cf.html"), ("E2-CF spin", "spin.html#grit-e2cf")]),
-    dict(brand="Vanwin", label="Black Friday", deal="Alpha Control $83.99 \u00b7 Alpha Power $83.99 \u00b7 Pro T7 $47.99 \u00b7 Pro T8 $63.99", code="", code_note="Goes live Nov 18 at 12:00 AM PST", ends="Not stated", url="https://www.vanwinsports.com/",
-         checked="Nov 18, 2026", tested=[("Alpha Control", "xray/vanwin-alpha-control.html"), ("Alpha Power", "xray/vanwin-alpha-power.html")]),
-]
-
-
-def deal_card(d):
-    tested = " &middot; ".join(f'<a href="{u}">{e(n)}</a>' for n, u in d["tested"])
-    return (f'<div class="code-card"><span class="tag" style="align-self:flex-start">{e(d.get("label", "Black Friday"))}</span><h3>{e(d["brand"])}</h3><p style="margin:0">{e(d["deal"])}</p>'
-            + (f'<code>{e(d["code"])}</code>' if d["code"] else f'<p class="muted" style="margin:0;font-size:.9rem">{e(d.get("code_note", "No code needed"))}</p>')
-            + f'<p class="muted" style="margin:0;font-size:.85rem">Ends: {e(d["ends"])} &middot; checked {d.get("checked", DEALS_CHECKED)}</p>'
-            + (f'<p style="margin:0;font-size:.88rem">Our lab data: {tested}</p>' if tested else "")
-            + (f'<p style="margin:0;font-size:.88rem"><span class="tag" style="background:#e6f4ea;color:#1e6b35">PBRX works here</span> {next(c["offer"] for c in CODES if c["brand"] == d["brand"])} with code <strong>PBRX</strong>. Check at checkout whether it stacks with the sale.</p>' if any(c["brand"] == d["brand"] for c in CODES) else "")
-            + f'<a href="{e(d["url"])}" rel="noopener">See the deal on {e(d["brand"])}&rsquo;s site &rarr;</a></div>')
-
-
-write("codes.html", page("Pickleball Black Friday deals and discount codes | Pickleball Rx", f'''
+write("codes.html", page("Pickleball paddle discount codes | Pickleball Rx", f'''
 <div class="wrap"><section>
   <h1 class="page-title">Deals</h1>
   <p class="section-lead">Pickleball RX has discount codes with some brands and earns commission on code or link purchases, at no extra cost to you. Brands have no input into our results. <a href="disclaimers.html">Disclaimers</a>.</p>
 </section>
 <section style="padding-top:0">
-  <h2>Black Friday 2026</h2>
-  <p class="section-lead">Black Friday and other paddle sales. Each card says where we found it: on the brand&rsquo;s own site, from the brand directly, or from The Kitchen&rsquo;s Black Friday tracker. Every link goes to the brand&rsquo;s own store. Prices and dates change fast, so check the brand&rsquo;s page before you buy.</p>
-  <p class="section-lead">Look for the green <strong>PBRX works here</strong> tag: our code works at those brands (Holbrook, RPM, Luzz, Evolv, Arronax, MARK, Pakle, Grit, Speedup and Pickle Poppers). Codes usually don&rsquo;t stack with sale prices, so check at checkout which is better.</p>
-  <div class="codes">{"".join(deal_card(d) for d in sorted(DEALS, key=lambda d: not any(c["brand"] == d["brand"] for c in CODES)))}</div>
-  <p class="muted" style="font-size:.9rem;margin-top:16px">Also on sale now, per <a href="https://thekitchenpickle.com/pickleball-black-friday-deals/" rel="noopener">The Kitchen&rsquo;s Black Friday tracker</a> (updated Nov 16): Six Zero up to 65% off paddles (ends Nov 30), Warping Point 20% off Neon, Sophon and Nightblade (ends Nov 30), Thrive 25% off sitewide, and Dominator 15% off sitewide (ends Nov 30). We haven&rsquo;t checked these on the brands&rsquo; own sites.</p>
-</section>
-<section style="padding-top:0">
   <h2>Our discount codes</h2>
   <p class="section-lead">Use code <strong>PBRX</strong> at checkout with these brands. Codes usually do not stack with sale prices, so check which gives the better deal. More brands coming soon.</p>
   <div class="codes">{ccards}</div>
-</section></div>''', 0, "codes", desc="Black Friday 2026 pickleball paddle deals and Pickleball Rx discount codes (use code PBRX) for Holbrook, RPM, Luzz, Evolv, Arronax, Grit and more.", crumbs=[("Deals", None)]))
+</section></div>''', 0, "codes", desc="Pickleball Rx paddle discount codes: use code PBRX to save at Holbrook, RPM, Luzz, Evolv, Arronax, Grit and more.", crumbs=[("Deals", None)]))
 
 # ---------- guide ----------
 write("guide.html", page("How to Choose a Pickleball Paddle: 2026 Buying Guide | Pickleball Rx", '''
