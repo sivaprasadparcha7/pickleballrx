@@ -564,6 +564,68 @@ home_ig = (f'''<section id="instagram" style="padding-top:0">
   {ig_grid(IG_FEED[:6])}
 </section>
 ''') if IG_FEED else ""
+# ---------- Christmas deals ----------
+# The site rebuilds every 3 hours, so a deal drops off after its "until" date and the whole section after XMAS_UNTIL.
+# Checked on each brand's own store. partner deals use our PBRX code. No end date published -> ends="No end date listed".
+XMAS_CHECKED = "Dec 23, 2026"
+XMAS_UNTIL = "2026-12-31"
+XMAS = [
+    dict(brand="Evolv", deal="15% off, plus an extra 15% off with an ambassador code.", url="https://www.evolvpickleball.com/paddles",
+         tested=[("Evolv Origin", "xray/evolv-origin.html")]),
+    dict(brand="Honolulu", deal="Christmas bundles: three paddles for $195 (J2CR, J2K+ and J2NFT, was $523.50), or two for $150 (J6NF and J2K, was $315).",
+         url="https://808pickle.com/pages/christmas-bundles", tested=[("Honolulu J6CR", "xray/honolulu-j6cr.html")]),
+    dict(brand="Holbrook", deal="Arma T and Arma X Metallic 14mm for $99.99 (was $199.99). Pro Aero T for $69.99 (was $169.99). Free stocking stuffer bundle on orders of $175 or more.",
+         ends="Dec 25, per The Kitchen", until="2026-12-25", url="https://holbrookpickleball.com/", tested=[("Holbrook Fuze", "xray/holbrook-fuze.html")]),
+    dict(brand="Speedup", deal="Tide 14 for $149.99 (was $169.99) with a free $50 gift card. Pyro 16mm and Cryo 16mm for $49.99 (was $129.99), while supplies last.",
+         url="https://speeduppickle.com/", tested=[("Speedup Tide", "xray/speedup-tide.html")]),
+    dict(brand="Grit", deal="E2-CF for $135 (was $175), including the Launch Edition and Pink.", url="https://www.grit-shop.com/",
+         tested=[("Grit E2-CF", "xray/grit-e2-cf.html")]),
+    dict(brand="Luzz", deal="Inferno Frozen for $219 (was $249).", url="https://luzzpickleball.com/", tested=[("Luzz Inferno", "xray/luzz-inferno.html")]),
+    dict(brand="Pakle", deal="Infinity Gen 4.5 for $84 (was $105).", url="https://paklepickleball.com/", tested=[("Pakle Infinity", "xray/pakle-infinity.html")]),
+    dict(brand="JOOLA", deal="Pro V paddles for $199.95 (was $299.95). Pro IV paddles for $99.95 (was $229.95 to $249.95).", ends="Dec 31, per The Kitchen",
+         url="https://joola.com/collections/holiday-deals", tested=[("Perseus Pro V", "xray/joola-perseus-pro-v.html"), ("Perseus Pro IV", "xray/joola-perseus-pro-iv.html"), ("Scorpeus Pro IV", "xray/joola-scorpeus-pro-iv.html")]),
+    dict(brand="CRBN", deal="TruFoam Genesis and Waves for $199.99, TruFoam Barrage for $229.99 (all were $279.99). X Series for $149.99 (was $229.99).",
+         url="https://crbnpickleball.com/collections/black-friday", tested=[("TruFoam Barrage", "xray/crbn-trufoam-barrage.html")]),
+    dict(brand="Friday", deal="Two Friday Originals for $89 (was $138). Aura Pro Terra for $135.20 (was $169).", url="https://fridaypickle.com/pages/holiday-deals",
+         tested=[("Friday Aura Pro", "xray/friday-aura-pro.html")]),
+    dict(brand="Enhance", deal="Two MPP Turbo paddles for $159.99 (was $239.98), or two DUO paddles for $239.99 (was $399.98).",
+         url="https://enhancepickleball.com/collections/holiday-sale", tested=[]),
+]
+
+
+def _deal_live(day):
+    """True through the end of that day in US Pacific time."""
+    import datetime
+    return datetime.datetime.now(datetime.timezone.utc) < datetime.datetime.fromisoformat(day + "T08:00:00+00:00") + datetime.timedelta(days=1)
+
+
+XMAS_LIVE = [d for d in XMAS if _deal_live(d.get("until", XMAS_UNTIL))] if _deal_live(XMAS_UNTIL) else []
+
+
+def xmas_card(d):
+    c = next((c for c in CODES if c["brand"] == d["brand"]), None)
+    tested = " &middot; ".join(f'<a href="{u}">{e(n)}</a>' for n, u in d["tested"])
+    return (f'<div class="code-card"><h3>{e(d["brand"])}</h3><p style="margin:0">{e(d["deal"])}</p>'
+            + (f'<p style="margin:0;font-size:.88rem"><span class="tag" style="background:#e6f4ea;color:#1e6b35">Our code</span> Try <strong>PBRX</strong> at checkout ({e(c["offer"])}). It may not stack with the sale.</p>' if c else "")
+            + (f'<p style="margin:0;font-size:.88rem">Our X-rays: {tested}</p>' if tested else "")
+            + f'<p class="muted" style="margin:auto 0 0;font-size:.85rem">{"Ends " + e(d["ends"]) if d.get("ends") else "No end date listed"}</p>'
+            + f'<a href="{e(d["url"])}" rel="{"sponsored " if c else ""}noopener">Shop {e(d["brand"])} &rarr;</a></div>')
+
+
+xmas_section = f'''<section id="christmas" style="padding-top:0">
+  <h2>Christmas deals</h2>
+  <p class="section-lead">Paddle sales we found on the brands&rsquo; own stores on {XMAS_CHECKED}. Several brands&rsquo; Christmas shipping cutoffs have passed, so expect delivery after the 25th. Prices can change at any time, so check the store before you buy.</p>
+  <div class="codes">{"".join(xmas_card(d) for d in XMAS_LIVE)}</div>
+</section>''' if XMAS_LIVE else ""
+xmas_home = '''<section id="christmas-deals" style="padding-bottom:0">
+  <a class="spotlight-band" href="codes.html#christmas">
+    <div><span class="tag">Christmas deals</span><h2 style="margin:8px 0 6px">Paddle sales worth a look this Christmas</h2>
+    <p>Holiday prices from ''' + ", ".join(d["brand"] for d in XMAS_LIVE[:4]) + ''' and more, checked on the brands&rsquo; own stores.</p>
+    <span class="go">See the deals &rarr;</span></div>
+  </a>
+</section>
+''' if XMAS_LIVE else ""
+
 write("index.html", page("Pickleball Rx | The Wikipedia of Pickleball Paddles", f'''
 <section class="hero"><div class="wrap">
   <div>
@@ -581,7 +643,7 @@ write("index.html", page("Pickleball Rx | The Wikipedia of Pickleball Paddles", 
   <div class="stat"><b>{len(LABS["durability"])}</b><span>spin durability re-tests</span></div>
 </div></div>
 <div class="wrap">
-<section id="coming-soon" style="padding-bottom:0">
+{xmas_home}<section id="coming-soon" style="padding-bottom:0">
   <a class="spotlight-band" href="gearbox-pickleball.html#gbx-power-v2">
     <img src="assets/news/gearbox-gbx-power-v2-promo.jpg" alt="Gearbox GBX Power V2: best Gen 3 I've tried this year. Five stars from Siva, Pickleball RX. $149.99, code PBRX for 10% off" width="135" height="240" loading="lazy" style="height:240px">
     <div><span class="tag">Siva's pick &#9733;&#9733;&#9733;&#9733;&#9733;</span><h2 style="margin:8px 0 6px">Gearbox GBX Power V2: the best Gen 3 I've tried this year</h2>
@@ -1917,6 +1979,7 @@ write("codes.html", page("Pickleball paddle discount codes | Pickleball Rx", f''
   <h1 class="page-title">Deals</h1>
   <p class="section-lead">Pickleball RX has discount codes with some brands and earns commission on code or link purchases, at no extra cost to you. Brands have no input into our results. <a href="disclaimers.html">Disclaimers</a>.</p>
 </section>
+{xmas_section}
 <section style="padding-top:0">
   <h2>Our discount codes</h2>
   <p class="section-lead">Use code <strong>PBRX</strong> at checkout with these brands. Codes usually do not stack with sale prices, so check which gives the better deal. More brands coming soon.</p>
