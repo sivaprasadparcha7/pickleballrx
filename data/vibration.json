@@ -1,6 +1,6 @@
 {
   "_how_to_edit": "Arm Lab (vibration test) data. Add a paddle to 'arm', 'elbow', 'offcenter' and/or 'stiffness', change 'updated', then run python3 build.py. Arm Score: higher = more arm-friendly, reference paddle = 100. Optional keys: link (page the name links to when there is no X-ray), photo (file in site/assets/paddles/product/), xray (slug in site/xray/), used, reference, second_tester (shows the 'Second tester' chip and the footnote in 'second_tester_note'), approx (stiffness value shown with ~). A paddle from a later session: set session (a key in 'sessions'), leave shock/buzz/fade/twist as null (shown as dashes) and add vs_ref {shock, buzz, twist} and specs; it then also appears in that session's table. A session may also carry its own 'columns'/'rows' table, 'points' and a footnote 'mark' (†, ‡). Elbow: 'rows' (latest session, score = average of fh and bh) and 'earlier' (older session table).",
-  "updated": "Dec 20, 2026",
+  "updated": "Dec 23, 2026",
   "arm_tested": "Nov 21, 2026 (Franklin Dynasty Whip: Nov 23, second tester; † paddles: Nov 30, second session; ‡ paddles: Dec 11, forehand score; § paddles: Dec 16, average of forehand and backhand; ¶ paddles: Dec 20, average of forehand and backhand)",
   "reference": "Grit E2 CF (new)",
   "headline": "The Evolv (6 months of use) is still the most arm-friendly, and our Dec 16 repeat confirmed it; of the newest paddles, the Aireo Cyclone and Mon Ami Square were the gentlest at the wrist, and on Dec 20 the Arronax KVL 005 and Aireo Cyclone were the most elbow-friendly.",
@@ -422,6 +422,13 @@
       "approx": true,
       "tested": "Dec 16, 2026 (hand-held)",
       "label": "315–320"
+    },
+    {
+      "paddle": "Speedup Tide Hybrid (new)",
+      "hz": 310,
+      "approx": true,
+      "tested": "Dec 23, 2026",
+      "label": "306–314"
     }
   ],
   "grip_test": {
@@ -733,10 +740,77 @@
           "adding 3 g of lead at the Grit's throat made no measurable difference."
         ]
       ]
+    },
+    "dec23": {
+      "label": "Dec 23 session",
+      "date": "Dec 23, 2026",
+      "mark": "‖",
+      "title": "Speedup Tide Hybrid repeat: buzzy at the wrist, easy on the elbow again",
+      "copy": "A short session to re-test one paddle, with forehand and backhand blocks scored against the Grit E2 CF (= 100). The Elbow Score repeated almost exactly: 112, after 111 on Dec 16. Higher = gentler; within about 15 points = a tie.",
+      "note": "Tested Dec 23, 2026, forehand and backhand blocks. This was a short session: the Grit was run at the start only, not again at the end, so drift during the session can't be checked. Grit hits also varied in strength, so 13 of 23 forehands and 12 of 19 backhands were used (Speedup: 19 of 21 and 15 of 17). The main ranking and the Elbow Score list keep this paddle's Dec 16 scores (74 and 111).",
+      "columns": [
+        "Arm FH",
+        "Arm BH",
+        "Arm avg",
+        "Elbow FH",
+        "Elbow BH",
+        "Elbow avg"
+      ],
+      "rows": [
+        [
+          "Grit E2 CF (reference)",
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+        ],
+        [
+          "Speedup Tide Hybrid, Dec 23",
+          70,
+          100,
+          85,
+          91,
+          133,
+          112
+        ],
+        [
+          "Speedup Tide Hybrid, Dec 16",
+          77,
+          71,
+          74,
+          115,
+          106,
+          111
+        ]
+      ],
+      "points": [
+        [
+          "Buzz",
+          "far above the Grit again: 115% more on forehands and 53% more on backhands (the backhand gap is less certain). This is the third session, across two testers, where this paddle showed the same high-buzz pattern."
+        ],
+        [
+          "Elbow",
+          "25% less shock than the Grit on backhands. The average repeated (112 vs 111), though the forehand and backhand scores each moved between sessions."
+        ],
+        [
+          "Forehands",
+          "the impact at the handle was 37% higher than the Grit's. Shock (+24%) and twist (+46%) at the wrist also read higher, but those two differences are not statistically clear."
+        ],
+        [
+          "Mishits",
+          "compared with its own center hits, off-center hits sent 69% more jolt on forehands and 94% more on backhands."
+        ],
+        [
+          "What it means",
+          "harsh at the wrist because of the buzz, fine to good at the elbow. The same conclusion as Dec 16."
+        ]
+      ]
     }
   },
   "elbow": {
-    "headline": "At the elbow, the differences between paddles shrink: the forearm absorbs most of the jolt before it gets there. The Arronax KVL 005 has the highest Elbow Score so far, the Aireo Cyclone scored 119 in two sessions, and the Speedup Tide Hybrid, the harshest paddle at the wrist on Dec 16, was among the gentlest at the elbow.",
+    "headline": "At the elbow, the differences between paddles shrink: the forearm absorbs most of the jolt before it gets there. The Arronax KVL 005 has the highest Elbow Score so far, the Aireo Cyclone scored 119 in two sessions, and the Speedup Tide Hybrid, the harshest paddle at the wrist on Dec 16, was gentler than the Grit at the elbow in two sessions (111 and 112).",
     "lead": "A separate sensor sits on the outer elbow bone (lateral epicondyle), where the forearm extensor tendons attach. Since Dec 11 it records the same hits as the wrist sensor, for forehand and backhand blocks. The Elbow Score compares shock reaching the elbow (the main part), how long the paddle keeps ringing and how much the hit twists the arm, against the reference paddle.",
     "correction": "Our first elbow test (Nov 30) suggested that buzz travels up to the elbow almost undiminished. With the improved setup, buzz at the elbow measures essentially zero: the earlier reading came through the sensor cable, not the arm. Buzz is no longer part of the Elbow Score, and the Nov 30 scores below are recalculated without it.",
     "date": "Dec 11, 2026",
@@ -872,7 +946,7 @@
       ],
       [
         "Wrist and elbow rankings can differ",
-        "the Speedup Tide Hybrid was the harshest at the wrist on Dec 16 but gentler than the Grit at the elbow, and the Luzz Inferno was the gentlest at the wrist on Dec 11 forehands but slightly harsher than the Grit at the elbow on backhands. Most Elbow Scores are within the 15-point tie range."
+        "the Speedup Tide Hybrid was the harshest at the wrist on Dec 16 but gentler than the Grit at the elbow on both Dec 16 and Dec 23, and the Luzz Inferno was the gentlest at the wrist on Dec 11 forehands but slightly harsher than the Grit at the elbow on backhands. Most Elbow Scores are within the 15-point tie range."
       ],
       [
         "What it is and isn't",
@@ -880,6 +954,6 @@
       ]
     ],
     "title": "Elbow Score, Dec 11, Dec 16 and Dec 20 sessions (average of forehand and backhand)",
-    "session_note": "Each session is scored against the Grit E2 CF run at its start and end, so Dec 11, Dec 16 and Dec 20 scores line up. Dec 16 and Dec 20 forehand scores are corrected for drift in the Grit's readings during those sessions and are tentative; backhand scores are more reliable. Paddles tested in more than one session show their first result here; the Dec 20 repeats are in the Dec 20 table."
+    "session_note": "Each session is scored against the Grit E2 CF run at its start and end, so Dec 11, Dec 16 and Dec 20 scores line up. Dec 16 and Dec 20 forehand scores are corrected for drift in the Grit's readings during those sessions and are tentative; backhand scores are more reliable. Paddles tested in more than one session show their first result here; repeats are in the Dec 20 and Dec 23 tables."
   }
 }
