@@ -4965,5 +4965,99 @@
    ]
   ],
   "specs_sources": "Specs: selkirk.com, tennis-warehouse.com. Scale assumes the Elongated 7.45 in face. Labels interpret the X-ray, not a cutaway."
+ },
+ {
+  "paddle": "LUZZ GLIDER M1",
+  "file": "luzz-glider-m1-labeled.png",
+  "core": "PP honeycomb (\"PP8\") + TPE edge fill, 16 mm",
+  "cell_size": "≈ 10 mm measured (8 mm listed)",
+  "perimeter_ring": "≈ 23 mm ring incl. ≈ 3 mm edge guard",
+  "thickness": "16 mm",
+  "face": "T700 carbon, ceramic-polymer coating",
+  "weight": "≈ 7.94 oz avg",
+  "size": "16.54 x 7.48 in, Elongated",
+  "source_file": "luzz-glider-m1-labeled.png",
+  "specs": [
+   [
+    "Core type",
+    "PP honeycomb (\"PP8\") + TPE edge fill, 16 mm"
+   ],
+   [
+    "Cell size",
+    "≈ 10 mm measured (8 mm listed)"
+   ],
+   [
+    "Perimeter",
+    "≈ 23 mm ring incl. ≈ 3 mm edge guard"
+   ],
+   [
+    "Face",
+    "T700 carbon, ceramic-polymer coating"
+   ],
+   [
+    "Weight",
+    "≈ 7.94 oz avg"
+   ],
+   [
+    "Size",
+    "16.54 x 7.48 in, Elongated"
+   ],
+   [
+    "Swing / twist",
+    "118 ± 3  /  6.3 ± 0.1"
+   ],
+   [
+    "Handle",
+    "5.52 in, grip 4.13 in"
+   ]
+  ],
+  "specs_sources": "Specs: luzzpickleball.com (Luzz Glider M1). Scale assumes the listed 7.48 in face width. Labels interpret the X-ray, not a cutaway."
+ },
+ {
+  "paddle": "MEHAU S6 AIRPOOM (GEN 5)",
+  "file": "mehau-s6-labeled.png",
+  "core": "Airpoom injection-molded hex cells, mid-plane wall, 16 mm",
+  "cell_size": "≈ 8.5 mm measured; cells empty (not foam-filled)",
+  "perimeter_ring": "≈ 16 mm frame + ≈ 4 mm seam (material not disclosed)",
+  "thickness": "16 mm",
+  "face": "Carbon fiber, Flowgrit surface",
+  "weight": "≈ 7.94 oz avg (225 ± 5 g)",
+  "size": "16.42 x 7.56 in, Perfect Elongated",
+  "source_file": "mehau-s6-labeled.png",
+  "specs": [
+   [
+    "Core type",
+    "Airpoom injection-molded hex cells, mid-plane wall, 16 mm"
+   ],
+   [
+    "Cell size",
+    "≈ 8.5 mm measured; cells empty (not foam-filled)"
+   ],
+   [
+    "Perimeter",
+    "≈ 16 mm frame + ≈ 4 mm seam (material not disclosed)"
+   ],
+   [
+    "Face",
+    "Carbon fiber, Flowgrit surface"
+   ],
+   [
+    "Weight",
+    "≈ 7.94 oz avg (225 ± 5 g)"
+   ],
+   [
+    "Size",
+    "16.42 x 7.56 in, Perfect Elongated"
+   ],
+   [
+    "Handle",
+    "5.71 in, grip 4.13 in"
+   ],
+   [
+    "Price",
+    "$299"
+   ]
+  ],
+  "specs_sources": "Specs: mehaupickleball.com (MEHAU S6 Gen 5 Airpoom). Core build checked against photos of a bare S6 core. Scale assumes the listed 7.56 in width. Labels interpret the X-ray, not a cutaway."
  }
 ]

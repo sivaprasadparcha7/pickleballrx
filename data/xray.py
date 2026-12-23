@@ -113,6 +113,8 @@ NAMES = {
  "six-zero-opal": ("six-zero-black-opal-14mm", "Six Zero Black Opal 14mm", "Six Zero"),
  "friday-fever-gen3": ("friday-fever-gen-3", "Friday Fever Gen 3 16mm", "Friday"),
  "selkirk-era-power": ("selkirk-slk-era-power", "Selkirk SLK ERA Power 16mm", "Selkirk"),
+ "luzz-glider-m1": ("luzz-glider-m1", "Luzz Glider M1 Gen 3", "Luzz"),
+ "mehau-s6": ("mehau-s6", "Mehau S6 Airpoom (Gen 5)", "Mehau"),
 }
 
 REELS = {
