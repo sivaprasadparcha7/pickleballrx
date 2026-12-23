@@ -570,7 +570,7 @@ home_ig = (f'''<section id="instagram" style="padding-top:0">
 XMAS_CHECKED = "Dec 23, 2026"
 XMAS_UNTIL = "2026-12-31"
 XMAS = [
-    dict(brand="Evolv", deal="15% off, plus an extra 15% off with an ambassador code.", url="https://www.evolvpickleball.com/paddles",
+    dict(brand="Evolv", deal="Holiday sale: 15% off, plus an extra 15% off with our code.", featured=True, url="https://www.evolvpickleball.com/paddles",
          tested=[("Evolv Origin", "xray/evolv-origin.html")]),
     dict(brand="Honolulu", deal="Christmas bundles: three paddles for $195 (J2CR, J2K+ and J2NFT, was $523.50), or two for $150 (J6NF and J2K, was $315).",
          url="https://808pickle.com/pages/christmas-bundles", tested=[("Honolulu J6CR", "xray/honolulu-j6cr.html")]),
@@ -605,8 +605,13 @@ XMAS_LIVE = [d for d in XMAS if _deal_live(d.get("until", XMAS_UNTIL))] if _deal
 def xmas_card(d):
     c = next((c for c in CODES if c["brand"] == d["brand"]), None)
     tested = " &middot; ".join(f'<a href="{u}">{e(n)}</a>' for n, u in d["tested"])
-    return (f'<div class="code-card"><h3>{e(d["brand"])}</h3><p style="margin:0">{e(d["deal"])}</p>'
-            + (f'<p style="margin:0;font-size:.88rem"><span class="tag" style="background:#e6f4ea;color:#1e6b35">Our code</span> Try <strong>PBRX</strong> at checkout ({e(c["offer"])}). It may not stack with the sale.</p>' if c else "")
+    if d.get("featured") and c:  # code confirmed by Siva to work on top of the sale
+        top = ('<div class="code-card" style="border:2px solid var(--yellow)"><span class="tag" style="align-self:flex-start">Best with our code</span>'
+               f'<h3>{e(d["brand"])}</h3><p style="margin:0;font-weight:700">{e(d["deal"])}</p><code>{e(c["code"])}</code>')
+    else:
+        top = f'<div class="code-card"><h3>{e(d["brand"])}</h3><p style="margin:0">{e(d["deal"])}</p>'
+    return (top
+            + (f'<p style="margin:0;font-size:.88rem"><span class="tag" style="background:#e6f4ea;color:#1e6b35">Our code</span> Try <strong>PBRX</strong> at checkout ({e(c["offer"])}). It may not stack with the sale.</p>' if c and not d.get("featured") else "")
             + (f'<p style="margin:0;font-size:.88rem">Our X-rays: {tested}</p>' if tested else "")
             + f'<p class="muted" style="margin:auto 0 0;font-size:.85rem">{"Ends " + e(d["ends"]) if d.get("ends") else "No end date listed"}</p>'
             + f'<a href="{e(d["url"])}" rel="{"sponsored " if c else ""}noopener">Shop {e(d["brand"])} &rarr;</a></div>')
@@ -620,7 +625,7 @@ xmas_section = f'''<section id="christmas" style="padding-top:0">
 xmas_home = '''<section id="christmas-deals" style="padding-bottom:0">
   <a class="spotlight-band" href="codes.html#christmas">
     <div><span class="tag">Christmas deals</span><h2 style="margin:8px 0 6px">Paddle sales worth a look this Christmas</h2>
-    <p>Holiday prices from ''' + ", ".join(d["brand"] for d in XMAS_LIVE[:4]) + ''' and more, checked on the brands&rsquo; own stores.</p>
+    <p>Evolv is 15% off, and code <strong style="color:#fcb92d">PBRX</strong> takes an extra 15% off. Plus holiday prices from ''' + ", ".join(d["brand"] for d in [x for x in XMAS_LIVE if not x.get("featured")][:3]) + ''' and more, checked on the brands&rsquo; own stores.</p>
     <span class="go">See the deals &rarr;</span></div>
   </a>
 </section>
