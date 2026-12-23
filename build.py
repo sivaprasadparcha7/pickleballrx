@@ -240,7 +240,7 @@ def page(title, body, depth=0, current="", desc=SITE_DESC, image=None, image_alt
     <div><img src="{r}assets/logo.svg?v={ASSET_V}" alt="Pickleball Rx" width="129" height="50" style="height:50px;width:auto;margin-bottom:10px">
       <p style="margin:0"><strong>{e(TAGLINE)}.</strong> Paddle reviews that look inside the paddle: X-rays, microscope images, measured specs and on-court video.</p><p style="margin:8px 0 0">Built by Siva.</p></div>
     <div><h4>Tools</h4><ul><li><a href="{r}finder.html">Paddle finder</a></li>{f'<li><a href="{r}compare.html">Compare</a></li>' if HAS_REAL else ""}<li><a href="{r}paddles.html">Database</a></li></ul></div>
-    <div><h4>Learn</h4><ul><li><a href="{r}guide.html">Buying guide</a></li><li><a href="{r}lab.html">X-Ray Rx</a></li><li><a href="{r}grit.html">Grit Lab</a></li><li><a href="{r}spin.html">Spin Lab</a></li><li><a href="{r}specs.html">Spec Lab</a></li><li><a href="{r}arm-score.html">Arm Score (vibration)</a></li><li><a href="{r}best-pickleball-paddles-for-tennis-elbow.html">Paddles for tennis elbow</a></li><li><a href="{r}best.html">Our top picks</a></li><li><a href="{r}pros.html">What the pros play</a></li><li><a href="{r}grit-pickleball.html">Brand spotlight: Grit</a></li><li><a href="{r}evolv-pickleball.html">Brand spotlight: Evolv</a></li><li><a href="{r}gearbox-pickleball.html">Brand spotlight: Gearbox</a></li><li><a href="{r}about.html">How we test</a></li><li><a href="{r}disclaimers.html">Disclaimers</a></li></ul></div>
+    <div><h4>Learn</h4><ul><li><a href="{r}guide.html">Buying guide</a></li><li><a href="{r}lab.html">X-Ray Rx</a></li><li><a href="{r}grit.html">Grit Lab</a></li><li><a href="{r}spin.html">Spin Lab</a></li><li><a href="{r}specs.html">Spec Lab</a></li><li><a href="{r}arm-score.html">Arm &amp; Elbow Score</a></li><li><a href="{r}best-pickleball-paddles-for-tennis-elbow.html">Paddles for tennis elbow</a></li><li><a href="{r}best.html">Our top picks</a></li><li><a href="{r}pros.html">What the pros play</a></li><li><a href="{r}grit-pickleball.html">Brand spotlight: Grit</a></li><li><a href="{r}evolv-pickleball.html">Brand spotlight: Evolv</a></li><li><a href="{r}gearbox-pickleball.html">Brand spotlight: Gearbox</a></li><li><a href="{r}about.html">How we test</a></li><li><a href="{r}disclaimers.html">Disclaimers</a></li></ul></div>
     <div><h4>Follow</h4><ul><li><a href="{YOUTUBE}" rel="noopener">YouTube</a></li><li><a href="{INSTAGRAM}" rel="noopener">Instagram</a></li><li><a href="{r}about.html#contact">Contact</a></li></ul></div>
   </div>
   <p class="legal">&copy; 2026 PickleballRx.org &middot; <a href="{r}disclaimers.html">Disclaimers</a> &middot; Pickleball RX earns commission on some discount codes. Brands have no input into results.</p>
@@ -718,7 +718,7 @@ write("index.html", page("Pickleball Rx | The Wikipedia of Pickleball Paddles", 
     <a class="tool" href="grit.html"><div class="ico">&micro;</div><h3>Grit Lab</h3><p>{len(LABS["grit"])} paddle faces under a 4K microscope, plus wear studies after months of play.</p><span class="go">See the grit &rarr;</span></a>
     <a class="tool" href="spin.html"><div class="ico">RPM</div><h3>Spin Lab</h3><p>Same rig, same ball machine, 960 frames per second. Test, play, then test again.</p><span class="go">See spin results &rarr;</span></a>
     <a class="tool" href="specs.html"><div class="ico">SW</div><h3>Spec Lab</h3><p>Swing weight, twist weight and static weight, measured ourselves for {len(SPECS)} paddles.</p><span class="go">See the specs &rarr;</span></a>
-    <a class="tool" href="arm-score.html"><div class="ico">ARM</div><h3>Arm Score <span class="tag" style="vertical-align:middle">New</span></h3><p>Sensors on the handle and wrist measure the shock and buzz that reach your arm. {len(VIB["arm"])} paddles scored so far.</p><span class="go">See the Arm Scores &rarr;</span></a>
+    <a class="tool" href="arm-score.html"><div class="ico">ARM</div><h3>Arm &amp; Elbow Score</h3><p>Sensors on the wrist and elbow measure how much of each hit reaches your arm. {len(VIB["arm"])} paddles scored so far.</p><span class="go">See the Arm Scores &rarr;</span></a>
   </div>
 </section>
 {home_videos}{home_ig}<section>
@@ -1658,6 +1658,13 @@ def arm_thumb(p):
     return f'<span class="arm-thumb arm-mono" aria-hidden="true">{e(p["paddle"][:1])}</span>'
 
 
+def _te_name(p):
+    if p.get("xray") and os.path.exists(os.path.join(OUT, "xray", p["xray"] + ".html")):
+        return f'<a href="xray/{p["xray"]}.html">{e(p["paddle"])}</a>'
+    if p.get("link"): return f'<a href="{p["link"]}">{e(p["paddle"])}</a>'
+    return f'<strong>{e(p["paddle"])}</strong>'
+
+
 def arm_num(v, f="{:.2f}"):
     """A raw reading, or a dash when that session's raw values aren't shown."""
     return f.format(v) if v is not None else '<span class="muted" title="Not shown for this session">&ndash;</span>'
@@ -1672,16 +1679,6 @@ def arm_session_chip(p, link=True):
 
 _arm = sorted(VIB["arm"], key=lambda p: -p["score"])
 _arm_max = 150
-arm_ladder = "".join(
-    f'<li class="arm-row tier-{arm_tier(p["score"])[0]}" id="{arm_anchor(p)}"><span class="arm-rank">{i}</span>{arm_thumb(p)}'
-    f'<div class="arm-main"><div class="arm-name">{e(p["paddle"])}'
-    + (' <span class="arm-chip ref">Reference</span>' if p.get("reference") else "")
-    + (' <span class="arm-chip used">Used paddle</span>' if p.get("used") else "")
-    + (' <a class="arm-chip second" href="#second-tester">Second tester*</a>' if p.get("second_tester") else "")
-    + arm_session_chip(p)
-    + f'</div><div class="arm-track"><span class="arm-fill" style="width:{p["score"] / _arm_max * 100:.1f}%"></span><span class="arm-ref" style="left:{100 / _arm_max * 100:.1f}%" title="Reference = 100"></span></div></div>'
-    f'<div class="arm-score"><b>{p["score"]}</b><span>{arm_tier(p["score"])[1]}</span></div></li>'
-    for i, p in enumerate(_arm, 1))
 arm_rows = "".join(
     f'<tr class="tier-{arm_tier(p["score"])[0]}"><td class="num" data-v="{i}">{i}</td>'
     f'<td data-v="{e(p["paddle"])}">' + (f'<a href="xray/{p["xray"]}.html">{e(p["paddle"])}</a>' if p.get("xray") and os.path.exists(os.path.join(OUT, "xray", p["xray"] + ".html")) else f'<a href="{p["link"]}">{e(p["paddle"])}</a>' if p.get("link") else f'<strong>{e(p["paddle"])}</strong>')
@@ -1731,15 +1728,49 @@ for _sk, _s in VIB.get("sessions", {}).items():
     <tbody>{_rows}</tbody></table></div>
   <p class="arm-foot"><strong>{_m} {e(_s["label"])}.</strong> {e(_s["note"])}</p>
 </section>"""
-# Elbow Score: sensor on the outer elbow, backhand blocks (own tab next to the Arm Score).
+# Elbow Score: sensor on the outer elbow, shown next to the Arm Score (wrist) in one ranking.
 EL = VIB.get("elbow")
-elbow_ladder = "".join(
-    f'<li class="arm-row tier-elbow" id="elbow-{arm_anchor(p)[4:]}"><span class="arm-rank">{i}</span>{arm_thumb(p)}'
-    f'<div class="arm-main"><div class="arm-name">{e(p["paddle"])}' + (' <span class="arm-chip ref">Reference</span>' if p.get("reference") else "")
-    + (f' <span class="arm-chip session">{e(p["tested"])}</span>' if p.get("tested") else "")
-    + f'</div><div class="arm-track"><span class="arm-fill" style="width:{p["score"] / _arm_max * 100:.1f}%"></span><span class="arm-ref" style="left:{100 / _arm_max * 100:.1f}%" title="Reference = 100"></span></div></div>'
-    f'<div class="arm-score"><b>{p["score"]}</b><span>{"Reference" if p.get("reference") else "FH " + str(p["fh"]) + " &middot; BH " + str(p["bh"])}</span></div></li>'
-    for i, p in enumerate(sorted(EL["rows"], key=lambda p: -p["score"]), 1)) if EL else ""
+_elbow_early = {n for n, _ in (EL.get("earlier") or {}).get("rows", [])} if EL else set()
+
+
+def _both_scores():
+    """One entry per paddle with its Arm Score row and its Elbow Score row (either can be missing)."""
+    rows = {p["paddle"]: p for p in EL["rows"]} if EL else {}
+    ref = next((p for p in rows.values() if p.get("reference")), None)
+    out = []
+    for p in _arm:
+        el = ref if p.get("reference") else rows.get(p["paddle"])
+        out.append((p, p["score"], el["score"] if el else None))
+    seen = {p["paddle"] for p in _arm}
+    out += [(p, None, p["score"]) for n, p in rows.items() if n not in seen and not p.get("reference")]
+    return out
+
+
+def score_line(label, v, early=False):
+    if v is None:
+        none = '<a href="#elbow-details">Early test only</a>' if early else "Not tested yet"
+        return f'<div class="duo-line duo-none"><span class="duo-label">{label}</span><span class="duo-na">{none}</span></div>'
+    return (f'<div class="duo-line tier-{arm_tier(v)[0]}"><span class="duo-label">{label}</span>'
+            f'<div class="arm-track"><span class="arm-fill" style="width:{min(v / _arm_max, 1) * 100:.1f}%"></span><span class="arm-ref" style="left:{100 / _arm_max * 100:.1f}%"></span></div>'
+            f'<b class="duo-num">{v}</b></div>')
+
+
+_duo = _both_scores()
+duo_ladder = "".join(
+    f'<li class="duo-row" id="{arm_anchor(p)}" data-wrist="{"" if w is None else w}" data-elbow="{"" if el is None else el}"><span class="arm-rank">{i}</span>{arm_thumb(p)}'
+    f'<div class="arm-main"><div class="arm-name"' + (f' id="elbow-{arm_anchor(p)[4:]}"' if el is not None else "") + f'>{_te_name(p)}'
+    + (' <span class="arm-chip ref">Reference</span>' if p.get("reference") else "")
+    + (' <span class="arm-chip used">Used paddle</span>' if p.get("used") else "")
+    + (' <a class="arm-chip second" href="#second-tester">Second tester*</a>' if p.get("second_tester") else "")
+    + '</div>' + score_line("Wrist", w) + score_line("Elbow", el, p["paddle"].split(" (Pressure")[0] in _elbow_early) + '</div></li>'
+    for i, (p, w, el) in enumerate(_duo, 1))
+_gentle_both = sorted((x for x in _duo if x[1] and x[2] and min(x[1], x[2]) >= 105), key=lambda x: -min(x[1], x[2]))
+_top_wrist = max((x for x in _duo if x[1]), key=lambda x: x[1])
+_top_elbow = max((x for x in _duo if x[2]), key=lambda x: x[2], default=None)
+duo_picks = (f'<div class="duo-pick"><span>Gentle on both</span><ul>{"".join(f"<li><a href=\"#{arm_anchor(p)}\">{e(p['paddle'])}</a></li>" for p, _, _ in _gentle_both)}</ul><small>Both scores are 105 or higher.</small></div>' if _gentle_both else "")
+duo_picks += "".join(
+    f'<div class="duo-pick"><span>Highest {label} score</span><b>{e(x[0]["paddle"])}</b><em>{x[k]}</em><small>{note}</small></div>'
+    for label, x, k, note in (("wrist", _top_wrist, 1, "The least shock, buzz and twist at the wrist."), ("elbow", _top_elbow, 2, "The least impact reaching the outer elbow.")) if x)
 elbow_earlier = "".join(f'<tr><td><strong>{e(n)}</strong></td><td class="num arm-col"><span class="arm-pill">{v}</span></td></tr>' for n, v in EL["earlier"]["rows"]) if EL and EL.get("earlier") else ""
 elbow_dec = "".join(f'<tr><td><strong>{e(p["paddle"])}</strong></td><td class="num">{p["fh"]}</td><td class="num">{p["bh"]}</td><td class="num arm-col"><span class="arm-pill">{p["score"]}</span></td></tr>' for p in sorted(EL["rows"], key=lambda p: -p["score"])) if EL else ""
 elbow_points = "".join(f'<li><strong>{e(a)}:</strong> {e(b)}</li>' for a, b in EL["points"]) if EL else ""
@@ -1769,7 +1800,7 @@ grip_rows = "".join(
     for i, (a, b, c) in enumerate(GT["rows"]))
 weights_bar = "".join(f'<span style="flex:{w}" class="w{i}"><b>{w}%</b> {e(n)}</span>' for i, (n, w) in enumerate(VIB["weights"]))
 glossary = [
-    ("Arm Score", "One overall number for arm comfort. Higher is friendlier; 100 = the reference paddle."),
+    ("Arm Score", "One overall number for comfort at the wrist: shock, buzz and twist combined. Higher is gentler; 100 = the reference paddle."),
     ("Shock to wrist", "The jolt your wrist feels in the first tenth of a second after impact. Lower is gentler."),
     ("Buzz at wrist", "How much of the paddle's ringing vibration reaches your wrist. Lower means less buzz."),
     ("Buzz fade", "How long the paddle keeps ringing after the hit. Shorter feels cleaner."),
@@ -1778,51 +1809,46 @@ glossary = [
     ("Elbow Score", "How much impact reaches the outer elbow on forehand and backhand blocks: mainly shock, plus ringing time and twist (buzz at the elbow measures essentially zero). Higher is gentler; 100 = the reference paddle."),
 ]
 glossary_html = "".join(f'<div class="gl"><dt>{e(t)}</dt><dd>{e(d)}</dd></div>' for t, d in glossary)
-write("arm-score.html", page("Arm Score: Pickleball Paddle Vibration Test, Arm-Friendly Paddles | Pickleball Rx", f"""
-<section class="hero arm-hero" style="padding:44px 0"><div class="wrap" style="grid-template-columns:1fr"><div>
-  <span class="tag">Arm Lab &middot; Vibration test results</span>
+write("arm-score.html", page("Arm & Elbow Score: Pickleball Paddle Vibration Test, Arm-Friendly Paddles | Pickleball Rx", f"""
+<section class="hero arm-hero" style="padding:36px 0"><div class="wrap" style="grid-template-columns:1fr"><div>
+  <span class="tag">Arm &amp; Elbow Score</span>
   <h1>Which paddles are <em>easiest on your arm</em>?</h1>
-  <p>Most &ldquo;arm-friendly&rdquo; claims are based on feel. We put sensors on the handle and the wrist and measure what actually reaches your arm. {e(VIB["headline"])} <a href="{TENNIS_ELBOW}" style="color:inherit">Shopping for tennis elbow? See the ranking &rarr;</a></p>
-  <div class="arm-stats">
-    <div><b>{len(VIB["arm"])}</b><span>paddles with an Arm Score</span></div>
-    <div><b>{len(VIB["stiffness"])}</b><span>paddles stiffness-tested</span></div>
-    <div><b>1,600</b><span>sensor readings per second</span></div>
-    <div><b>~25</b><span>hits per paddle</span></div>
-  </div>
+  <p style="margin-bottom:0">We put sensors on the wrist and the elbow and measured how much of each hit gets through. Every paddle gets two scores. <strong>Higher is gentler.</strong></p>
 </div></div></section>
 <div class="wrap">
-<section style="padding-bottom:0"><div class="arm-factory"><div class="ico">&#10003;</div><div><strong>Every paddle is tested exactly as it comes from the factory.</strong> Factory grip and no added weight: no overgrip, no lead tape. So the numbers compare fairly, paddle to paddle.</div></div></section>
-<section id="arm-score">
-  <div class="arm-tabs" role="tablist" aria-label="Wrist or elbow" hidden>
-    <button type="button" role="tab" aria-selected="true" aria-controls="wrist-score" data-tab="wrist-score">Arm Score <span>at the wrist</span></button>
-    <button type="button" role="tab" aria-selected="false" aria-controls="elbow-score" data-tab="elbow-score">Elbow Score <span>New</span></button>
+<section id="how-to-read" style="padding-bottom:0">
+  <div class="duo-read">
+    <div><strong>Wrist (Arm Score)</strong><p>How much shock, buzz and twist reach your wrist.</p></div>
+    <div><strong>Elbow (Elbow Score)</strong><p>How much impact makes it up to your outer elbow.</p></div>
+    <div><strong>100 = our reference paddle</strong><p>The {e(VIB["reference"])}. Scores within about 15 points of each other are a tie.</p></div>
   </div>
-  <div id="wrist-score" role="tabpanel">
-  <div class="section-head"><div><span class="tag">Arm Score</span><h2 style="margin-top:8px">The Arm Score ranking</h2>
-  <p class="section-lead">Higher is more arm-friendly. The reference paddle, the {e(VIB["reference"])}, scores 100. Tested {e(VIB["arm_tested"])}.</p></div></div>
-  <div class="arm-legend"><span class="tier-top"><i></i>120+ Most arm-friendly</span><span class="tier-mid"><i></i>105&ndash;119 Arm-friendly</span><span class="tier-firm"><i></i>Under 105 Firmer</span><span class="arm-legend-ref"><i></i>Reference = 100</span></div>
-  <ol class="arm-ladder">{arm_ladder}</ol>
-  <p class="arm-tie"><strong>Read close scores as ties.</strong> Scores within about 15 points of each other are effectively tied. The colors are a guide, not a hard line.</p>
-  </div>
-  {f"""<div id="elbow-score" role="tabpanel" class="elbow-card">
-  <div class="section-head"><div><span class="tag">Elbow Score &middot; New</span><h2 style="margin-top:8px">The Elbow Score</h2>
-  <p class="section-lead"><strong>{e(EL["headline"])}</strong></p>
-  <p class="muted" style="max-width:75ch">{e(EL["lead"])}</p></div></div>
-  <div class="arm-factory" style="margin-bottom:18px"><div class="ico">!</div><div><strong>Correction ({e(EL["date"].replace(", 2026", ""))}):</strong> {e(EL["correction"])}</div></div>
-  <h3>{e(EL.get("title") or "Elbow Score, " + EL["date"] + " (average of forehand and backhand)")}</h3>
-  <ol class="arm-ladder">{elbow_ladder}</ol>
-  {f'<p class="arm-foot">{e(EL["session_note"])}</p>' if EL.get("session_note") else ""}
-  {f"""<h3 style="margin-top:22px">Earlier elbow test: Nov 30, backhand only (recalculated without buzz)</h3>
-  <div class="table-wrap" style="max-width:520px"><table class="db arm-table" style="min-width:0;width:100%">
-    <thead><tr><th>Paddle ({e(EL["earlier"]["label"])})</th><th class="arm-col">Elbow Score</th></tr></thead>
-    <tbody>{elbow_earlier}</tbody></table></div>""" if elbow_earlier else ""}
-  <ul class="arm-limits" style="margin-top:16px">{elbow_points}</ul>
-  <p class="arm-tie"><strong>Read close scores as ties.</strong> As with the Arm Score, scores within about 15 points are effectively tied.</p>
-  </div>""" if EL else ""}
 </section>
-<section id="results" style="padding-top:0">
-  <h2>Full results</h2>
-  <p class="section-lead">Lower is better in every column except Arm Score. Tap a column to sort. Tap a paddle to see its X-ray.</p>
+<section id="quick-answers" style="padding-bottom:0"><h2>The quick answer</h2><div class="duo-picks">{duo_picks}</div></section>
+<section id="arm-score">
+  <h2 id="elbow-score">All {len(_duo)} paddles, both scores</h2>
+  <div class="arm-tabs" role="group" aria-label="Sort the ranking" hidden><span class="arm-tabs-label">Sort by</span>
+    <button type="button" aria-pressed="true" data-sort="wrist">Wrist</button>
+    <button type="button" aria-pressed="false" data-sort="elbow">Elbow</button>
+  </div>
+  <div class="arm-legend"><span class="tier-top"><i></i>120+ Gentlest</span><span class="tier-mid"><i></i>105&ndash;119 Gentle</span><span class="tier-firm"><i></i>Under 105 Firmer</span><span class="arm-legend-ref"><i></i>Reference = 100</span></div>
+  <ol class="arm-ladder duo-ladder">{duo_ladder}</ol>
+  <p class="arm-foot">Every paddle is tested as it comes from the factory: factory grip, no overgrip, no lead tape. Some scores are tentative until repeated; see <a href="#limits">notes and limits</a>.</p>
+</section>
+<section id="learned" style="padding-top:0">
+  <h2>What we learned</h2>
+  <ul class="arm-limits">
+    <li><strong>Wrist and elbow don&rsquo;t always agree.</strong> The forearm absorbs most of the jolt, so a paddle that buzzes at the wrist can still be easy on the elbow. <a href="#elbow-details">See the elbow numbers</a></li>
+    <li><strong>Grips don&rsquo;t fix it.</strong> No grip upgrade we tried reduced the shock or buzz reaching the wrist. <a href="#grip-test">See the grip test</a></li>
+    <li><strong>Mishits cost you.</strong> {e(VIB["offcenter_lead"].split(";")[0])}. <a href="#off-center">See which paddles forgive</a></li>
+    <li><strong>A stiff face is not automatically harsh.</strong> The Evolvs are among the stiffest and the most arm-friendly. <a href="#stiffness">See face stiffness</a></li>
+  </ul>
+  <p>Shopping with a sore elbow? <a href="{TENNIS_ELBOW}">See our tennis elbow guide &rarr;</a></p>
+</section>
+<section id="details" style="padding-top:0">
+  <h2>The full test data</h2>
+  <p class="section-lead">Everything behind the scores. Tap a line to open it.</p>
+<details class="arm-more" id="results"><summary><span><strong>Wrist numbers behind the Arm Score</strong><small>Shock, buzz and twist for every paddle, and how the score is built</small></span></summary><div class="arm-more-body">
+  <p class="section-lead">Lower is better in every column except Arm Score. Tap a column to sort. Tap a paddle to see its X-ray. Tested {e(VIB["arm_tested"])}.</p>
   <div class="table-wrap"><table class="db sortable arm-table" style="min-width:760px">
     <thead><tr><th aria-sort="ascending"><button>#</button></th><th><button>Paddle</button></th><th class="arm-col"><button>Arm Score</button></th><th><button>Shock to wrist (g)</button></th><th><button>Buzz at wrist (g)</button></th><th><button>Buzz fade (ms)</button></th><th><button>Wrist twist (&deg;/s)</button></th></tr></thead>
     <tbody>{arm_rows}</tbody></table></div>
@@ -1830,11 +1856,27 @@ write("arm-score.html", page("Arm Score: Pickleball Paddle Vibration Test, Arm-F
   <h3 style="margin-top:28px">How the Arm Score is built</h3>
   <p class="muted" style="max-width:70ch">Each measurement is compared with the reference paddle, then combined with these weights (a weighted geometric mean of reference &divide; paddle, &times; 100). Shock to the wrist counts most. Off-center shock comes from the <a href="#off-center">center vs off-center split</a>.</p>
   <div class="arm-weights">{weights_bar}</div>
-</section>
+</div></details>
+{f"""<details class="arm-more" id="elbow-details"><summary><span><strong>Elbow numbers behind the Elbow Score</strong><small>Forehand and backhand scores, and the early Nov 30 test</small></span></summary><div class="arm-more-body">
+  <p class="muted" style="max-width:75ch">{e(EL["lead"])}</p>
+  <div class="arm-factory" style="margin-bottom:18px"><div class="ico">!</div><div><strong>Correction ({e(EL["date"].replace(", 2026", ""))}):</strong> {e(EL["correction"])}</div></div>
+  <h3>{e(EL.get("title") or "Elbow Score, " + EL["date"] + " (average of forehand and backhand)")}</h3>
+  <div class="table-wrap" style="max-width:720px"><table class="db arm-table session-table" style="min-width:520px">
+    <thead><tr><th>Paddle</th><th>Forehand</th><th>Backhand</th><th class="arm-col">Elbow Score</th></tr></thead>
+    <tbody>{elbow_dec}</tbody></table></div>
+  {f'<p class="arm-foot">{e(EL["session_note"])}</p>' if EL.get("session_note") else ""}
+  {f"""<h3 style="margin-top:22px">Earlier elbow test: Nov 30, backhand only (recalculated without buzz)</h3>
+  <div class="table-wrap" style="max-width:520px"><table class="db arm-table" style="min-width:0;width:100%">
+    <thead><tr><th>Paddle ({e(EL["earlier"]["label"])})</th><th class="arm-col">Elbow Score</th></tr></thead>
+    <tbody>{elbow_earlier}</tbody></table></div>""" if elbow_earlier else ""}
+  <ul class="arm-limits" style="margin-top:16px">{elbow_points}</ul>
+
+</div></details>""" if EL else ""}
+<details class="arm-more" id="sessions"><summary><span><strong>Results by test day</strong><small>Each session&rsquo;s own table, including repeat tests</small></span></summary><div class="arm-more-body">
 {session_html}
-<section id="off-center" style="padding-top:0">
-  <div class="section-head"><div><span class="tag">Center vs off-center</span><h2 style="margin-top:8px">How forgiving is each paddle on a mishit?</h2>
-  <p class="section-lead">{e(VIB["offcenter_lead"])} Lower extra shock = more forgiving.</p></div></div>
+</div></details>
+<details class="arm-more" id="off-center"><summary><span><strong>Center vs off-center hits</strong><small>How forgiving each paddle is on a mishit</small></span></summary><div class="arm-more-body">
+    <p class="section-lead">{e(VIB["offcenter_lead"])} Lower extra shock = more forgiving.</p>
   <div class="table-wrap"><table class="db sortable arm-table off-table" style="min-width:680px">
     <thead><tr><th><button>Paddle</button></th><th><button>Center shock (g)</button></th><th><button>Off-center shock (g)</button></th><th class="arm-col" aria-sort="ascending"><button>Extra shock off-center</button></th><th><button>Off-center wrist twist (&deg;/s)</button></th></tr></thead>
     <tbody>{off_rows}</tbody></table></div>
@@ -1842,10 +1884,9 @@ write("arm-score.html", page("Arm Score: Pickleball Paddle Vibration Test, Arm-F
   <h3 style="margin-top:22px">How we split them</h3>
   <p class="muted" style="max-width:75ch">The wrist gyroscope measures how much each hit twists the wrist. In each paddle&rsquo;s test, the third of hits with the least twist count as center hits and the third with the most twist as off-center hits.</p>
   <ul class="muted" style="font-size:.92rem;max-width:80ch">{off_notes}</ul>
-</section>
-<section id="stiffness">
-  <div class="section-head"><div><span class="tag">Face stiffness</span><h2 style="margin-top:8px">{e(VIB["stiffness_title"])}</h2>
-  <p class="section-lead">Ring frequency is the pitch the paddle vibrates at after impact. Higher means a stiffer, firmer face. It repeats within about 2% across days.</p></div></div>
+</div></details>
+<details class="arm-more" id="stiffness"><summary><span><strong>Face stiffness</strong><small>{e(VIB["stiffness_title"])}</small></span></summary><div class="arm-more-body">
+    <p class="section-lead">Ring frequency is the pitch the paddle vibrates at after impact. Higher means a stiffer, firmer face. It repeats within about 2% across days.</p>
   <div class="stf-chart"><div class="stf-axis"><span>0 Hz</span><span>Ring frequency</span><span>{_stf_max} Hz</span></div><ol class="stf-bars">{stiff_bars}</ol></div>
   <ul class="muted" style="font-size:.9rem;margin-top:12px">
     {stiff_flags}
@@ -1854,18 +1895,16 @@ write("arm-score.html", page("Arm Score: Pickleball Paddle Vibration Test, Arm-F
     <li>~ marks an approximate value: {"; ".join(e(p["paddle"]) + (" (second tester)" if p.get("second_tester") else "") for p in _stf if p.get("approx"))}.</li>
     {f'<li>{" and ".join(e(n) for n in no_arm)} {"has" if len(no_arm) == 1 else "have"} stiffness data but no Arm Score yet. {"It was" if len(no_arm) == 1 else "They were"} tested before the controlled protocol.</li>' if no_arm else ""}
   </ul>
-</section>
-<section id="grip-test">
-  <div class="section-head"><div><span class="tag">Grip test &middot; Nov 23, 2026</span><h2 style="margin-top:8px">{e(GT["title"])}</h2>
-  <p class="section-lead">{e(GT["lead"])}</p></div></div>
+</div></details>
+<details class="arm-more" id="grip-test"><summary><span><strong>Grip test</strong><small>Do overgrips, a Hesacore or lead tape protect your arm?</small></span></summary><div class="arm-more-body">
+    <p class="section-lead">{e(GT["lead"])}</p>
   <div class="table-wrap"><table class="db arm-table grip-table" style="min-width:620px">
     <thead><tr><th>Franklin Dynasty Whip setup</th><th class="arm-col">Arm Score</th><th>What changed vs factory</th></tr></thead>
     <tbody>{grip_rows}</tbody></table></div>
   <p class="arm-foot">* {e(GT["footnote"])}</p>
   <div class="arm-factory" style="margin-top:16px"><div class="ico">!</div><div><strong>Takeaway:</strong> {e(GT["takeaway"])} <span class="muted">{e(GT["limits"])}</span></div></div>
-</section>
-<section id="method">
-  <h2>How we test</h2>
+</div></details>
+<details class="arm-more" id="method"><summary><span><strong>How we test</strong><small>Sensors, shots and the reference paddle</small></span></summary><div class="arm-more-body">
   <p class="section-lead">Every paddle gets the same controlled test, so the numbers compare fairly.</p>
   <div class="tools arm-tools">
     <div class="tool"><div class="ico">&#9881;</div><h3>Factory setup</h3><p>Every paddle is tested with its factory grip and no added weight: no overgrip, no lead tape.</p></div>
@@ -1874,13 +1913,11 @@ write("arm-score.html", page("Arm Score: Pickleball Paddle Vibration Test, Arm-F
     <div class="tool"><div class="ico">25</div><h3>Hits</h3><p>About 25 per paddle. Mishits are filtered out automatically.</p></div>
     <div class="tool"><div class="ico">100</div><h3>Reference paddle</h3><p>The {e(VIB["reference"])} is tested in every session and scores 100, so results from different days line up.</p></div>
   </div>
-</section>
-<section id="glossary" style="padding-top:0">
-  <h2>What the numbers mean</h2>
+</div></details>
+<details class="arm-more" id="glossary"><summary><span><strong>What the terms mean</strong><small>Shock, buzz, twist and ring frequency in plain words</small></span></summary><div class="arm-more-body">
   <dl class="arm-glossary">{glossary_html}</dl>
-</section>
-<section id="limits" style="padding-top:0">
-  <h2>Notes and limits</h2>
+</div></details>
+<details class="arm-more" id="limits"><summary><span><strong>Notes and limits</strong><small>One main tester, early results, and what we can&rsquo;t claim</small></span></summary><div class="arm-more-body">
   <p class="section-lead">These are early results from one tester; treat close scores as ties.</p>
   <ul class="arm-limits">
     <li><strong>One player:</strong> results reflect one arm and grip style. Rankings may shift for other players.</li>
@@ -1893,10 +1930,11 @@ write("arm-score.html", page("Arm Score: Pickleball Paddle Vibration Test, Arm-F
     <li><strong>Second tester:</strong> the Franklin Dynasty Whip was tested by a second player (Daniel) and scaled to the shared reference paddle; compare it loosely.</li>
     <li><strong>Coming next:</strong> more paddles, repeat runs on different days, more second-tester checks, and a blind feel test against the Arm Score.</li>
   </ul>
+</div></details>
   <p class="muted" style="margin-top:16px"><strong>Last updated: {e(VIB["updated"])}</strong></p>
 </section>
 <section style="padding-top:0"><div class="note"><strong>Disclosures.</strong> Evolv provided the Origin paddles, and the Grit E2 CF paddles were provided by the owner of Grit. Pickleball RX has discount codes with some brands (including Evolv, Gearbox, Grit and RPM) and earns commission on code or link purchases. Brands have no input into the results. This is our own test rig, not an official USA Pickleball test, and not medical advice. <a href="disclaimers.html">Disclaimers</a>.</div></section>
-</div>""", 0, "arm", desc="Pickleball paddle vibration test results: an Arm Score for arm comfort from wrist and handle sensors, a new Elbow Score, plus face stiffness (ring frequency). Factory grip, no added weight.", crumbs=[("Arm Score", None)]))
+</div>""", 0, "arm", desc="Which pickleball paddles are easiest on your arm? One ranking with two measured scores for each paddle: the Arm Score at the wrist and the Elbow Score. Higher is gentler.", crumbs=[("Arm & Elbow Score", None)]))
 
 # ---------- Best paddles for tennis elbow (search landing page built from the Arm Score data) ----------
 _te = [p for p in _arm if not p.get("used")]  # new paddles only: what a shopper can buy
@@ -1904,11 +1942,6 @@ _te_used = [p for p in _arm if p.get("used")]
 _te_foam = sum(1 for x in XRAY if "foam" in x["tags"] or "epp" in x["tags"])
 
 
-def _te_name(p):
-    if p.get("xray") and os.path.exists(os.path.join(OUT, "xray", p["xray"] + ".html")):
-        return f'<a href="xray/{p["xray"]}.html">{e(p["paddle"])}</a>'
-    if p.get("link"): return f'<a href="{p["link"]}">{e(p["paddle"])}</a>'
-    return f'<strong>{e(p["paddle"])}</strong>'
 
 
 te_rows = "".join(
@@ -1951,7 +1984,7 @@ write(TENNIS_ELBOW, page("Best Pickleball Paddles for Tennis Elbow (Measured Vib
   </table></div>
   <p class="muted" style="font-size:.9rem"><strong>Correction:</strong> {e(EL["correction"])}</p>
   <ul>{elbow_points}</ul>
-  <p><a href="arm-score.html#elbow-score">See the Elbow Score on the Arm Score page &rarr;</a></p>""" if EL else ""}
+  <p><a href="arm-score.html#elbow-score">See both scores side by side &rarr;</a></p>""" if EL else ""}
   <h2>What we learned</h2>
   <ul>
     <li>{e(VIB["headline"])}</li>
