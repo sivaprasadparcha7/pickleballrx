@@ -3038,7 +3038,7 @@
      "model": "S6 Gen 5 Airpoom",
      "shape": "Elongated",
      "price": 299,
-     "tested": "grit:Mehau S6",
+     "tested": "mehau-s6",
      "url": "https://mehaupickleball.com/products/mehau-s6-airpoom-injection-molded-core-pickleball-paddle",
      "weight": "7.94oz (225g)",
      "core": "Airpoom injection-molded core",
@@ -3581,6 +3581,22 @@
      "grip": "4.13\"",
      "approval": "UPA-A",
      "shape": "Elongated"
+    },
+    {
+     "model": "Glider M1",
+     "shape": "Elongated",
+     "mm": "16",
+     "price": 99,
+     "tested": "luzz-glider-m1",
+     "url": "https://luzzpickleball.com/products/luzz-glider-m1",
+     "weight": "7.94oz",
+     "core": "Polypropylene honeycomb (PP8)",
+     "face": "T700 carbon fiber",
+     "size": "16.54\" x 7.48\"",
+     "handle": "5.52\"",
+     "grip": "4.13\"",
+     "approval": "UPA-A pending",
+     "note": "Sold out on Luzz's site, Dec 23, 2026"
     },
     {
      "model": "Glider 2026 Hybrid",
