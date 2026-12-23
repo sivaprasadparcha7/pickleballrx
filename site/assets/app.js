@@ -236,34 +236,30 @@
   });
 })();
 
-/* ---------- Arm Score page: Arm Score (wrist) / Elbow Score tabs ---------- */
-// Without JS both panels show one after the other; with JS they become two tabs.
+/* ---------- Arm & Elbow Score page: sort the one ranking by wrist or elbow ---------- */
 (function () {
   var bar = document.querySelector('.arm-tabs');
-  if (!bar) return;
-  var tabs = Array.prototype.slice.call(bar.querySelectorAll('[data-tab]'));
-  var show = function (id) {
-    tabs.forEach(function (t) {
-      var on = t.getAttribute('data-tab') === id;
-      t.setAttribute('aria-selected', on ? 'true' : 'false');
-      var p = document.getElementById(t.getAttribute('data-tab'));
-      if (p) p.hidden = !on;
+  var list = document.querySelector('.duo-ladder');
+  if (!bar || !list) return;
+  var btns = Array.prototype.slice.call(bar.querySelectorAll('[data-sort]'));
+  var rows = Array.prototype.slice.call(list.children);
+  var val = function (li, key) { var v = li.getAttribute('data-' + key); return v === '' ? -1 : +v; };
+  var sort = function (key) {
+    var other = key === 'wrist' ? 'elbow' : 'wrist';
+    btns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-sort') === key ? 'true' : 'false'); });
+    rows.slice().sort(function (a, b) { return val(b, key) - val(a, key) || val(b, other) - val(a, other); }).forEach(function (li, i) {
+      li.querySelector('.arm-rank').textContent = val(li, key) < 0 ? '\u2013' : i + 1;
+      list.appendChild(li);
     });
+    list.setAttribute('data-by', key);
   };
-  var fromHash = function () {
-    var id = location.hash.slice(1);
-    if (!id) return;
-    var el = document.getElementById(id);
-    tabs.forEach(function (t) {
-      var p = document.getElementById(t.getAttribute('data-tab'));
-      if (p && el && p.contains(el)) show(t.getAttribute('data-tab'));
-    });
-  };
+  // Old links to the Elbow Score (#elbow-score, #elbow-<paddle>) open the list sorted by elbow.
+  var fromHash = function () { if (/^#elbow-(?!details)/.test(location.hash)) sort('elbow'); };
   bar.hidden = false;
-  show('wrist-score');
+  sort('wrist');
   fromHash();
   window.addEventListener('hashchange', fromHash);
-  tabs.forEach(function (t) { t.addEventListener('click', function () { show(t.getAttribute('data-tab')); }); });
+  btns.forEach(function (b) { b.addEventListener('click', function () { sort(b.getAttribute('data-sort')); }); });
 })();
 
 /* ---------- Deep links: page.html#paddle-id lands on that paddle ---------- */
