@@ -1694,7 +1694,7 @@ arm_rows = "".join(
 session_html = ""
 for _sk, _s in VIB.get("sessions", {}).items():
     _sp = [p for p in _arm if p.get("session") == _sk]
-    if not _sp: continue
+    if not _sp and not _s.get("rows"): continue  # a repeat-only session still shows its own table
     _m = e(_s.get("mark", "†"))
     if _s.get("columns"):  # a session with its own table (e.g. Dec 11: forehand / backhand)
         _byname = {**{p["paddle"]: p for p in _arm}, **{p["paddle"]: p for p in _sp}}  # repeats link from their earlier row
@@ -1889,6 +1889,7 @@ write("arm-score.html", page("Arm Score: Pickleball Paddle Vibration Test, Arm-F
     <li><strong>Not medical advice:</strong> the test measures vibration and comfort, not injury risk.</li>
     <li><strong>Nov 30 session:</strong> those four paddles are scored against the reference with a drift correction, so their scores are tentative until repeated.</li>
     <li><strong>Dec 16 session:</strong> forehand readings on the reference paddle drifted a lot during the session, so those forehand scores are corrected for it and tentative; backhand scores are reliable.</li>
+    <li><strong>Dec 23 session:</strong> a short repeat of one paddle, with the reference paddle run at the start only, so any drift during the session can&rsquo;t be checked.</li>
     <li><strong>Second tester:</strong> the Franklin Dynasty Whip was tested by a second player (Daniel) and scaled to the shared reference paddle; compare it loosely.</li>
     <li><strong>Coming next:</strong> more paddles, repeat runs on different days, more second-tester checks, and a blind feel test against the Arm Score.</li>
   </ul>
