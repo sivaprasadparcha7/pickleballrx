@@ -1165,36 +1165,6 @@
    "complete": true,
    "paddles": [
     {
-     "model": "Project Bluejay (Series One)",
-     "shape": "Elongated",
-     "mm": "15",
-     "price": 295,
-     "note": "Upcoming release, pre-order",
-     "url": "https://protonsports.com/products/project-bluejay",
-     "weight": "7.6oz",
-     "core": "Foam (Atomic)",
-     "face": "NanoTac",
-     "size": "16.5\" x 7.5\"",
-     "handle": "5.5\"",
-     "grip": "4.125\"",
-     "approval": "UPA-A"
-    },
-    {
-     "model": "Project Cardinal (Series One)",
-     "shape": "Elongated",
-     "mm": "15",
-     "price": 295,
-     "note": "Upcoming release, pre-order",
-     "url": "https://protonsports.com/products/project-cardinal",
-     "weight": "7.7oz",
-     "core": "MPP foam",
-     "face": "NanoTac",
-     "size": "16.5\" x 7.5\"",
-     "handle": "5.5\"",
-     "grip": "4.125\"",
-     "approval": "USAP"
-    },
-    {
      "model": "Project Coyote",
      "shape": "Elongated",
      "mm": "15",
