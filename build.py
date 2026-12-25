@@ -694,6 +694,7 @@ write("index.html", page("Pickleball Rx | The Wikipedia of Pickleball Paddles", 
     <span class="go">Meet Fred and FLiK &rarr;</span></div>
   </a>
   <a class="spotlight-band" href="witness-pickleball.html" style="margin-top:16px">
+    <img src="assets/paddles/product/witness-thomas-wilson.jpg" alt="Thomas Wilson, founder of Witness Pickleball" width="144" height="180" loading="lazy">
     <div><span class="tag">Brand spotlight</span><h2 style="margin:8px 0 6px">Witness: a different kind of comeback</h2>
     <p>Thomas Wilson won three PPA Tour gold medals before his health took him off the tour. Now he and his wife, Brittany, have their own paddle brand, and its first paddle is the Rival.</p>
     <span class="go">Meet Thomas and Witness &rarr;</span></div>
@@ -2356,7 +2357,7 @@ write("flik-pickleball.html", page("FLiK Pickleball: brand spotlight | Picklebal
 # Public press only. Drop an owner photo at assets/paddles/product/witness-thomas-wilson.jpg and it appears in the hero.
 WITNESS_SHOP = "https://witnesspickleball.com/"
 _wit_photo = "assets/paddles/product/witness-thomas-wilson.jpg"
-_wit_fig = (f'<figure class="hero-art" style="margin:0;display:block"><img src="{_wit_photo}" alt="Thomas Wilson, founder of Witness Pickleball" style="display:block;margin:0 auto;border-radius:14px;max-width:380px;width:100%;height:auto"></figure>'
+_wit_fig = (f'<figure class="hero-art" style="margin:0;display:block"><img src="{_wit_photo}" alt="Thomas Wilson, founder of Witness Pickleball, lifting a tournament trophy during his pro career" width="500" height="625" style="display:block;margin:0 auto;border-radius:14px;max-width:380px;width:100%;height:auto"><figcaption style="text-align:center">Thomas in his pro tour days.</figcaption></figure>'
             if os.path.exists(os.path.join(OUT, _wit_photo)) else "")
 write("witness-pickleball.html", page("Witness Pickleball: brand spotlight | Pickleball Rx", f"""
 <section class="hero" style="padding:48px 0"><div class="wrap"{'' if _wit_fig else ' style="grid-template-columns:minmax(0,1fr)"'}>
@@ -2390,7 +2391,7 @@ write("witness-pickleball.html", page("Witness Pickleball: brand spotlight | Pic
   <p class="muted"><strong>We haven't tested the Rival.</strong> These specs were published by others, not measured in our labs.</p>
   <p class="muted" style="font-size:.85rem">Sources: <a href="https://thekitchenpickle.com/blogs/gear/witness-pickleball-thomas-wilson-rival-paddle-launch/" rel="noopener">The Kitchen</a>, <a href="https://empowerpickleball.com/thomas-wilson-witness-pickleball-rival-paddle/" rel="noopener">Empower Pickleball</a> and <a href="https://pickleball.com/news/thomas-wilson-announces-new-paddle-company" rel="noopener">Pickleball.com</a>.</p>
 </section>
-</div>""", 0, "", desc="Witness Pickleball brand spotlight: how former PPA Tour pro Thomas Wilson and his wife, Brittany, started a paddle brand, and what's in the Rival.", crumbs=[("Witness Pickleball", None)]))
+</div>""", 0, "", desc="Witness Pickleball brand spotlight: how former PPA Tour pro Thomas Wilson and his wife, Brittany, started a paddle brand, and what's in the Rival.", image=_wit_photo, image_alt="Thomas Wilson, founder of Witness Pickleball", crumbs=[("Witness Pickleball", None)]))
 
 # ---------- Pro paddles (reference list from public sources; not our testing) ----------
 PROS = json.load(open(os.path.join(ROOT, "data", "pros.json")))
