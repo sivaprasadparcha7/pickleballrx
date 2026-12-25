@@ -391,7 +391,7 @@ LEADERBOARD = [
     ("Luzz", "Inferno 2 M3", "luzz-inferno-2-m3", None, "Luzz Inferno2 M3", "luzz-inferno-2-m3", ""),
     ("Luzz", "Glider M1", "luzz-glider-m1", None, "Luzz Glider M1 Gen 3", "luzz-glider-m1", ""),
     ("Gearbox", "Pressure X 8E Flat Top Hybrid", "gearbox-pressure-x-8e", "Gearbox Pressure XE", "Gearbox Pressure X 8E", "gearbox-8e-flat-top", "Specs are for the Flat Top Hybrid. Photo, X-ray, spin and grit are from the earlier 8E."),
-    ("Arronax", "KVL 005 Starry Series", "arronax-kvl-005", None, "Arronax KVL 005 Starry Series", None, "Grit is the Starry Series. Photo, X-ray and Arm Score are listed under the standard KVL 005."),
+    ("Arronax", "KVL 005 Starry Series", "arronax-kvl-005", None, "Arronax KVL 005 Starry Series", None, "Grit is the Starry Series. X-ray and Arm Score are listed under the standard KVL 005."),
     ("Gearbox", "Pressure X 8M Flat Top Hybrid", "gearbox-pressure-xm", "Gearbox Pressure X M", None, "gearbox-8m-flat-top", "Specs are for the Flat Top Hybrid. Photo, X-ray and spin are from the earlier 8M."),
     ("Grit", "E2-CF", "grit-e2-cf", "Grit E2CF", "Grit Pickleball E2CF", None, ""),
     ("Pickle Poppers", "Pop N Rush Elongated", "pickle-poppers-pop-n-rush", "Pop N Rush", "Pickle Poppers Pop N Rush", "pop-n-rush", ""),
