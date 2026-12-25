@@ -381,26 +381,21 @@ def write(path, text):
 # ---------- data for the browser ----------
 write("assets/paddles.js", "window.PADDLES = " + json.dumps(PADDLES, indent=1) + ";\n")
 
-# ---------- Leader Board (Siva's wall, top spot first) ----------
+# ---------- Leader Board (Siva's top 10, top spot first) ----------
 import re as _re
 _slug = lambda t: _re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
 # (brand, model, X-ray slug, spin table name, grit collection name, spec card id, note)
 LEADERBOARD = [
+    ("Mehau", "S6", "mehau-s6", None, "Mehau S6", "mehau-s6", ""),
     ("Gearbox", "GBX Power V2", "gearbox-gbx-power-v2", None, "Gearbox GBX Power", "gearbox-gbx-power", ""),
-    ("Gearbox", "Pressure X 8E", "gearbox-pressure-x-8e", "Gearbox Pressure XE", "Gearbox Pressure X 8E", "gearbox-8e", ""),
-    ("Luzz", "Cannon XPP", "luzz-cannon-xpp", "Luzz Cannon XPP", "Luzz Cannon XPP M1", "luzz-cannon", ""),
-    ("Bread & Butter", "Loco 2 Elongated", "bread-butter-loco-2", "Bread & Butter Loco 2 Elongated", "Bread & Butter LOCO 2", "bnb-loco", ""),
-    ("Gearbox", "Pressure X 8M", "gearbox-pressure-xm", "Gearbox Pressure X M", None, "gearbox-8m", ""),
-    ("Sypik", "Triton 5", "sypik-triton-5", None, "Sypik Triton 5", "sypik-triton", ""),
-    ("Speedup", "Tide 14 Hybrid", "speedup-tide", "Speed Up Tide", "Speed Up Tide", None, "X-ray is of the Tide Elongated"),
-    ("Grit", "E2-CF", "grit-e2-cf", "Grit E2CF", None, None, ""),
-    ("Evolv", "Origin Elongated", "evolv-origin", "Evolv Origin", "Evolv", None, ""),
-    ("Honolulu", "J6CR", "honolulu-j6cr", "Honolulu J6CR", "Honolulu J6CR", None, ""),
-    ("Spartus", "Spitfire", "spartus-spitfire", "Spartus Spitfire", "Spartus Spitfire", None, ""),
-    ("Arronax", "KVL 005", "arronax-kvl-005", None, None, None, ""),
+    ("Luzz", "Inferno 2 M3", "luzz-inferno-2-m3", None, "Luzz Inferno2 M3", "luzz-inferno-2-m3", ""),
+    ("Luzz", "Glider M1", "luzz-glider-m1", None, "Luzz Glider M1 Gen 3", "luzz-glider-m1", ""),
+    ("Gearbox", "Pressure X 8E Flat Top Hybrid", "gearbox-pressure-x-8e", "Gearbox Pressure XE", "Gearbox Pressure X 8E", "gearbox-8e-flat-top", "Specs are for the Flat Top Hybrid. Photo, X-ray, spin and grit are from the earlier 8E."),
+    ("Arronax", "KVL 005 Starry Series", "arronax-kvl-005", None, "Arronax KVL 005 Starry Series", None, "Grit is the Starry Series. Photo, X-ray and Arm Score are listed under the standard KVL 005."),
+    ("Gearbox", "Pressure X 8M Flat Top Hybrid", "gearbox-pressure-xm", "Gearbox Pressure X M", None, "gearbox-8m-flat-top", "Specs are for the Flat Top Hybrid. Photo, X-ray and spin are from the earlier 8M."),
+    ("Grit", "E2-CF", "grit-e2-cf", "Grit E2CF", "Grit Pickleball E2CF", None, ""),
+    ("Pickle Poppers", "Pop N Rush Elongated", "pickle-poppers-pop-n-rush", "Pop N Rush", "Pickle Poppers Pop N Rush", "pop-n-rush", ""),
     ("Mehau", "E5", "mehau-e5", None, "Mehau E5", None, ""),
-    ("PACT", "Teflon Evolve TE16", "pact-teflon", None, "PACT Teflon Evolve", None, ""),
-    ("Zcebra", "Gazelle", "zcebra-gazelle", "Zcebra Gazelle", "Zcebra Gazelle", None, ""),
 ]
 
 
@@ -429,6 +424,8 @@ def lb_card(i, row, star=True):
     brand, model, xs, sp, gr, sc, note = row
     # Thumbnail: prefer a real paddle photo (assets/paddles/<brand-model>.jpg), else the X-ray, else the grit scan.
     photo = product_photo(xs or _slug(brand + " " + model)) or f"assets/paddles/{_slug(brand + ' ' + model)}.jpg"
+    if xs and not os.path.exists(os.path.join(OUT, photo)):
+        photo = f"assets/paddles/{xs}.jpg"
     if os.path.exists(os.path.join(OUT, photo)):
         thumb, fit = photo, "contain"
     elif xs and os.path.exists(os.path.join(OUT, f"assets/xray/{xs}-labeled.jpg")):
@@ -640,7 +637,7 @@ write("index.html", page("Pickleball Rx | The Wikipedia of Pickleball Paddles", 
     <p><strong>X-rays, Ratings, and Honest Reviews.</strong> We X-ray paddles, put their faces under a 4K microscope and measure spin at 960 frames per second. Then we play them, and test them again.</p>
     <div class="btn-row"><a class="btn yellow" href="spin.html">See the spin results</a><a class="btn ghost" href="lab.html">Inside {n_x} paddles</a></div>
   </div>
-  <figure class="hero-art"><a href="#leaderboard"><img src="assets/leaderboard.jpg" alt="The Pickleball RX Leader Board: 15 paddles on the wall, Gearbox paddles at the top" style="border-radius:12px;width:100%;height:auto"></a><figcaption>The Pickleball RX Leader Board. <a href="#leaderboard" style="color:#fcb92d">See the paddles</a>.</figcaption></figure>
+  <figure class="hero-art"><a href="#leaderboard"><img src="assets/leaderboard-top-10.jpg" alt="The Pickleball RX Leader Board top 10, with the Mehau S6 at number 1" style="border-radius:12px;width:100%;height:auto"></a><figcaption>The Pickleball RX Leader Board. <a href="#leaderboard" style="color:#fcb92d">See the paddles</a>.</figcaption></figure>
 </div></section>
 <div class="stats"><div class="wrap">
   <div class="stat"><b>{n_x}</b><span>paddles X-rayed</span></div>
@@ -654,13 +651,13 @@ write("index.html", page("Pickleball Rx | The Wikipedia of Pickleball Paddles", 
     <img src="assets/news/gearbox-gbx-power-v2-promo.jpg" alt="Gearbox GBX Power V2: best Gen 3 I've tried this year. Five stars from Siva, Pickleball RX. $149.99, code PBRX for 10% off" width="135" height="240" loading="lazy" style="height:240px">
     <div><span class="tag">Siva's pick &#9733;&#9733;&#9733;&#9733;&#9733;</span><h2 style="margin:8px 0 6px">Gearbox GBX Power V2: the best Gen 3 I've tried this year</h2>
     <p>&ldquo;Such a great paddle. Gearbox hit it out of the park. I usually never say this, but it's one of the best in the current market, especially for the price.&rdquo; &mdash; Siva</p>
-    <p>A Flat Top 16 mm paddle from Gearbox, now in the top spot on our Leader Board. It's $149.99, and code <strong style="color:#fcb92d">PBRX</strong> takes 10% off, so you pay $134.99. Order at gearboxsports.com.</p>
+    <p>A Flat Top 16 mm paddle from Gearbox, number 2 on our Leader Board. It's $149.99, and code <strong style="color:#fcb92d">PBRX</strong> takes 10% off, so you pay $134.99. Order at gearboxsports.com.</p>
     <span class="go">See the GBX Power V2 &rarr;</span></div>
   </a>
 </section>
 <section id="leaderboard">
-  <div class="section-head"><div><span class="tag">Rx top picks</span><h2 style="margin-top:8px">The Leader Board</h2>
-  <p class="section-lead">The paddles that earned a spot on our wall after X-rays, microscope scans, spin tests and a lot of games. One paddle holds the top spot. Tap any badge to see the lab results behind it. <a href="best.html">See our top picks by core type &rarr;</a></p></div></div>
+  <div class="section-head"><div><span class="tag">Rx top picks</span><h2 style="margin-top:8px">The Leader Board: top 10</h2>
+  <p class="section-lead">The 10 paddles that earned a spot after X-rays, microscope scans, spin tests and a lot of games. One paddle holds the top spot. Tap any badge to see the lab results behind it. <a href="best.html">See our top picks by core type &rarr;</a></p></div></div>
   <div class="lb-grid">{lb_html}</div>
 </section>
 <section id="arm-feature" style="padding-top:0">
@@ -687,7 +684,7 @@ write("index.html", page("Pickleball Rx | The Wikipedia of Pickleball Paddles", 
   <a class="spotlight-band" href="gearbox-pickleball.html" style="margin-top:16px">
     <img src="assets/paddles/product/gearbox-pressure-x-8e.jpg" alt="Gearbox Pressure X 8E" width="120" height="180" loading="lazy" style="background:#fff;object-fit:contain">
     <div><span class="tag">Brand spotlight</span><h2 style="margin:8px 0 6px">Gearbox: passion, engineered</h2>
-    <p>Founder Rafael Filippini is one of the most passionate people in the paddle business. He went from pro racquetball and the Marines to building paddles with his own patented carbon cores. His GBX Power V2 holds the top spot on our Leader Board, with the Pressure X 8E right behind it.</p>
+    <p>Founder Rafael Filippini is one of the most passionate people in the paddle business. He went from pro racquetball and the Marines to building paddles with his own patented carbon cores. His GBX Power V2 is number 2 on our Leader Board, with the Pressure X 8E at number 5 and the Pressure X 8M at number 7.</p>
     <span class="go">Meet Gearbox &rarr;</span></div>
   </a>
 </section>
@@ -725,7 +722,7 @@ write("index.html", page("Pickleball Rx | The Wikipedia of Pickleball Paddles", 
   <div class="social-band"><div><h2>Watch the reviews</h2><p>Full video reviews on YouTube, and lab images and quick takes on Instagram.</p></div>
   <div class="btn-row"><a class="btn yellow" href="{YOUTUBE}" rel="noopener">YouTube @picklebrx</a><a class="btn ghost" style="color:#fff;border-color:#3a5182" href="{INSTAGRAM}" rel="noopener">Instagram @picklebrx</a></div></div>
 </section>
-</div>''', 0, "home", image_alt="The Pickleball Rx Leader Board wall of top-rated pickleball paddles", schema=[
+</div>''', 0, "home", image_alt="The Pickleball Rx Leader Board of top-rated pickleball paddles", schema=[
     {"@type": "WebSite", "@id": f"{SITE_URL}/#website", "url": SITE_URL + "/", "name": SITE_NAME, "alternateName": ["PickleballRx", "Pickleball RX", "PickleballRx.org"],
      "description": SITE_DESC, "slogan": TAGLINE, "inLanguage": "en", "publisher": {"@id": f"{SITE_URL}/#organization"}},
     {"@type": "Organization", "@id": f"{SITE_URL}/#organization", "name": SITE_NAME, "alternateName": "PickleballRx", "url": SITE_URL + "/",
@@ -2248,7 +2245,7 @@ write("gearbox-pickleball.html", page("Gearbox Pickleball: brand spotlight | Pic
   <div>
     <span class="tag">Brand spotlight: Gearbox Pickleball</span>
     <h1>Passion, <em>engineered</em>.</h1>
-    <p>Rafael Filippini, Gearbox's founder and CEO, is one of the most passionate people in the paddle business. He went from pro racquetball and the Marines to building paddles in San Diego with his own patented carbon cores, and he calls his team "extremely passionate about what we do." His GBX Power V2 holds the top spot on our Leader Board, with the Pressure X 8E right behind it.</p>
+    <p>Rafael Filippini, Gearbox's founder and CEO, is one of the most passionate people in the paddle business. He went from pro racquetball and the Marines to building paddles in San Diego with his own patented carbon cores, and he calls his team "extremely passionate about what we do." His GBX Power V2 is number 2 on our Leader Board, with the Pressure X 8E at number 5 and the Pressure X 8M at number 7.</p>
     <div class="btn-row"><a class="btn yellow" href="{GEARBOX_SHOP}" rel="noopener" target="_blank">Shop Gearbox</a><a class="btn ghost" href="#gbx-power-v2">Siva's pick: GBX Power V2</a></div>
   </div>
   <figure class="hero-art" style="margin:0;text-align:center"><img src="assets/paddles/product/gearbox-pressure-x-8e.jpg" alt="Gearbox Pressure X 8E on the Pickleball RX Leader Board" width="300" height="450" style="border-radius:14px;max-width:300px;width:100%;height:auto;background:#fff;object-fit:contain"></figure>
@@ -2284,8 +2281,8 @@ write("gearbox-pickleball.html", page("Gearbox Pickleball: brand spotlight | Pic
 <section style="padding-top:0">
   <h2>The paddles we've tested</h2>
   <div class="spot-grid">
-    {_gb_card("GBX Power V2", "assets/paddles/product/gearbox-gbx-power-v2.jpg", "gearbox-gbx-power-v2", None, "", "gearbox-gbx-power", "Number 1 on our Leader Board.")}
-    {_gb_card("Pressure X 8E", "assets/paddles/product/gearbox-pressure-x-8e.jpg", "gearbox-pressure-x-8e", _gb_e, "gearbox-pressure-xe", "gearbox-pressure-x-8e", "Number 2 on our Leader Board, behind the GBX Power V2.")}
+    {_gb_card("GBX Power V2", "assets/paddles/product/gearbox-gbx-power-v2.jpg", "gearbox-gbx-power-v2", None, "", "gearbox-gbx-power", "Number 2 on our Leader Board.")}
+    {_gb_card("Pressure X 8E", "assets/paddles/product/gearbox-pressure-x-8e.jpg", "gearbox-pressure-x-8e", _gb_e, "gearbox-pressure-xe", "gearbox-pressure-x-8e", "The Flat Top Hybrid is number 5 on our Leader Board.")}
     {_gb_card("Pressure X 8M", "assets/paddles/product/gearbox-pressure-xm.jpg", "gearbox-pressure-xm", _gb_m, "gearbox-pressure-x-m", "", "The MPP-foam sibling of the 8E.")}
   </div>
 </section>
