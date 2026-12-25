@@ -50,6 +50,9 @@ CODES = [  # confirmed by Siva 2026-11-17
     # Siva 2026-11-28: both pay commission. 15% is Siva's best recollection, not yet verified at checkout.
     dict(brand="Honolulu", code="PBRX", offer="15% off", url="https://808pickle.com/"),
     dict(brand="PACT", code="PBRX", offer="15% off", url="https://pactpaddles.com/"),
+    # Both tested in the stores' carts 2026-12-25. note = optional small print.
+    dict(brand="FLiK", code="PBRX", offer="10% off non-sale items", url="https://flikpickleball.com/", no_disc=True, note="FLiK's paddles are on sale as of Dec 25, so the sale price applies instead."),
+    dict(brand="Witness", code="PBRX", offer="$35 off the Rival", url="https://witnesspickleball.com/", no_disc=True, note="The $239 Rival comes to $204."),
 ]
 
 
@@ -117,7 +120,8 @@ def code_box(brand, depth=0):
     r = "../" * depth
     return (f'<div class="deal" style="text-align:left;margin:18px 0"><strong>Get {e(c["offer"])} at {e(c["brand"])}</strong> with code'
             f'<code style="display:inline-block;margin:0 6px">{e(c["code"])}</code>{f"(via {e(c['via'])}) " if c.get("via") else ""}{f'<a href="{e(c["url"])}" rel="sponsored noopener">Shop {e(c["brand"])} &rarr;</a>' if c["url"] else ""}'
-            f'<div class="muted" style="font-size:.82rem;margin-top:4px">{"Brands have no input into our results." if c.get("no_disc") else "We earn a commission on code purchases. It never changes our results."} <a href="{r}disclaimers.html">Disclaimers</a></div></div>')
+            + (f'<div style="font-size:.9rem;margin-top:4px">{e(c["note"])}</div>' if c.get("note") else "")
+            + f'<div class="muted" style="font-size:.82rem;margin-top:4px">{"Brands have no input into our results." if c.get("no_disc") else "We earn a commission on code purchases. It never changes our results."} <a href="{r}disclaimers.html">Disclaimers</a></div></div>')
 
 STYLES = [
     ("power", "Power", "Drives, put-aways, pop"),
@@ -696,7 +700,7 @@ write("index.html", page("Pickleball Rx | The Wikipedia of Pickleball Paddles", 
   <a class="spotlight-band" href="witness-pickleball.html" style="margin-top:16px">
     <img src="assets/paddles/product/witness-thomas-wilson.jpg" alt="Thomas Wilson, founder of Witness Pickleball" width="144" height="180" loading="lazy">
     <div><span class="tag">Brand spotlight</span><h2 style="margin:8px 0 6px">Witness: a different kind of comeback</h2>
-    <p>Thomas Wilson won three PPA Tour gold medals before his health took him off the tour. Now he and his wife, Brittany, have their own paddle brand, and its first paddle is the Rival.</p>
+    <p>Thomas Wilson won three PPA Tour gold medals before his health took him off the tour. Now he and his wife, Brittany, have their own paddle brand, and its first paddle is the Rival. Use code PBRX for $35 off.</p>
     <span class="go">Meet Thomas and Witness &rarr;</span></div>
   </a>
 </section>
@@ -2022,6 +2026,7 @@ write(TENNIS_ELBOW, page("Best Pickleball Paddles for Tennis Elbow (Measured Vib
 ccards = "\n".join(
     f'<div class="code-card"><h3>{e(c["brand"])}</h3><p class="muted" style="margin:0">{e(c["offer"][:1].upper() + c["offer"][1:])} with our code</p><code>{e(c["code"])}</code>'
     + (f'<p class="muted" style="margin:0;font-size:.85rem">Via {e(c["via"])}</p>' if c.get("via") else "")
+    + (f'<p class="muted" style="margin:0;font-size:.85rem">{e(c["note"])}</p>' if c.get("note") else "")
     + (f'<a href="{e(c["url"])}" rel="sponsored noopener">Shop {e(c["brand"])} &rarr;</a>' if c["url"] else "") + '</div>' for c in CODES)
 write("codes.html", page("Pickleball paddle discount codes | Pickleball Rx", f'''
 <div class="wrap"><section>
@@ -2334,6 +2339,7 @@ write("flik-pickleball.html", page("FLiK Pickleball: brand spotlight | Picklebal
   <figure class="hero-art" style="margin:0;display:block"><img src="assets/paddles/product/flik-fred-robinson.jpg" alt="Fred Robinson, founder of FLiK Pickleball, in a FLiK cap and shirt" width="621" height="731" style="display:block;margin:0 auto;border-radius:14px;max-width:380px;width:100%;height:auto"></figure>
 </div></section>
 <div class="wrap">
+<section style="padding-bottom:0">{code_box("FLiK")}</section>
 <section>
   <h2>Fred's story</h2>
   <p class="section-lead">Fred volunteered for the 101st Airborne right after high school, and later trained with Navy SEALs and Special Forces. He was also a tennis player with a hamstring injury that wouldn't go away. The sleeves he tried kept sliding down or didn't help, so he started Body Helix and made his own compression gear.</p>
@@ -2370,6 +2376,7 @@ write("witness-pickleball.html", page("Witness Pickleball: brand spotlight | Pic
   {_wit_fig}
 </div></section>
 <div class="wrap">
+<section style="padding-bottom:0">{code_box("Witness")}</section>
 <section>
   <h2>Thomas's story</h2>
   <p class="section-lead">On tour, Thomas was known as a paddle nerd. He had a workstation in his garage where he added weight, changed grips and shaved down handles, and he gave sponsors feedback on their prototypes. He also helped the Los Angeles Mad Drops win the 2023 Major League Pickleball title.</p>
@@ -2385,7 +2392,7 @@ write("witness-pickleball.html", page("Witness Pickleball: brand spotlight | Pic
     <div><b>16 mm</b><span>MPP foam core, EVA foam edge</span></div>
     <div><b>Elongated</b><span>16.5 x 7.4 in, 5.6 in handle</span></div>
     <div><b>AdaptSpin</b><span>carbon face, silicon carbide grit</span></div>
-    <div><b>$239</b><span>launch price</span></div>
+    <div><b>$239</b><span>$204 with code PBRX</span></div>
   </div>
   <p class="section-lead" style="margin-top:14px">The EVA edge gets wider toward the throat, which is meant to let the paddle flex and hold the ball a little longer. A flat-top hybrid and a widebody are in the works.</p>
   <p class="muted"><strong>We haven't tested the Rival.</strong> These specs were published by others, not measured in our labs.</p>
