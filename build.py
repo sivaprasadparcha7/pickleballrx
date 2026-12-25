@@ -240,7 +240,7 @@ def page(title, body, depth=0, current="", desc=SITE_DESC, image=None, image_alt
     <div><img src="{r}assets/logo.svg?v={ASSET_V}" alt="Pickleball Rx" width="129" height="50" style="height:50px;width:auto;margin-bottom:10px">
       <p style="margin:0"><strong>{e(TAGLINE)}.</strong> Paddle reviews that look inside the paddle: X-rays, microscope images, measured specs and on-court video.</p><p style="margin:8px 0 0">Built by Siva.</p></div>
     <div><h4>Tools</h4><ul><li><a href="{r}finder.html">Paddle finder</a></li>{f'<li><a href="{r}compare.html">Compare</a></li>' if HAS_REAL else ""}<li><a href="{r}paddles.html">Database</a></li></ul></div>
-    <div><h4>Learn</h4><ul><li><a href="{r}guide.html">Buying guide</a></li><li><a href="{r}lab.html">X-Ray Rx</a></li><li><a href="{r}grit.html">Grit Lab</a></li><li><a href="{r}spin.html">Spin Lab</a></li><li><a href="{r}specs.html">Spec Lab</a></li><li><a href="{r}arm-score.html">Arm &amp; Elbow Score</a></li><li><a href="{r}best-pickleball-paddles-for-tennis-elbow.html">Paddles for tennis elbow</a></li><li><a href="{r}best.html">Our top picks</a></li><li><a href="{r}pros.html">What the pros play</a></li><li><a href="{r}grit-pickleball.html">Brand spotlight: Grit</a></li><li><a href="{r}evolv-pickleball.html">Brand spotlight: Evolv</a></li><li><a href="{r}gearbox-pickleball.html">Brand spotlight: Gearbox</a></li><li><a href="{r}about.html">How we test</a></li><li><a href="{r}disclaimers.html">Disclaimers</a></li></ul></div>
+    <div><h4>Learn</h4><ul><li><a href="{r}guide.html">Buying guide</a></li><li><a href="{r}lab.html">X-Ray Rx</a></li><li><a href="{r}grit.html">Grit Lab</a></li><li><a href="{r}spin.html">Spin Lab</a></li><li><a href="{r}specs.html">Spec Lab</a></li><li><a href="{r}arm-score.html">Arm &amp; Elbow Score</a></li><li><a href="{r}best-pickleball-paddles-for-tennis-elbow.html">Paddles for tennis elbow</a></li><li><a href="{r}best.html">Our top picks</a></li><li><a href="{r}pros.html">What the pros play</a></li><li><a href="{r}grit-pickleball.html">Brand spotlight: Grit</a></li><li><a href="{r}evolv-pickleball.html">Brand spotlight: Evolv</a></li><li><a href="{r}gearbox-pickleball.html">Brand spotlight: Gearbox</a></li><li><a href="{r}flik-pickleball.html">Brand spotlight: FLiK</a></li><li><a href="{r}witness-pickleball.html">Brand spotlight: Witness</a></li><li><a href="{r}about.html">How we test</a></li><li><a href="{r}disclaimers.html">Disclaimers</a></li></ul></div>
     <div><h4>Follow</h4><ul><li><a href="{YOUTUBE}" rel="noopener">YouTube</a></li><li><a href="{INSTAGRAM}" rel="noopener">Instagram</a></li><li><a href="{r}about.html#contact">Contact</a></li></ul></div>
   </div>
   <p class="legal">&copy; 2026 PickleballRx.org &middot; <a href="{r}disclaimers.html">Disclaimers</a> &middot; Pickleball RX earns commission on some discount codes. Brands have no input into results.</p>
@@ -686,6 +686,17 @@ write("index.html", page("Pickleball Rx | The Wikipedia of Pickleball Paddles", 
     <div><span class="tag">Brand spotlight</span><h2 style="margin:8px 0 6px">Gearbox: passion, engineered</h2>
     <p>Founder Rafael Filippini is one of the most passionate people in the paddle business. He went from pro racquetball and the Marines to building paddles with his own patented carbon cores. His GBX Power V2 is number 2 on our Leader Board, with the Pressure X 8E at number 5 and the Pressure X 8M at number 7.</p>
     <span class="go">Meet Gearbox &rarr;</span></div>
+  </a>
+  <a class="spotlight-band" href="flik-pickleball.html" style="margin-top:16px">
+    <img src="assets/paddles/product/flik-fred-robinson.jpg" alt="Fred Robinson, founder of FLiK Pickleball" width="153" height="180" loading="lazy">
+    <div><span class="tag">Brand spotlight</span><h2 style="margin:8px 0 6px">FLiK: athlete, inventor, founder</h2>
+    <p>Fred Robinson volunteered for the 101st Airborne out of high school, built Body Helix compression gear after his own tennis injury, then turned to paddles. We've X-rayed two of them, the F1 and the Falcon.</p>
+    <span class="go">Meet Fred and FLiK &rarr;</span></div>
+  </a>
+  <a class="spotlight-band" href="witness-pickleball.html" style="margin-top:16px">
+    <div><span class="tag">Brand spotlight</span><h2 style="margin:8px 0 6px">Witness: a different kind of comeback</h2>
+    <p>Thomas Wilson won three PPA Tour gold medals before his health took him off the tour. Now he and his wife, Brittany, have their own paddle brand, and its first paddle is the Rival.</p>
+    <span class="go">Meet Thomas and Witness &rarr;</span></div>
   </a>
 </section>
 <section>
@@ -1179,7 +1190,7 @@ write("lab.html", page(f"Pickleball Paddle X-Rays: See Inside {len(XRAY)} Paddle
 </div>''', 0, "lab", desc=f"X-rays of {len(XRAY)} pickleball paddles, labeled: core, edge ring, foam, inserts and handle. See what's inside your paddle before you buy.", crumbs=[("X-Ray Rx", None)]))
 
 TENNIS_ELBOW = "best-pickleball-paddles-for-tennis-elbow.html"
-BRAND_SPOTLIGHT = {"Grit": "grit-pickleball.html", "Evolv": "evolv-pickleball.html", "Gearbox": "gearbox-pickleball.html"}
+BRAND_SPOTLIGHT = {"Grit": "grit-pickleball.html", "Evolv": "evolv-pickleball.html", "Gearbox": "gearbox-pickleball.html", "FLiK": "flik-pickleball.html", "Witness": "witness-pickleball.html"}
 
 
 def _spin_for(slug):
@@ -2296,6 +2307,90 @@ write("gearbox-pickleball.html", page("Gearbox Pickleball: brand spotlight | Pic
   </div>
 </section>
 </div>""", 0, "", desc="Gearbox Pickleball brand spotlight: founder Rafael Filippini's story and our X-ray, microscope and spin results for the Pressure X 8E and 8M.", image="assets/paddles/product/gearbox-pressure-x-8e.jpg", image_alt="Gearbox Pressure X 8E pickleball paddle", crumbs=[("Gearbox Pickleball", None)]))
+
+# ---------- Brand spotlight: FLiK ----------
+# Photo of Fred supplied by Siva. Story from Fred's own article on flikpickleball.com, The Kitchen and The Dink.
+FLIK_SHOP = "https://flikpickleball.com/"
+_xr = {x["slug"]: x for x in XRAY}
+
+
+def _flik_card(slug, model):
+    x = _xr[slug]
+    return (f'<div class="card" style="padding:18px"><a href="xray/{slug}.html"><img src="assets/xray/{slug}-labeled.jpg" alt="Labeled X-ray of the FLiK {e(model)}" loading="lazy" style="width:100%;height:auto;border-radius:10px;display:block"></a>'
+            f'<div class="muted" style="font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;font-weight:700;margin-top:12px">FLiK</div><h3 style="margin:2px 0 6px">{e(model)}</h3>'
+            f'<p style="font-size:.95rem;margin:10px 0"><strong>Core:</strong> {e(x["core"])}, {e(x["thickness"])}.<br><strong>Face:</strong> {e(x["face"])}.<br><strong>Size:</strong> {e(x["size"])}.</p>'
+            f'<div class="badges"><a class="badge" href="xray/{slug}.html">X-ray</a></div></div>')
+
+
+write("flik-pickleball.html", page("FLiK Pickleball: brand spotlight | Pickleball Rx", f"""
+<section class="hero" style="padding:48px 0"><div class="wrap">
+  <div>
+    <span class="tag">Brand spotlight: FLiK Pickleball</span>
+    <h1>Athlete. Inventor. <em>Founder.</em></h1>
+    <p>Meet Fred Robinson, the person behind FLiK. He built sports gear to fix his own injury first, then brought the same thinking to pickleball paddles.</p>
+    <div class="btn-row"><a class="btn yellow" href="{FLIK_SHOP}" rel="noopener" target="_blank">Visit FLiK</a><a class="btn ghost" href="#lab">See inside the paddles</a></div>
+  </div>
+  <figure class="hero-art" style="margin:0;display:block"><img src="assets/paddles/product/flik-fred-robinson.jpg" alt="Fred Robinson, founder of FLiK Pickleball, in a FLiK cap and shirt" width="621" height="731" style="display:block;margin:0 auto;border-radius:14px;max-width:380px;width:100%;height:auto"></figure>
+</div></section>
+<div class="wrap">
+<section>
+  <h2>Fred's story</h2>
+  <p class="section-lead">Fred volunteered for the 101st Airborne right after high school, and later trained with Navy SEALs and Special Forces. He was also a tennis player with a hamstring injury that wouldn't go away. The sleeves he tried kept sliding down or didn't help, so he started Body Helix and made his own compression gear.</p>
+  <p class="section-lead">When he took up pickleball, he thought many popular paddles used cheap materials, and he said the handles "just did not feel solid." With Dr. Tom Parker and Joann Nicodemus, he released the Body Helix X-1 in 2023 with a solid molded handle, an idea borrowed from tennis. In 2026 the paddles became their own brand, FLiK.</p>
+  <blockquote class="section-lead" style="margin:0 0 6px;padding-left:14px;border-left:4px solid #fcb92d">&ldquo;I have personally designed and tested every single product we have.&rdquo;</blockquote>
+  <p class="muted" style="margin-top:0">&mdash; Fred Robinson, who says he still competes</p>
+  <p class="muted" style="font-size:.85rem">Sources: <a href="https://flikpickleball.com/blogs/news/fred-robinson-the-visionary-behind-bh-and-flik-pickleball" rel="noopener">Fred's own story on FLiK's site</a> and <a href="https://thekitchenpickle.com/blogs/gear/flik-pickleball-putting-players-first-company-sees-rapid-growth/" rel="noopener">The Kitchen</a>.</p>
+</section>
+<section id="lab" style="padding-top:0">
+  <h2>Inside the FLiKs we've X-rayed</h2>
+  <p class="section-lead">Two foam-core FLiKs, two different ideas: drilled holes in the F1, cork pads in the Falcon.</p>
+  <div class="spot-grid">{_flik_card("flik-f1", "F1 Elongated")}{_flik_card("flik-falcon", "Falcon Elongated")}</div>
+</section>
+<section style="padding-top:0">
+  <h2>One we haven't tested: the F3</h2>
+  <p class="section-lead">FLiK's F3 came out in 2026 with three foams in one core: high-density EPP in the center, a mid-density EPP ring, and a soft EVA ring on the outside. It comes in elongated, hybrid and widebody shapes. Those details come from <a href="https://www.thedinkpickleball.com/innovation-over-monetization-inside-fliks-quietly-disruptive-paddle-philosophy/" rel="noopener">The Dink</a>, not from our labs.</p>
+</section>
+</div>""", 0, "", desc="FLiK Pickleball brand spotlight: founder Fred Robinson's story, from the 101st Airborne to Body Helix to paddles, plus our F1 and Falcon X-rays.", image="assets/paddles/product/flik-fred-robinson.jpg", image_alt="Fred Robinson, founder of FLiK Pickleball", crumbs=[("FLiK Pickleball", None)]))
+
+# ---------- Brand spotlight: Witness ----------
+# Public press only. Drop an owner photo at assets/paddles/product/witness-thomas-wilson.jpg and it appears in the hero.
+WITNESS_SHOP = "https://witnesspickleball.com/"
+_wit_photo = "assets/paddles/product/witness-thomas-wilson.jpg"
+_wit_fig = (f'<figure class="hero-art" style="margin:0;display:block"><img src="{_wit_photo}" alt="Thomas Wilson, founder of Witness Pickleball" style="display:block;margin:0 auto;border-radius:14px;max-width:380px;width:100%;height:auto"></figure>'
+            if os.path.exists(os.path.join(OUT, _wit_photo)) else "")
+write("witness-pickleball.html", page("Witness Pickleball: brand spotlight | Pickleball Rx", f"""
+<section class="hero" style="padding:48px 0"><div class="wrap"{'' if _wit_fig else ' style="grid-template-columns:minmax(0,1fr)"'}>
+  <div>
+    <span class="tag">Brand spotlight: Witness Pickleball</span>
+    <h1>A different kind of <em>comeback</em>.</h1>
+    <p>Thomas Wilson won three PPA Tour gold medals and was known on tour for tinkering with his paddles. When his health took him off the tour, he and his wife, Brittany, started a paddle brand of their own.</p>
+    <div class="btn-row"><a class="btn yellow" href="{WITNESS_SHOP}" rel="noopener" target="_blank">Visit Witness</a><a class="btn ghost" href="#rival">See the Rival</a></div>
+  </div>
+  {_wit_fig}
+</div></section>
+<div class="wrap">
+<section>
+  <h2>Thomas's story</h2>
+  <p class="section-lead">On tour, Thomas was known as a paddle nerd. He had a workstation in his garage where he added weight, changed grips and shaved down handles, and he gave sponsors feedback on their prototypes. He also helped the Los Angeles Mad Drops win the 2023 Major League Pickleball title.</p>
+  <p class="section-lead">Lung problems have kept him out of pro events since 2024. He stayed close to the game, including as a Pickleballtv commentator, and spent more than a year on a paddle he would want to use on tour, with two weeks inside factories in China building and testing prototypes.</p>
+  <blockquote class="section-lead" style="margin:0 0 6px;padding-left:14px;border-left:4px solid #fcb92d">&ldquo;If I can't be on the court, I'm going to be near it.&rdquo;</blockquote>
+  <p class="muted" style="margin-top:0">&mdash; Thomas Wilson, to The Kitchen</p>
+  <h2 style="margin-top:28px">Why "Witness"?</h2>
+  <p class="section-lead">The name partly honors the people who watched Thomas and Brittany come through some hard years. It's also a question for every player: people see how you compete and carry yourself, so what mark do you want to leave? The company's line is "Play to Leave a Mark."</p>
+</section>
+<section id="rival" style="padding-top:0">
+  <h2>The first paddle: the Rival</h2>
+  <div class="gbx-facts">
+    <div><b>16 mm</b><span>MPP foam core, EVA foam edge</span></div>
+    <div><b>Elongated</b><span>16.5 x 7.4 in, 5.6 in handle</span></div>
+    <div><b>AdaptSpin</b><span>carbon face, silicon carbide grit</span></div>
+    <div><b>$239</b><span>launch price</span></div>
+  </div>
+  <p class="section-lead" style="margin-top:14px">The EVA edge gets wider toward the throat, which is meant to let the paddle flex and hold the ball a little longer. A flat-top hybrid and a widebody are in the works.</p>
+  <p class="muted"><strong>We haven't tested the Rival.</strong> These specs were published by others, not measured in our labs.</p>
+  <p class="muted" style="font-size:.85rem">Sources: <a href="https://thekitchenpickle.com/blogs/gear/witness-pickleball-thomas-wilson-rival-paddle-launch/" rel="noopener">The Kitchen</a>, <a href="https://empowerpickleball.com/thomas-wilson-witness-pickleball-rival-paddle/" rel="noopener">Empower Pickleball</a> and <a href="https://pickleball.com/news/thomas-wilson-announces-new-paddle-company" rel="noopener">Pickleball.com</a>.</p>
+</section>
+</div>""", 0, "", desc="Witness Pickleball brand spotlight: how former PPA Tour pro Thomas Wilson and his wife, Brittany, started a paddle brand, and what's in the Rival.", crumbs=[("Witness Pickleball", None)]))
 
 # ---------- Pro paddles (reference list from public sources; not our testing) ----------
 PROS = json.load(open(os.path.join(ROOT, "data", "pros.json")))
