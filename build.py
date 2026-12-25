@@ -693,13 +693,13 @@ write("index.html", page("Pickleball Rx | The Wikipedia of Pickleball Paddles", 
   </a>
   <a class="spotlight-band" href="flik-pickleball.html" style="margin-top:16px">
     <img src="assets/paddles/product/flik-fred-robinson.jpg" alt="Fred Robinson, founder of FLiK Pickleball" width="153" height="180" loading="lazy">
-    <div><span class="tag">Brand spotlight</span><h2 style="margin:8px 0 6px">FLiK: athlete, inventor, founder</h2>
+    <div><span class="brand-logo"><img src="assets/brands/flik-logo.png" alt="FLiK Pickleball logo" width="484" height="204" style="height:40px;width:auto"></span><br><span class="tag">Brand spotlight</span><h2 style="margin:8px 0 6px">FLiK: athlete, inventor, founder</h2>
     <p>Fred Robinson volunteered for the 101st Airborne out of high school, built Body Helix compression gear after his own tennis injury, then turned to paddles. We've X-rayed two of them, the F1 and the Falcon.</p>
     <span class="go">Meet Fred and FLiK &rarr;</span></div>
   </a>
   <a class="spotlight-band" href="witness-pickleball.html" style="margin-top:16px">
     <img src="assets/paddles/product/witness-thomas-wilson.jpg" alt="Thomas Wilson, founder of Witness Pickleball" width="144" height="180" loading="lazy">
-    <div><span class="tag">Brand spotlight</span><h2 style="margin:8px 0 6px">Witness: a different kind of comeback</h2>
+    <div><span class="brand-logo"><img src="assets/brands/witness-logo.png" alt="Witness Pickleball logo" width="392" height="70" style="height:26px;width:auto"></span><br><span class="tag">Brand spotlight</span><h2 style="margin:8px 0 6px">Witness: a different kind of comeback</h2>
     <p>Thomas Wilson won three PPA Tour gold medals before his health took him off the tour. Now he and his wife, Brittany, have their own paddle brand, and its first paddle is the Rival. Use code PBRX for $35 off.</p>
     <span class="go">Meet Thomas and Witness &rarr;</span></div>
   </a>
@@ -2331,6 +2331,7 @@ def _flik_card(slug, model):
 write("flik-pickleball.html", page("FLiK Pickleball: brand spotlight | Pickleball Rx", f"""
 <section class="hero" style="padding:48px 0"><div class="wrap">
   <div>
+    <span class="brand-logo"><img src="assets/brands/flik-logo.png" alt="FLiK Pickleball logo" width="484" height="204" style="height:64px;width:auto"></span><br>
     <span class="tag">Brand spotlight: FLiK Pickleball</span>
     <h1>Athlete. Inventor. <em>Founder.</em></h1>
     <p>Meet Fred Robinson, the person behind FLiK. He built sports gear to fix his own injury first, then brought the same thinking to pickleball paddles.</p>
@@ -2368,6 +2369,7 @@ _wit_fig = (f'<figure class="hero-art" style="margin:0;display:block"><img src="
 write("witness-pickleball.html", page("Witness Pickleball: brand spotlight | Pickleball Rx", f"""
 <section class="hero" style="padding:48px 0"><div class="wrap"{'' if _wit_fig else ' style="grid-template-columns:minmax(0,1fr)"'}>
   <div>
+    <span class="brand-logo"><img src="assets/brands/witness-logo.png" alt="Witness Pickleball logo" width="392" height="70" style="height:40px;width:auto"></span><br>
     <span class="tag">Brand spotlight: Witness Pickleball</span>
     <h1>A different kind of <em>comeback</em>.</h1>
     <p>Thomas Wilson won three PPA Tour gold medals and was known on tour for tinkering with his paddles. When his health took him off the tour, he and his wife, Brittany, started a paddle brand of their own.</p>
