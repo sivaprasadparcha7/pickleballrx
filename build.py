@@ -1345,6 +1345,8 @@ GRID_N, GRID_IMG = _grids[-1] if _grids else (len(LABS['grit']), f"all-{len(LABS
 _grid_more = "" if GRID_N >= len(LABS['grit']) else f" &middot; #{GRID_N + 1}{'' if len(LABS['grit']) == GRID_N + 1 else '&ndash;' + str(len(LABS['grit']))} {'is' if len(LABS['grit']) == GRID_N + 1 else 'are'} in the newest cards below"
 collection_fig = card_fig(GRID_IMG, f"<strong>{'All ' if GRID_N >= len(LABS['grit']) else 'The first '}{GRID_N} paddles</strong> &middot; same 4K microscope, M lens{_grid_more} &middot; tap to open full size", f"Grid of {GRID_N} paddle faces under the microscope")
 new_gallery = gallery([
+    ("card-enhance-mpp-turbo-armorgrit.jpg", "<strong>Enhance MPP Turbo ArmorGrit</strong> &middot; ArmorGrit durable grit, Lapsun 4K", "Enhance MPP Turbo ArmorGrit fine grit specks over a peel-ply carbon weave under the microscope"),
+    ("card-friday-aura-pro-tour-beta.jpg", "<strong>Friday Aura Pro Tour (beta)</strong> &middot; raw carbon + durable grit, Hayear 4K", "Friday Aura Pro Tour beta durable grit particles on a raw carbon weave under the microscope"),
     ("card-mehau-s6.jpg", "<strong>Mehau S6</strong> &middot; Flowgrit durable grit, Hayear 4K", "Mehau S6 Flowgrit textured coat over a tight carbon weave under the microscope"),
     ("card-luzz-glider-m1-gen-3.jpg", "<strong>Luzz Glider M1 Gen 3</strong> &middot; Black SiC grit, Hayear 4K", "Luzz Glider M1 Gen 3 black silicon carbide crystals on a carbon weave under the microscope"),
     ("card-pop-n-treasure.jpg", "<strong>Pickle Poppers Pop N Treasure</strong> &middot; peel ply + spray-on grit, Hayear 4K", "Pickle Poppers Pop N Treasure peel-ply finish with spray-on grit under the microscope"),
@@ -1430,6 +1432,8 @@ GRIT_3D = [
     ("pop-n-treasure", "Pop N Treasure", "Peel ply + spray-on grit", "A rough, matte peel-ply finish over the carbon weave, with low, rounded spray-on grit bumps on top rather than tall crystals.", "Pickle Poppers Pop n Treasure"),
     ("luzz-glider-m1-gen-3", "Luzz Glider M1 Gen 3", "Black SiC grit", "Dark, angular black silicon carbide crystals rise from a plain carbon weave. The crystal edges sparkle under side light.", "Luzz Glider M1 Gen 3"),
     ("mehau-s6", "Mehau S6", "Flowgrit durable grit", "A tight carbon weave under a glossy, flowing textured coat. Fine ridges cover every tow, and side light shows dense sparkle points rather than tall crystals.", "Mehau S6"),
+    ("friday-aura-pro-tour-beta", "Friday Aura Pro Tour (beta)", "Raw carbon + durable grit", "A raw carbon weave with shiny durable grit particles on the tows and in the resin gaps. The grit sparkles under side light.", "Friday Aura Pro Tour (beta)"),
+    ("enhance-mpp-turbo-armorgrit", "Enhance MPP Turbo ArmorGrit", "ArmorGrit", "A peel-ply carbon face with an abrasive durability coating. Fine shiny grit specks sit on the tows, with dark patches in the low spots of the weave. Under the microscope it looks very similar to HexGrit and LOCO 2's Space Dust.", "Enhance MPP Turbo ArmorGrit"),
 ]
 GRIT_3D_DISCLAIMER = "3D illustrations made from microscope photos. Peak height is shaded from the image, not measured, and the views compare how the grit looks, not how it plays. Paddles shot at a different zoom (Inferno2 M3, Cannon XPP) should be compared by look, not crystal size. Grit E1 CW&rsquo;s relief is turned up to show its raised fibers."
 _grit_collection = {g["name"] for g in LABS["grit"]}
@@ -1459,7 +1463,7 @@ grit3d_section = "" if not grit3d_cards else f"""
   <div class="note">{GRIT_3D_DISCLAIMER}</div>
   <h3>How we make these</h3>
   <ul class="g3d-method">
-    <li>Each paddle face is photographed under a 4K digital microscope (Hayear 4K; Inferno2 M3 and Cannon XPP were shot at a different zoom).</li>
+    <li>Each paddle face is photographed under a 4K digital microscope (Hayear 4K, or Lapsun 4K for the Enhance MPP Turbo; Inferno2 M3 and Cannon XPP were shot at a different zoom).</li>
     <li>Crystals and grit particles are picked out from the weave by their shape, brightness and color; thin, straight fiber highlights are filtered out so they are not counted as grit.</li>
     <li>Decorative flakes (for example Arronax's gold flakes) are kept flat.</li>
     <li>The result is rendered as a slowly rotating 3D surface.</li>
@@ -1479,7 +1483,7 @@ write("grit.html", page("Grit Lab: pickleball paddle grit under a microscope | P
 <section>
   <h2>How we test</h2>
   <div class="tools">
-    <div class="tool"><div class="ico">W</div><h3>Two 4K microscopes</h3><p>Elikliv 4K digital microscope with three lenses for most of the collection. W: whole area. L: about 10 to 20 weave squares across. M: about 5 to 7 squares across, the standard lens for the collection. From December 2026 we also use a Hayear 4K stereo zoom microscope (0.7&ndash;4.5x) with a ring light.</p></div>
+    <div class="tool"><div class="ico">W</div><h3>4K microscopes</h3><p>Elikliv 4K digital microscope with three lenses for most of the collection. W: whole area. L: about 10 to 20 weave squares across. M: about 5 to 7 squares across, the standard lens for the collection. From December 2026 we also use a Hayear 4K stereo zoom microscope (0.7&ndash;4.5x) with a ring light. A few images come from a Lapsun 4K microscope, and their cards say so.</p></div>
     <div class="tool"><div class="ico">ID</div><h3>Surface ID</h3><p>Every surface is photographed, then matched to the brand's own published name for its grit, so labels reflect what the brand calls it.</p></div>
     <div class="tool"><div class="ico">%</div><h3>Wear against the throat</h3><p>The throat barely touches the ball, so it shows what the grit looked like new. We compare hitting zones to it at the same zoom and light, and judge only sharp frames from a full-face video scan.</p></div>
   </div>
