@@ -203,6 +203,10 @@
   {
    "name": "Mehau S6",
    "surface": "Flowgrit durable grit"
+  },
+  {
+   "name": "Enhance MPP Turbo ArmorGrit",
+   "surface": "ArmorGrit durable grit"
   }
  ],
  "wear": [
@@ -272,6 +276,14 @@
   }
  ],
  "grit_notes": [
+  {
+   "paddle": "Enhance MPP Turbo ArmorGrit",
+   "text": "ArmorGrit. A peel-ply carbon face with an abrasive durability coating. Fine shiny grit specks sit on the tows, with dark patches in the low spots of the weave. Under the microscope it looks very similar to HexGrit (#4) and the LOCO 2's Space Dust (#34). That's a visual read, not a chemistry test. Imaged on a Lapsun 4K microscope."
+  },
+  {
+   "paddle": "Friday Aura Pro Tour (beta)",
+   "text": "Raw carbon plus durable grit, re-imaged on the Hayear 4K microscope (#19 in the collection). Shiny durable grit particles sit on the tows and in the resin gaps of a raw carbon weave, and they sparkle under side light. This is a pre-release beta, not the final version."
+  },
   {
    "paddle": "Mehau S6",
    "text": "Flowgrit durable grit. A tight carbon weave under a glossy, flowing textured coat. Fine ridges cover every tow, and side light shows dense sparkle points rather than tall crystals. Imaged on the Hayear 4K microscope."

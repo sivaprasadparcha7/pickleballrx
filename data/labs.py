@@ -1,4 +1,4 @@
-# Grit Lab and Spin Lab data, from Siva's summaries dated 2026-11-16 (Grit Lab collection updated 2026-12-22).
+# Grit Lab and Spin Lab data, from Siva's summaries dated 2026-11-16 (Grit Lab collection updated 2026-12-27).
 # Edit here, then run: python3 data/labs.py && python3 build.py
 import json, os
 D = os.path.dirname(os.path.abspath(__file__))
@@ -55,6 +55,7 @@ GRIT = [
  ("Thrive Ignite", "Clear Fusion Grit"),
  ("Luzz Glider M1 Gen 3", "Black silicon carbide"),
  ("Mehau S6", "Flowgrit durable grit"),
+ ("Enhance MPP Turbo ArmorGrit", "ArmorGrit durable grit"),
 ]
 
 WEAR = [
@@ -78,6 +79,8 @@ COMPARE = [
 ]
 
 GRIT_NOTES = [
+ ("Enhance MPP Turbo ArmorGrit", "ArmorGrit. A peel-ply carbon face with an abrasive durability coating. Fine shiny grit specks sit on the tows, with dark patches in the low spots of the weave. Under the microscope it looks very similar to HexGrit (#4) and the LOCO 2's Space Dust (#34). That's a visual read, not a chemistry test. Imaged on a Lapsun 4K microscope."),
+ ("Friday Aura Pro Tour (beta)", "Raw carbon plus durable grit, re-imaged on the Hayear 4K microscope (#19 in the collection). Shiny durable grit particles sit on the tows and in the resin gaps of a raw carbon weave, and they sparkle under side light. This is a pre-release beta, not the final version."),
  ("Mehau S6", "Flowgrit durable grit. A tight carbon weave under a glossy, flowing textured coat. Fine ridges cover every tow, and side light shows dense sparkle points rather than tall crystals. Imaged on the Hayear 4K microscope."),
  ("Luzz Glider M1 Gen 3", "Black SiC grit. Dark, angular black silicon carbide crystals on a plain carbon weave. The crystals sit on and between the tows, and their edges sparkle under side light. Imaged on the Hayear 4K microscope."),
  ("Thrive Ignite", "Clear Fusion Grit. A crisp plain T700 carbon weave under a clear, glassy coat. The grit is clear, so it shows as small glassy flecks rather than tall crystals. Imaged on the Hayear 4K microscope."),
