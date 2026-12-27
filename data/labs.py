@@ -55,7 +55,7 @@ GRIT = [
  ("Thrive Ignite", "Clear Fusion Grit"),
  ("Luzz Glider M1 Gen 3", "Black silicon carbide"),
  ("Mehau S6", "Flowgrit durable grit"),
- ("Enhance MPP Turbo ArmorGrit", "ArmorGrit durable grit"),
+ ("Enhance Echo", "ArmorGrit durable grit"),
 ]
 
 WEAR = [
@@ -79,7 +79,7 @@ COMPARE = [
 ]
 
 GRIT_NOTES = [
- ("Enhance MPP Turbo ArmorGrit", "ArmorGrit. A peel-ply carbon face with an abrasive durability coating. Fine shiny grit specks sit on the tows, with dark patches in the low spots of the weave. Under the microscope it looks very similar to HexGrit (#4) and the LOCO 2's Space Dust (#34). That's a visual read, not a chemistry test. Imaged on a Lapsun 4K microscope."),
+ ("Enhance Echo", "ArmorGrit is Enhance's name for the grit on this MPP foam paddle. A peel-ply carbon face with an abrasive durability coating. Fine shiny grit specks sit on the tows, with dark patches in the low spots of the weave. Under the microscope it looks very similar to HexGrit (#4) and the LOCO 2's Space Dust (#34). That's a visual read, not a chemistry test. Imaged on a Lapsun 4K microscope."),
  ("Friday Aura Pro Tour (beta)", "Raw carbon plus durable grit, re-imaged on the Hayear 4K microscope (#19 in the collection). Shiny durable grit particles sit on the tows and in the resin gaps of a raw carbon weave, and they sparkle under side light. This is a pre-release beta, not the final version."),
  ("Mehau S6", "Flowgrit durable grit. A tight carbon weave under a glossy, flowing textured coat. Fine ridges cover every tow, and side light shows dense sparkle points rather than tall crystals. Imaged on the Hayear 4K microscope."),
  ("Luzz Glider M1 Gen 3", "Black SiC grit. Dark, angular black silicon carbide crystals on a plain carbon weave. The crystals sit on and between the tows, and their edges sparkle under side light. Imaged on the Hayear 4K microscope."),

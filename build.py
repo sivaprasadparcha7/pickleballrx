@@ -1345,7 +1345,7 @@ GRID_N, GRID_IMG = _grids[-1] if _grids else (len(LABS['grit']), f"all-{len(LABS
 _grid_more = "" if GRID_N >= len(LABS['grit']) else f" &middot; #{GRID_N + 1}{'' if len(LABS['grit']) == GRID_N + 1 else '&ndash;' + str(len(LABS['grit']))} {'is' if len(LABS['grit']) == GRID_N + 1 else 'are'} in the newest cards below"
 collection_fig = card_fig(GRID_IMG, f"<strong>{'All ' if GRID_N >= len(LABS['grit']) else 'The first '}{GRID_N} paddles</strong> &middot; same 4K microscope, M lens{_grid_more} &middot; tap to open full size", f"Grid of {GRID_N} paddle faces under the microscope")
 new_gallery = gallery([
-    ("card-enhance-mpp-turbo-armorgrit.jpg", "<strong>Enhance MPP Turbo ArmorGrit</strong> &middot; ArmorGrit durable grit, Lapsun 4K", "Enhance MPP Turbo ArmorGrit fine grit specks over a peel-ply carbon weave under the microscope"),
+    ("card-enhance-echo.jpg", "<strong>Enhance Echo</strong> &middot; ArmorGrit durable grit, Lapsun 4K", "Enhance Echo fine grit specks over a peel-ply carbon weave under the microscope"),
     ("card-friday-aura-pro-tour-beta.jpg", "<strong>Friday Aura Pro Tour (beta)</strong> &middot; raw carbon + durable grit, Hayear 4K", "Friday Aura Pro Tour beta durable grit particles on a raw carbon weave under the microscope"),
     ("card-mehau-s6.jpg", "<strong>Mehau S6</strong> &middot; Flowgrit durable grit, Hayear 4K", "Mehau S6 Flowgrit textured coat over a tight carbon weave under the microscope"),
     ("card-luzz-glider-m1-gen-3.jpg", "<strong>Luzz Glider M1 Gen 3</strong> &middot; Black SiC grit, Hayear 4K", "Luzz Glider M1 Gen 3 black silicon carbide crystals on a carbon weave under the microscope"),
@@ -1433,7 +1433,7 @@ GRIT_3D = [
     ("luzz-glider-m1-gen-3", "Luzz Glider M1 Gen 3", "Black SiC grit", "Dark, angular black silicon carbide crystals rise from a plain carbon weave. The crystal edges sparkle under side light.", "Luzz Glider M1 Gen 3"),
     ("mehau-s6", "Mehau S6", "Flowgrit durable grit", "A tight carbon weave under a glossy, flowing textured coat. Fine ridges cover every tow, and side light shows dense sparkle points rather than tall crystals.", "Mehau S6"),
     ("friday-aura-pro-tour-beta", "Friday Aura Pro Tour (beta)", "Raw carbon + durable grit", "A raw carbon weave with shiny durable grit particles on the tows and in the resin gaps. The grit sparkles under side light.", "Friday Aura Pro Tour (beta)"),
-    ("enhance-mpp-turbo-armorgrit", "Enhance MPP Turbo ArmorGrit", "ArmorGrit", "A peel-ply carbon face with an abrasive durability coating. Fine shiny grit specks sit on the tows, with dark patches in the low spots of the weave. Under the microscope it looks very similar to HexGrit and LOCO 2's Space Dust.", "Enhance MPP Turbo ArmorGrit"),
+    ("enhance-echo", "Enhance Echo", "ArmorGrit", "A peel-ply carbon face with an abrasive durability coating. Fine shiny grit specks sit on the tows, with dark patches in the low spots of the weave. Under the microscope it looks very similar to HexGrit and LOCO 2's Space Dust.", "Enhance Echo"),
 ]
 GRIT_3D_DISCLAIMER = "3D illustrations made from microscope photos. Peak height is shaded from the image, not measured, and the views compare how the grit looks, not how it plays. Paddles shot at a different zoom (Inferno2 M3, Cannon XPP) should be compared by look, not crystal size. Grit E1 CW&rsquo;s relief is turned up to show its raised fibers."
 _grit_collection = {g["name"] for g in LABS["grit"]}
@@ -1463,7 +1463,7 @@ grit3d_section = "" if not grit3d_cards else f"""
   <div class="note">{GRIT_3D_DISCLAIMER}</div>
   <h3>How we make these</h3>
   <ul class="g3d-method">
-    <li>Each paddle face is photographed under a 4K digital microscope (Hayear 4K, or Lapsun 4K for the Enhance MPP Turbo; Inferno2 M3 and Cannon XPP were shot at a different zoom).</li>
+    <li>Each paddle face is photographed under a 4K digital microscope (Hayear 4K, or Lapsun 4K for the Enhance Echo; Inferno2 M3 and Cannon XPP were shot at a different zoom).</li>
     <li>Crystals and grit particles are picked out from the weave by their shape, brightness and color; thin, straight fiber highlights are filtered out so they are not counted as grit.</li>
     <li>Decorative flakes (for example Arronax's gold flakes) are kept flat.</li>
     <li>The result is rendered as a slowly rotating 3D surface.</li>
