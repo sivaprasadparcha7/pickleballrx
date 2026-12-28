@@ -123,17 +123,18 @@ SPIN = [
  ("Luzz Inferno M2", "Used 1 month+", 1745, 1780, {}),
 ]
 
-# Ball cannon results (rig used since 2026-12-28). Scaled to 40 mph, so never mix them into SPIN (ball machine, 37.5 mph).
+# Ball cannon results (rig used since 2026-12-28). Headline = adj_* (adjusted to 40 mph and 30 degrees, an estimate); avg/top are measured, scaled to 40 mph. So never mix them into SPIN (ball machine, 37.5 mph).
 CANNON = [
  dict(paddle="Mehau S6", xray="mehau-s6", date="Dec 28, 2026", shots=14, clean=12,
+      adj_avg=2050, adj_top=2100, adj_range="1,950 to 2,100",
       avg=1880, best5=1835, top=1905, median=1580, rebound=26.1, impact=27.7, launch=21, grip=0.44,
       image="assets/spin/mehau-s6-cannon.jpg", image_size=(1600, 2240),
-      est=[["Average of best 3 hits", "about 2,050 RPM"], ["Likely range for that average", "1,950 to 2,100 RPM"], ["Highest hit", "about 2,100 RPM"]],
       zones=[["Upper face, 2 to 3.5 in", 3, "1,757 RPM", "25.7 mph", "0.43"],
              ["Center, 3.5 to 7 in", 4, "1,765 RPM", "24.9 mph", "0.45"],
              ["Lower face, 7 to 10 in", 5, "1,062 RPM", "29.3 mph", "0.27"]],
-      text=["We fired a marked ball at the Mehau S6 from our ball cannon and filmed each hit at 960 frames per second. Scaled to a 40 mph ball, the best three hits averaged 1,880 RPM and the highest reached 1,905 RPM.",
-            "Hits on the upper and center face were consistent, averaging about 1,760 RPM. Hits low on the face, near the throat, spun about 40% less. We haven't confirmed why. It could be a smoother or printed area near the throat, or balls catching the edge."],
+      text=["We fired a marked ball at the Mehau S6 from our ball cannon and filmed each hit at 960 frames per second. Adjusted to 40 mph and 30°, the conditions in USA Pickleball's test, we estimate about 2,050 RPM for the best three hits and about 2,100 RPM for the highest.",
+            "The ball met the face at about 28°, a little more glancing than 30°. As measured, scaled to a 40 mph ball, the best three hits averaged 1,880 RPM and the highest reached 1,905 RPM.",
+            "Hits on the upper and center face were consistent, averaging about 1,760 RPM as measured. Hits low on the face, near the throat, spun about 40% less. We haven't confirmed why. It could be a smoother or printed area near the throat, or balls catching the edge."],
       notes=["14 shots: 12 clean hits, one clipped the tip and one missed. Those two are not counted.",
              "As shot, with the ball arriving at about 43 mph (41.6 to 44.9), the best 3 hits averaged 2,021 RPM and the highest was 2,066 RPM.",
              "The cannon's ball arrived carrying up to about 250 RPM of its own spin, which adds some hit-to-hit scatter.",

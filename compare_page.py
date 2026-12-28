@@ -16,7 +16,7 @@ def _cmp_rows(p):
         cols.append({
             "Leader Board": f"#{_LB_RANK[slug]}" if slug in _LB_RANK else "",
             "Swing weight": m["swingWeight"], "Twist weight": f'{m["twistWeight"]:.2f}', "Static weight": f'{m["staticWeightOz"]:.2f} oz',
-            "Average spin": f'{si["avg"]:,} RPM ({si["condition"][:1].lower() + si["condition"][1:]})' if si else f'{cn["avg"]:,} RPM (ball cannon, 40 mph)' if cn else "",
+            "Average spin": f'{si["avg"]:,} RPM ({si["condition"][:1].lower() + si["condition"][1:]})' if si else f'about {cn["adj_avg"]:,} RPM (ball cannon, adjusted to 40 mph and 30°)' if cn else "",
             "Arm Score": arm["score"] if arm else "",
             "Core": x["core"], "Edge ring": x["ring"], "Face": x["face"], "Shape": c["shape"],
             "Size": f'{d["lengthIn"]} x {d["widthIn"]} in', "Core thickness": f'{d["thicknessMm"]} mm', "Handle": f'{d["handleIn"]} in'})

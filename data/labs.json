@@ -516,6 +516,9 @@
    "date": "Dec 28, 2026",
    "shots": 14,
    "clean": 12,
+   "adj_avg": 2050,
+   "adj_top": 2100,
+   "adj_range": "1,950 to 2,100",
    "avg": 1880,
    "best5": 1835,
    "top": 1905,
@@ -528,20 +531,6 @@
    "image_size": [
     1600,
     2240
-   ],
-   "est": [
-    [
-     "Average of best 3 hits",
-     "about 2,050 RPM"
-    ],
-    [
-     "Likely range for that average",
-     "1,950 to 2,100 RPM"
-    ],
-    [
-     "Highest hit",
-     "about 2,100 RPM"
-    ]
    ],
    "zones": [
     [
@@ -567,8 +556,9 @@
     ]
    ],
    "text": [
-    "We fired a marked ball at the Mehau S6 from our ball cannon and filmed each hit at 960 frames per second. Scaled to a 40 mph ball, the best three hits averaged 1,880 RPM and the highest reached 1,905 RPM.",
-    "Hits on the upper and center face were consistent, averaging about 1,760 RPM. Hits low on the face, near the throat, spun about 40% less. We haven't confirmed why. It could be a smoother or printed area near the throat, or balls catching the edge."
+    "We fired a marked ball at the Mehau S6 from our ball cannon and filmed each hit at 960 frames per second. Adjusted to 40 mph and 30°, the conditions in USA Pickleball's test, we estimate about 2,050 RPM for the best three hits and about 2,100 RPM for the highest.",
+    "The ball met the face at about 28°, a little more glancing than 30°. As measured, scaled to a 40 mph ball, the best three hits averaged 1,880 RPM and the highest reached 1,905 RPM.",
+    "Hits on the upper and center face were consistent, averaging about 1,760 RPM as measured. Hits low on the face, near the throat, spun about 40% less. We haven't confirmed why. It could be a smoother or printed area near the throat, or balls catching the edge."
    ],
    "notes": [
     "14 shots: 12 clean hits, one clipped the tip and one missed. Those two are not counted.",

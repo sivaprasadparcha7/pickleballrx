@@ -462,7 +462,7 @@ def lb_card(i, row, star=True):
         r = next((x for x in LABS["spin"] + LABS["spin_extra"] if x["paddle"] == sp), None)
         if r: links.append(f'<a class="badge" href="spin.html#{_slug(sp)}">{r["avg"]:,} RPM</a>')
     cn = _cannon_for(xs)
-    if cn: links.append(f'<a class="badge" href="spin.html#{_slug(cn["paddle"])}">{cn["avg"]:,} RPM (cannon)</a>')
+    if cn: links.append(f'<a class="badge" href="spin.html#{_slug(cn["paddle"])}">~{cn["adj_avg"]:,} RPM (cannon)</a>')
     if gr: links.append(f'<a class="badge" href="grit.html#{_slug(gr)}">Grit</a>')
     if sc: links.append(f'<a class="badge" href="specs.html#{sc}">Specs</a>')
     arm = _arm_for(xs) if xs else _arm_for_spec(sc)
@@ -1136,7 +1136,7 @@ def lab_links(x):
         si = next((i for i in LABS["spin"] + LABS["spin_extra"] if i["paddle"] == sp), None)
         if si: out.append(f'<tr><th>Spin (Spin Lab)</th><td><a href="../spin.html#{slugify(sp)}">{si["avg"]:,} RPM average, {si["top"]:,} highest</a> <span class="muted">({e(si["condition"])})</span></td></tr>')
     cn = _cannon_for(x["slug"])
-    if cn: out.append(f'<tr><th>Spin (ball cannon)</th><td><a href="../spin.html#{slugify(cn["paddle"])}">{cn["avg"]:,} RPM average of best 3, {cn["top"]:,} highest</a> <span class="muted">(at 40 mph; not comparable with our ball machine results)</span></td></tr>')
+    if cn: out.append(f'<tr><th>Spin (ball cannon)</th><td><a href="../spin.html#{slugify(cn["paddle"])}">about {cn["adj_avg"]:,} RPM average of best 3, about {cn["adj_top"]:,} highest</a> <span class="muted">(estimate, adjusted to 40 mph and 30&deg;; measured {cn["avg"]:,} and {cn["top"]:,}; not comparable with our ball machine results)</span></td></tr>')
     return "".join(out)
 
 
@@ -1262,7 +1262,7 @@ def _xray_summary(x):
     si = _spin_for(x["slug"])
     if si: bits.append(f"In our Spin Lab it averaged {si['avg']:,} RPM (best {si['top']:,} RPM).")
     cn = _cannon_for(x["slug"])
-    if cn: bits.append(f"On our ball cannon at 40 mph, its best 3 hits averaged {cn['avg']:,} RPM (highest {cn['top']:,} RPM).")
+    if cn: bits.append(f"On our ball cannon, its best 3 hits averaged about {cn['adj_avg']:,} RPM adjusted to 40 mph and 30° (an estimate; {cn['avg']:,} RPM as measured).")
     a = _arm_for(x["slug"])
     if a: bits.append(f"Its Arm Score is {a['score']} (reference paddle = 100; higher is easier on the arm){' on a used paddle' if a.get('used') else ''}.")
     return " ".join(bits)
@@ -1583,11 +1583,17 @@ dur_blocks = "".join(dur_block(d) for d in LABS["durability"])
 detail_rows = "".join(f'<tr><td><strong>{e(r["paddle"])}</strong></td><td>{e(r["condition"])}</td><td>{e(r["avg"])}</td><td>{e(r["top"])}</td><td>{e(r["rebound"])}</td><td>{e(r["date"])}</td></tr>' + (f'<tr><td colspan="6" class="muted" style="font-size:.88rem">{e(r["note"])}</td></tr>' if r["note"] else "") for r in LABS["spin_detail"])
 def cannon_block(c):
     zones = "".join("<tr>" + "".join(f"<td>{e(str(v))}</td>" for v in z) + "</tr>" for z in c["zones"])
-    est = "".join(f"<tr><th>{e(k)}</th><td>{e(v)}</td></tr>" for k, v in c["est"])
     w, h = c["image_size"]
-    return (f'<div class="card" style="display:block;margin-top:20px"><h3>{e(c["paddle"])} spin: {c["avg"]:,} RPM</h3><p class="muted" style="margin-top:0">Tested {e(c["date"])}</p>'
+    return (f'<div class="card" style="display:block;margin-top:20px"><h3>{e(c["paddle"])} spin: about {c["adj_avg"]:,} RPM</h3><p class="muted" style="margin-top:0">Tested {e(c["date"])}</p>'
             + "".join(f'<p style="margin:12px 0">{e(t)}</p>' for t in c["text"])
-            + f"""<h4>Measured, scaled to a 40 mph ball</h4>
+            + f"""<h4>Adjusted to 40 mph and 30&deg; (estimate)</h4>
+  <table class="specs">
+    <tr><th>Average of best 3 hits</th><td><strong>about {c["adj_avg"]:,} RPM</strong></td></tr>
+    <tr><th>Likely range for that average</th><td>{c["adj_range"]} RPM</td></tr>
+    <tr><th>Highest hit</th><td>about {c["adj_top"]:,} RPM</td></tr>
+  </table>
+  <p class="muted" style="font-size:.9rem;margin-top:10px">Calculated from hits measured at {c["impact"]}&deg;, not measured at 30&deg;. USA Pickleball's limit is 2,100 RPM. We don't say whether a paddle passes or fails; only USA Pickleball's lab can.</p>
+  <h4 style="margin-top:22px">Measured, scaled to a 40 mph ball</h4>
   <table class="specs">
     <tr><th>Average of best 3 hits</th><td><strong>{c["avg"]:,} RPM</strong></td></tr>
     <tr><th>Average of best 5 hits</th><td>{c["best5"]:,} RPM</td></tr>
@@ -1599,18 +1605,15 @@ def cannon_block(c):
     <tr><th>Grip number, upper and center face</th><td>{c["grip"]}</td></tr>
   </table>
   <h4 style="margin-top:22px">Where the ball landed</h4>
-  <p class="muted" style="margin-top:0">Distance is measured along the face from the tip.</p>
+  <p class="muted" style="margin-top:0">Distance is measured along the face from the tip. These are measured figures, not adjusted for angle.</p>
   <div class="table-wrap" style="margin-top:10px"><table class="cmp" style="min-width:560px"><thead><tr><th>Zone</th><th>Hits</th><th>Spin, average</th><th>Rebound speed</th><th>Grip number</th></tr></thead><tbody>{zones}</tbody></table></div>
-  <h4 style="margin-top:22px">Estimate at 40 mph and 30&deg;</h4>
-  <p>USA Pickleball's spin test fires at 40 mph with a 30&deg; paddle angle, and its limit is 2,100 RPM. Our ball met the face at {c["impact"]}&deg;, so these figures are calculated, not measured. We don't say whether a paddle passes or fails; only USA Pickleball's lab can.</p>
-  <table class="specs" style="margin-top:12px">{est}</table>
   <ul class="muted" style="font-size:.9rem;margin-top:16px">{"".join(f"<li>{e(n)}</li>" for n in c["notes"])}</ul>
-  <figure style="margin:16px 0 0;max-width:760px"><a href="{c["image"]}"><img src="{c["image"]}" alt="{e(c["paddle"])} ball cannon spin test results card, with one hit shown every eighth frame" width="{w}" height="{h}" loading="lazy" style="width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff"></a><figcaption class="muted" style="font-size:.85rem;margin-top:6px">The results card. Tap to enlarge.</figcaption></figure></div>""")
-cannon_rows = "".join(f'<tr id="{slugify(c["paddle"])}" style="scroll-margin-top:90px"><td>{spin_thumb(c["paddle"])}<a href="xray/{c["xray"]}.html"><strong>{e(c["paddle"])}</strong></a></td><td class="num"><b>{c["avg"]:,}</b></td><td class="num">{c["top"]:,}</td><td>{c["rebound"]} mph</td><td>{e(c["date"])}</td></tr>' for c in LABS["cannon"])
+  <figure style="margin:16px 0 0;max-width:760px"><a href="{c["image"]}"><img src="{c["image"]}" alt="{e(c["paddle"])} ball cannon spin test results card, with one hit shown every eighth frame" width="{w}" height="{h}" loading="lazy" style="width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff"></a><figcaption class="muted" style="font-size:.85rem;margin-top:6px">The results card, showing the measured figures (not adjusted for angle). Tap to enlarge.</figcaption></figure></div>""")
+cannon_rows = "".join(f'<tr id="{slugify(c["paddle"])}" style="scroll-margin-top:90px"><td>{spin_thumb(c["paddle"])}<a href="xray/{c["xray"]}.html"><strong>{e(c["paddle"])}</strong></a></td><td class="num"><b>~{c["adj_avg"]:,}</b></td><td class="num">~{c["adj_top"]:,}</td><td class="num">{c["avg"]:,}</td><td>{c["rebound"]} mph</td><td>{e(c["date"])}</td></tr>' for c in LABS["cannon"])
 cannon_section = f"""<section id="ball-cannon">
   <h2>Ball cannon spin results</h2>
-  <p class="section-lead">Our new rig fires the ball from a cannon, and results are scaled to a 40 mph ball. <strong>Don't compare these with the ball machine table above.</strong> The setup is different, so this is its own list.</p>
-  <div class="table-wrap"><table class="cmp" style="min-width:560px"><thead><tr><th>Paddle</th><th>Spin, average of best 3 (RPM)</th><th>Highest hit</th><th>Rebound speed</th><th>Test date</th></tr></thead><tbody>{cannon_rows}</tbody></table></div>
+  <p class="section-lead">Our new rig fires the ball from a cannon, and spin is adjusted to a 40 mph ball at 30&deg;. The adjusted figures are estimates. <strong>Don't compare these with the ball machine table above.</strong> The setup is different, so this is its own list.</p>
+  <div class="table-wrap"><table class="cmp" style="min-width:560px"><thead><tr><th>Paddle</th><th>Adjusted spin, best 3 (RPM)</th><th>Adjusted highest hit</th><th>Measured, best 3</th><th>Rebound speed</th><th>Test date</th></tr></thead><tbody>{cannon_rows}</tbody></table></div>
   {"".join(cannon_block(c) for c in LABS["cannon"])}
 </section>"""
 write("spin.html", page("Pickleball Paddle Spin Test Results: RPM Rankings | Pickleball Rx", f"""
@@ -1618,7 +1621,7 @@ write("spin.html", page("Pickleball Paddle Spin Test Results: RPM Rankings | Pic
   <span class="tag">Spin Lab</span>
   <h1>Pickleball paddle spin, measured at <em>960 frames per second</em>.</h1>
   <p>We test a paddle, play it, then test it again. {len(spin_all) + len(LABS["spin_extra"]) + len(LABS["cannon"])} paddles measured so far, and {len(LABS["durability"])} re-tested after weeks or months of play.</p>
-  <p><strong>New:</strong> <a href="#ball-cannon" style="color:var(--yellow)">{e(LABS["cannon"][-1]["paddle"])} on our ball cannon, {LABS["cannon"][-1]["avg"]:,} RPM</a></p>
+  <p><strong>New:</strong> <a href="#ball-cannon" style="color:var(--yellow)">{e(LABS["cannon"][-1]["paddle"])} on our ball cannon, about {LABS["cannon"][-1]["adj_avg"]:,} RPM adjusted</a></p>
 </div></div></section>
 <div class="wrap">
 <section id="ball-machine">
@@ -1647,7 +1650,7 @@ write("spin.html", page("Pickleball Paddle Spin Test Results: RPM Rankings | Pic
 <section id="method">
   <h2>How the tests work</h2>
   <h3>Ball cannon</h3>
-  <p>The paddle is clamped in a vise, tilted 61&deg; from vertical, and a marked ball is fired at it from a cannon. We film from the side on a GoPro, 1080p at 960 frames per second, and read the spin frame by frame from the black lines on the ball. Every result is scaled to a 40 mph incoming ball.</p>
+  <p>The paddle is clamped in a vise, tilted 61&deg; from vertical, and a marked ball is fired at it from a cannon. We film from the side on a GoPro, 1080p at 960 frames per second, and read the spin frame by frame from the black lines on the ball. Measured results are scaled to a 40 mph incoming ball. The headline number is then adjusted to a 30&deg; impact angle, which makes it an estimate.</p>
   <h3 style="margin-top:24px">Ball machine</h3>
   <table class="specs">
     <tr><th>Paddle</th><td>Clamped in a vise, tilted back about 30 to 35&deg; from vertical</td></tr>
@@ -2123,7 +2126,7 @@ def _code_results(x):
     m = next((c["measured"] for c in SPECS if SPEC_LINKS.get(c["id"], (None,))[0] == x["slug"]), None)
     si, a = _spin_for(x["slug"]), _arm_for(x["slug"])
     cn = _cannon_for(x["slug"])
-    cells = [f'{si["avg"]:,} RPM' if si else f'{cn["avg"]:,} RPM (ball cannon)' if cn else "", str(m["swingWeight"]) if m else "", f'{m["twistWeight"]:.2f}' if m else "", str(a["score"]) if a else ""]
+    cells = [f'{si["avg"]:,} RPM' if si else f'about {cn["adj_avg"]:,} RPM (ball cannon, adjusted)' if cn else "", str(m["swingWeight"]) if m else "", f'{m["twistWeight"]:.2f}' if m else "", str(a["score"]) if a else ""]
     return f'<tr><td><a href="xray/{x["slug"]}.html">{e(x["name"])}</a>{" (not USAP approved)" if x["slug"].startswith("grit-e1") else ""}</td>' + "".join(f"<td>{v or '&ndash;'}</td>" for v in cells) + "</tr>"
 
 
