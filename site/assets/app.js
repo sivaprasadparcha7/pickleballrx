@@ -353,3 +353,8 @@
   }, { rootMargin: '200px 0px', threshold: 0.25 });
   vids.forEach(function (v) { io.observe(v); });
 })();
+
+/* ---------- Visitor counter: count taps on shop links (does nothing while the counter is off) ---------- */
+document.querySelectorAll('a[rel~="sponsored"]').forEach(function (a) {
+  a.setAttribute('data-goatcounter-click', 'shop-' + a.hostname.replace(/^www\./, ''));
+});

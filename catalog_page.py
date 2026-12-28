@@ -64,7 +64,7 @@ _bopts = "".join(f'<option>{e(b["brand"])}</option>' for b in CAT["brands"] if b
 _sopts = "".join(f'<option value="{e(s.lower())}">{e(s)}</option>' for s in sorted(_shapes))
 _checked = CAT["checked"]
 
-write("paddles.html", page("Paddle database: every paddle by brand | Pickleball Rx", f'''
+write("paddles.html", page("Pickleball Paddle Database: Every Paddle by Brand | Pickleball Rx", f'''
 <div class="wrap"><section>
   <h1 class="page-title">Paddle database</h1>
   <p class="section-lead">{_n} paddles from {_nb} brands, with the key specs each brand lists. Tap a paddle's name to open its page on the brand's website. The {_nt} paddles marked <b>Tested by us</b> link to our X-ray and Grit Lab results.</p>
