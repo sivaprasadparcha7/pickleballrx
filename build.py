@@ -437,6 +437,11 @@ def arm_anchor(a):
     return "arm-" + re.sub(r"[^a-z0-9]+", "-", a["paddle"].lower()).strip("-")
 
 
+def _cannon_for(slug):
+    """Ball cannon spin result for an X-ray slug. Not comparable with the ball machine table, so always label it."""
+    return next((c for c in LABS["cannon"] if c["xray"] == slug), None) if slug else None
+
+
 def lb_card(i, row, star=True):
     brand, model, xs, sp, gr, sc, note = row
     # Thumbnail: prefer a real paddle photo (assets/paddles/<brand-model>.jpg), else the X-ray, else the grit scan.
@@ -456,6 +461,8 @@ def lb_card(i, row, star=True):
     if sp:
         r = next((x for x in LABS["spin"] + LABS["spin_extra"] if x["paddle"] == sp), None)
         if r: links.append(f'<a class="badge" href="spin.html#{_slug(sp)}">{r["avg"]:,} RPM</a>')
+    cn = _cannon_for(xs)
+    if cn: links.append(f'<a class="badge" href="spin.html#{_slug(cn["paddle"])}">~{cn["adj_avg"]:,} RPM (cannon)</a>')
     if gr: links.append(f'<a class="badge" href="grit.html#{_slug(gr)}">Grit</a>')
     if sc: links.append(f'<a class="badge" href="specs.html#{sc}">Specs</a>')
     arm = _arm_for(xs) if xs else _arm_for_spec(sc)
@@ -659,7 +666,7 @@ write("index.html", page("Pickleball Rx | The Wikipedia of Pickleball Paddles", 
 <div class="stats"><div class="wrap">
   <div class="stat"><b>{n_x}</b><span>paddles X-rayed</span></div>
   <div class="stat"><b>{len(LABS["grit"])}</b><span>paddle faces under the microscope</span></div>
-  <div class="stat"><b>{len(LABS["spin"]) + len(LABS["spin_extra"])}</b><span>paddles spin-tested at 960 fps</span></div>
+  <div class="stat"><b>{len(LABS["spin"]) + len(LABS["spin_extra"]) + len(LABS["cannon"])}</b><span>paddles spin-tested at 960 fps</span></div>
   <div class="stat"><b>{len(LABS["durability"])}</b><span>spin durability re-tests</span></div>
 </div></div>
 <div class="wrap">
@@ -742,7 +749,7 @@ write("index.html", page("Pickleball Rx | The Wikipedia of Pickleball Paddles", 
   <div class="tools">
     <a class="tool" href="lab.html"><div class="ico">X</div><h3>X-Ray Rx</h3><p>Core, perimeter ring, inserts and handle, labeled from the X-ray for {n_x} paddles.</p><span class="go">See inside &rarr;</span></a>
     <a class="tool" href="grit.html"><div class="ico">&micro;</div><h3>Grit Lab</h3><p>{len(LABS["grit"])} paddle faces under a 4K microscope, plus wear studies after months of play.</p><span class="go">See the grit &rarr;</span></a>
-    <a class="tool" href="spin.html"><div class="ico">RPM</div><h3>Spin Lab</h3><p>Same rig, same ball machine, 960 frames per second. Test, play, then test again.</p><span class="go">See spin results &rarr;</span></a>
+    <a class="tool" href="spin.html"><div class="ico">RPM</div><h3>Spin Lab</h3><p>Ball machine and ball cannon tests at 960 frames per second. Test, play, then test again.</p><span class="go">See spin results &rarr;</span></a>
     <a class="tool" href="specs.html"><div class="ico">SW</div><h3>Spec Lab</h3><p>Swing weight, twist weight and static weight, measured ourselves for {len(SPECS)} paddles.</p><span class="go">See the specs &rarr;</span></a>
     <a class="tool" href="arm-score.html"><div class="ico">ARM</div><h3>Arm &amp; Elbow Score</h3><p>Sensors on the wrist and elbow measure how much of each hit reaches your arm. {len(VIB["arm"])} paddles scored so far.</p><span class="go">See the Arm Scores &rarr;</span></a>
   </div>
@@ -1128,6 +1135,8 @@ def lab_links(x):
     if sp:
         si = next((i for i in LABS["spin"] + LABS["spin_extra"] if i["paddle"] == sp), None)
         if si: out.append(f'<tr><th>Spin (Spin Lab)</th><td><a href="../spin.html#{slugify(sp)}">{si["avg"]:,} RPM average, {si["top"]:,} highest</a> <span class="muted">({e(si["condition"])})</span></td></tr>')
+    cn = _cannon_for(x["slug"])
+    if cn: out.append(f'<tr><th>Spin (ball cannon)</th><td><a href="../spin.html#{slugify(cn["paddle"])}">about {cn["adj_avg"]:,} RPM average of best 3, about {cn["adj_top"]:,} highest</a> <span class="muted">(estimate, adjusted to 40 mph and 30&deg;; measured {cn["avg"]:,} and {cn["top"]:,}; not comparable with our ball machine results)</span></td></tr>')
     return "".join(out)
 
 
@@ -1226,7 +1235,7 @@ def _xray_labs(x):
     """Short names of the tests this paddle has results for, for its page title."""
     out = []
     if any(SPEC_LINKS.get(c["id"], (None,))[0] == x["slug"] for c in SPECS): out.append("Swing Weight")
-    if _spin_for(x["slug"]): out.append("Spin")
+    if _spin_for(x["slug"]) or _cannon_for(x["slug"]): out.append("Spin")
     if _arm_for(x["slug"]): out.append("Arm Score")
     return out
 
@@ -1252,6 +1261,8 @@ def _xray_summary(x):
     if x.get("weight"): bits.append(f"Weight: {x['weight']}.")
     si = _spin_for(x["slug"])
     if si: bits.append(f"In our Spin Lab it averaged {si['avg']:,} RPM (best {si['top']:,} RPM).")
+    cn = _cannon_for(x["slug"])
+    if cn: bits.append(f"On our ball cannon, its best 3 hits averaged about {cn['adj_avg']:,} RPM adjusted to 40 mph and 30° (an estimate; {cn['avg']:,} RPM as measured).")
     a = _arm_for(x["slug"])
     if a: bits.append(f"Its Arm Score is {a['score']} (reference paddle = 100; higher is easier on the arm){' on a used paddle' if a.get('used') else ''}.")
     return " ".join(bits)
@@ -1570,15 +1581,51 @@ def dur_block(d):
     return f'<div class="card" id="dur-{slugify(d["paddle"])}" style="display:block">{img}<h3>{e(d["paddle"])} <span style="color:{"var(--good)" if d["good"] else "#b45309"};font-size:.9rem">&middot; {e(d["verdict"])}</span></h3>{t}<ul style="margin:0;padding-left:20px">' + "".join(f"<li>{e(n)}</li>" for n in d["notes"]) + f"</ul>{fig}</div>"
 dur_blocks = "".join(dur_block(d) for d in LABS["durability"])
 detail_rows = "".join(f'<tr><td><strong>{e(r["paddle"])}</strong></td><td>{e(r["condition"])}</td><td>{e(r["avg"])}</td><td>{e(r["top"])}</td><td>{e(r["rebound"])}</td><td>{e(r["date"])}</td></tr>' + (f'<tr><td colspan="6" class="muted" style="font-size:.88rem">{e(r["note"])}</td></tr>' if r["note"] else "") for r in LABS["spin_detail"])
+def cannon_block(c):
+    zones = "".join("<tr>" + "".join(f"<td>{e(str(v))}</td>" for v in z) + "</tr>" for z in c["zones"])
+    w, h = c["image_size"]
+    return (f'<div class="card" style="display:block;margin-top:20px"><h3>{e(c["paddle"])} spin: about {c["adj_avg"]:,} RPM</h3><p class="muted" style="margin-top:0">Tested {e(c["date"])}</p>'
+            + "".join(f'<p style="margin:12px 0">{e(t)}</p>' for t in c["text"])
+            + f"""<h4>Adjusted to 40 mph and 30&deg; (estimate)</h4>
+  <table class="specs">
+    <tr><th>Average of best 3 hits</th><td><strong>about {c["adj_avg"]:,} RPM</strong></td></tr>
+    <tr><th>Likely range for that average</th><td>{c["adj_range"]} RPM</td></tr>
+    <tr><th>Highest hit</th><td>about {c["adj_top"]:,} RPM</td></tr>
+  </table>
+  <p class="muted" style="font-size:.9rem;margin-top:10px">Calculated from hits measured at {c["impact"]}&deg;, not measured at 30&deg;. USA Pickleball's limit is 2,100 RPM. We don't say whether a paddle passes or fails; only USA Pickleball's lab can.</p>
+  <h4 style="margin-top:22px">Measured, scaled to a 40 mph ball</h4>
+  <table class="specs">
+    <tr><th>Average of best 3 hits</th><td><strong>{c["avg"]:,} RPM</strong></td></tr>
+    <tr><th>Average of best 5 hits</th><td>{c["best5"]:,} RPM</td></tr>
+    <tr><th>Highest hit</th><td>{c["top"]:,} RPM</td></tr>
+    <tr><th>Middle hit (median of {c["clean"]})</th><td>{c["median"]:,} RPM</td></tr>
+    <tr><th>Rebound speed (median)</th><td>{c["rebound"]} mph</td></tr>
+    <tr><th>Impact angle, ball to face</th><td>{c["impact"]}&deg;</td></tr>
+    <tr><th>Launch angle off the face</th><td>about {c["launch"]}&deg;</td></tr>
+    <tr><th>Grip number, upper and center face</th><td>{c["grip"]}</td></tr>
+  </table>
+  <h4 style="margin-top:22px">Where the ball landed</h4>
+  <p class="muted" style="margin-top:0">Distance is measured along the face from the tip. These are measured figures, not adjusted for angle.</p>
+  <div class="table-wrap" style="margin-top:10px"><table class="cmp" style="min-width:560px"><thead><tr><th>Zone</th><th>Hits</th><th>Spin, average</th><th>Rebound speed</th><th>Grip number</th></tr></thead><tbody>{zones}</tbody></table></div>
+  <ul class="muted" style="font-size:.9rem;margin-top:16px">{"".join(f"<li>{e(n)}</li>" for n in c["notes"])}</ul>
+  <figure style="margin:16px 0 0;max-width:760px"><a href="{c["image"]}"><img src="{c["image"]}" alt="{e(c["paddle"])} ball cannon spin test results card, with one hit shown every eighth frame" width="{w}" height="{h}" loading="lazy" style="width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff"></a><figcaption class="muted" style="font-size:.85rem;margin-top:6px">The results card, showing the measured figures (not adjusted for angle). Tap to enlarge.</figcaption></figure></div>""")
+cannon_rows = "".join(f'<tr id="{slugify(c["paddle"])}" style="scroll-margin-top:90px"><td>{spin_thumb(c["paddle"])}<a href="xray/{c["xray"]}.html"><strong>{e(c["paddle"])}</strong></a></td><td class="num"><b>~{c["adj_avg"]:,}</b></td><td class="num">~{c["adj_top"]:,}</td><td class="num">{c["avg"]:,}</td><td>{c["rebound"]} mph</td><td>{e(c["date"])}</td></tr>' for c in LABS["cannon"])
+cannon_section = f"""<section id="ball-cannon">
+  <h2>Ball cannon spin results</h2>
+  <p class="section-lead">Our new rig fires the ball from a cannon, and spin is adjusted to a 40 mph ball at 30&deg;. The adjusted figures are estimates. <strong>Don't compare these with the ball machine table above.</strong> The setup is different, so this is its own list.</p>
+  <div class="table-wrap"><table class="cmp" style="min-width:560px"><thead><tr><th>Paddle</th><th>Adjusted spin, best 3 (RPM)</th><th>Adjusted highest hit</th><th>Measured, best 3</th><th>Rebound speed</th><th>Test date</th></tr></thead><tbody>{cannon_rows}</tbody></table></div>
+  {"".join(cannon_block(c) for c in LABS["cannon"])}
+</section>"""
 write("spin.html", page("Pickleball Paddle Spin Test Results: RPM Rankings | Pickleball Rx", f"""
 <section class="hero" style="padding:44px 0"><div class="wrap" style="grid-template-columns:1fr"><div>
   <span class="tag">Spin Lab</span>
-  <h1>Same rig, same ball machine, <em>960 frames per second</em>.</h1>
-  <p>We test a paddle, play it, then test it again. {len(spin_all) + len(LABS["spin_extra"])} paddles measured so far, and {len(LABS["durability"])} re-tested after weeks or months of play.</p>
+  <h1>Pickleball paddle spin, measured at <em>960 frames per second</em>.</h1>
+  <p>We test a paddle, play it, then test it again. {len(spin_all) + len(LABS["spin_extra"]) + len(LABS["cannon"])} paddles measured so far, and {len(LABS["durability"])} re-tested after weeks or months of play.</p>
+  <p><strong>New:</strong> <a href="#ball-cannon" style="color:var(--yellow)">{e(LABS["cannon"][-1]["paddle"])} on our ball cannon, about {LABS["cannon"][-1]["adj_avg"]:,} RPM adjusted</a></p>
 </div></div></section>
 <div class="wrap">
-<section>
-  <div class="section-head"><div><h2>Spin results, all paddles</h2><p class="section-lead">Spin average is the average of each paddle's best hits, scaled to a 37.5 mph incoming ball. Updated {LABS["updated"]}.</p></div></div>
+<section id="ball-machine">
+  <div class="section-head"><div><h2>Ball machine spin results</h2><p class="section-lead">Same rig, same ball machine for every paddle in this table. Spin average is the average of each paddle's best hits, scaled to a 37.5 mph incoming ball. Updated {LABS["updated"]}.</p></div></div>
   <div class="table-wrap"><table class="db" style="min-width:600px"><thead><tr><th>#</th><th>Paddle</th><th>Spin, average (RPM)</th><th>Highest hit</th></tr></thead><tbody>{spin_rows}</tbody></table></div>
   <ul class="muted" style="font-size:.9rem;margin-top:12px">
     <li>Grit E1 TW and E1 CW are recreational-play paddles that are <strong>not USA Pickleball approved</strong>. They're shown for reference only, and are the highest spin recorded on this rig.</li>
@@ -1589,6 +1636,7 @@ write("spin.html", page("Pickleball Paddle Spin Test Results: RPM Rankings | Pic
   <h3 style="margin-top:24px">Also tested</h3>
   <div class="table-wrap"><table class="cmp" style="min-width:640px"><thead><tr><th>Paddle</th><th>Condition</th><th>Spin, average</th><th>Highest hit</th><th>Note</th></tr></thead><tbody>{extra_rows}</tbody></table></div>
 </section>
+{cannon_section}
 <section>
   <h2>Does the spin last?</h2>
   <p class="section-lead">The same paddles, re-tested after real play.</p>
@@ -1600,7 +1648,10 @@ write("spin.html", page("Pickleball Paddle Spin Test Results: RPM Rankings | Pic
   <div class="table-wrap"><table class="cmp" style="min-width:680px"><thead><tr><th>Paddle</th><th>Condition</th><th>Spin, average</th><th>Highest hit</th><th>Rebound speed</th><th>Test date</th></tr></thead><tbody>{detail_rows}</tbody></table></div>
 </section>
 <section id="method">
-  <h2>How the test works</h2>
+  <h2>How the tests work</h2>
+  <h3>Ball cannon</h3>
+  <p>The paddle is clamped in a vise, tilted 61&deg; from vertical, and a marked ball is fired at it from a cannon. We film from the side on a GoPro, 1080p at 960 frames per second, and read the spin frame by frame from the black lines on the ball. Measured results are scaled to a 40 mph incoming ball. The headline number is then adjusted to a 30&deg; impact angle, which makes it an estimate.</p>
+  <h3 style="margin-top:24px">Ball machine</h3>
   <table class="specs">
     <tr><th>Paddle</th><td>Clamped in a vise, tilted back about 30 to 35&deg; from vertical</td></tr>
     <tr><th>Ball feed</th><td>Rallie ball machine, about 34 to 39 mph at the paddle</td></tr>
@@ -1618,12 +1669,12 @@ write("spin.html", page("Pickleball Paddle Spin Test Results: RPM Rankings | Pic
     <li>This is a static rig with no swing, so on-court spin will be higher and varies by player. It's a tool for comparing paddles with each other and with themselves over time.</li>
     <li>It is not an official USA Pickleball test. <a href="disclaimers.html#spin">Disclaimers</a>.</li>
     <li>One sample of each paddle was tested. Paddles were tested on different days and have different use histories.</li>
-    <li>Where the ball lands on the face changes the result: the lower-middle of the face spins the most, the tip the least.</li>
+    <li>Where the ball lands on the face changes the result. On the ball machine rig, the lower-middle of the face spins the most, the tip the least.</li>
     <li>Results are adjusted for ball speed but not for small differences in impact angle between sessions. The rig was re-set during October 2026, and numbers from different setups aren't directly comparable.</li>
   </ul>
 </section>
-<section style="padding-top:0"><div class="note"><strong>Disclosures.</strong> Evolv requested the CarbonSkyn durability testing and provided the three Origin paddles. The Grit E2CF paddles were provided by the owner of Grit. Pickleball RX has discount codes with some brands (including Arronax, Bread &amp; Butter, Evolv, Gearbox, Holbrook, Luzz, MARK, Pakle and RPM) and earns commission on code or link purchases. Brands have no input into the results. Static-rig numbers from one setup; not an official USA Pickleball test.</div></section>
-</div>""", 0, "spin", desc="Pickleball paddle spin test results: RPM measured at 960 fps on the same rig and ball machine, plus spin durability re-tests after weeks of play.", crumbs=[("Spin Lab", None)]))
+<section style="padding-top:0"><div class="note"><strong>Disclosures.</strong> Evolv requested the CarbonSkyn durability testing and provided the three Origin paddles. The Grit E2CF paddles were provided by the owner of Grit. Mehau sent us the S6. Pickleball RX has discount codes with some brands (including Arronax, Bread &amp; Butter, Evolv, Gearbox, Holbrook, Luzz, MARK, Mehau, Pakle and RPM) and earns commission on code or link purchases. Brands have no input into the results. Static-rig numbers from one setup; not an official USA Pickleball test.</div></section>
+</div>""", 0, "spin", desc="Pickleball paddle spin test results: RPM measured at 960 fps on our ball machine and ball cannon rigs, plus spin durability re-tests after weeks of play.", crumbs=[("Spin Lab", None)]))
 
 # ---------- Spec Lab ----------
 def spec_row(c):
@@ -1632,6 +1683,8 @@ def spec_row(c):
     links = []
     if xs: links.append(f'<a class="badge" href="xray/{xs}.html">X-ray</a>')
     if sp: links.append(f'<a class="badge" href="spin.html#{slugify(sp)}">Spin</a>')
+    cn = _cannon_for(xs)
+    if cn: links.append(f'<a class="badge" href="spin.html#{slugify(cn["paddle"])}">Spin</a>')
     if gr: links.append(f'<a class="badge" href="grit.html#{slugify(gr)}">Grit</a>')
     arm = _arm_for(xs) if xs else _arm_for_spec(c["id"])
     if arm: links.append(f'<a class="badge" href="arm-score.html#{arm_anchor(arm)}">Arm Score</a>')
@@ -2072,7 +2125,8 @@ def _code_results(x):
     """This paddle's own numbers from our labs, one table row."""
     m = next((c["measured"] for c in SPECS if SPEC_LINKS.get(c["id"], (None,))[0] == x["slug"]), None)
     si, a = _spin_for(x["slug"]), _arm_for(x["slug"])
-    cells = [f'{si["avg"]:,} RPM' if si else "", str(m["swingWeight"]) if m else "", f'{m["twistWeight"]:.2f}' if m else "", str(a["score"]) if a else ""]
+    cn = _cannon_for(x["slug"])
+    cells = [f'{si["avg"]:,} RPM' if si else f'about {cn["adj_avg"]:,} RPM (ball cannon, adjusted)' if cn else "", str(m["swingWeight"]) if m else "", f'{m["twistWeight"]:.2f}' if m else "", str(a["score"]) if a else ""]
     return f'<tr><td><a href="xray/{x["slug"]}.html">{e(x["name"])}</a>{" (not USAP approved)" if x["slug"].startswith("grit-e1") else ""}</td>' + "".join(f"<td>{v or '&ndash;'}</td>" for v in cells) + "</tr>"
 
 
@@ -2164,7 +2218,7 @@ write("disclaimers.html", page("Disclaimers | Pickleball Rx", f'''
   </ul>
 
   <h2 id="spin">Spin Lab</h2>
-  <p>Spin numbers come from our own static rig: the same ball machine and setup, filmed at 960 frames per second. It is not an official USA Pickleball test. Results depend on the ball, the impact angle and where the ball hits the face, so treat small gaps between paddles as a tie, and compare paddles within our table rather than against other testers' numbers.</p>
+  <p>Spin numbers come from our own static rigs, filmed at 960 frames per second. The ball machine table and the ball cannon table use different setups and are not comparable with each other. This is not an official USA Pickleball test. Results depend on the ball, the impact angle and where the ball hits the face, so treat small gaps between paddles as a tie, and compare paddles within one table rather than against other testers' numbers.</p>
 
   <h2 id="xray">X-Ray Rx</h2>
   <p>X-ray labels (core, perimeter ring, inserts, handle) are our interpretation of the X-ray image. They are not a cutaway, and brands have not confirmed them. Ring widths and other measurements taken from an X-ray are estimates.</p>

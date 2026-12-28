@@ -123,6 +123,25 @@ SPIN = [
  ("Luzz Inferno M2", "Used 1 month+", 1745, 1780, {}),
 ]
 
+# Ball cannon results (rig used since 2026-12-28). Headline = adj_* (adjusted to 40 mph and 30 degrees, an estimate); avg/top are measured, scaled to 40 mph. So never mix them into SPIN (ball machine, 37.5 mph).
+CANNON = [
+ dict(paddle="Mehau S6", xray="mehau-s6", date="Dec 28, 2026", shots=14, clean=12,
+      adj_avg=2050, adj_top=2100, adj_range="1,950 to 2,100",
+      avg=1880, best5=1835, top=1905, median=1580, rebound=26.1, impact=27.7, launch=21, grip=0.44,
+      image="assets/spin/mehau-s6-cannon.jpg", image_size=(1600, 2240),
+      zones=[["Upper face, 2 to 3.5 in", 3, "1,757 RPM", "25.7 mph", "0.43"],
+             ["Center, 3.5 to 7 in", 4, "1,765 RPM", "24.9 mph", "0.45"],
+             ["Lower face, 7 to 10 in", 5, "1,062 RPM", "29.3 mph", "0.27"]],
+      text=["We fired a marked ball at the Mehau S6 from our ball cannon and filmed each hit at 960 frames per second. Adjusted to 40 mph and 30°, the conditions in USA Pickleball's test, we estimate about 2,050 RPM for the best three hits and about 2,100 RPM for the highest.",
+            "The ball met the face at about 28°, a little more glancing than 30°. As measured, scaled to a 40 mph ball, the best three hits averaged 1,880 RPM and the highest reached 1,905 RPM.",
+            "Hits on the upper and center face were consistent, averaging about 1,760 RPM as measured. Hits low on the face, near the throat, spun about 40% less. We haven't confirmed why. It could be a smoother or printed area near the throat, or balls catching the edge."],
+      notes=["14 shots: 12 clean hits, one clipped the tip and one missed. Those two are not counted.",
+             "As shot, with the ball arriving at about 43 mph (41.6 to 44.9), the best 3 hits averaged 2,021 RPM and the highest was 2,066 RPM.",
+             "The cannon's ball arrived carrying up to about 250 RPM of its own spin, which adds some hit-to-hit scatter.",
+             "Speeds use the ball's own width as the ruler, cross-checked against a tape measure in frame (agreement within about 2%).",
+             "Paddle condition (new or used, hours of play) was not recorded for this test."]),
+]
+
 DURABILITY = [
  dict(paddle="Pop N Rush", time="50+ hours of play", result="2,025 new → 1,895 forehand, 1,970 backhand after 50+ hours (spin average)", verdict="Held: forehand −6%, backhand −3%", good=True,
       image="assets/spin/pop-n-rush-durability.jpg", image_size=(1600, 2129),
@@ -189,6 +208,6 @@ json.dump(dict(grit=[dict(name=n, surface=s) for n, s in GRIT],
                spin_extra=[dict(paddle="Zcebra Gazelle", condition="Used 6 months", avg=1640, top=1705, note="Shot on a different day's setup; no new-paddle baseline, so no durability claim")],
                spin_detail=[dict(paddle="Arronax Boost", condition="New", avg="1,990 (best 5)", top="2,055", rebound="19.8 mph", date="Nov 16", note="Shot about 2° steeper than the standard angle, which favors spin. At the standard angle the estimate is about 1,800–1,850."),
                             dict(paddle="Bread & Butter Loco 2 Elongated", condition="Brand new", avg="1,760 (best 5)", top="1,905", rebound="20.6 mph", date="Nov 13", note="")],
-               durability=DURABILITY, updated="2026-12-12"),
+               cannon=CANNON, durability=DURABILITY, updated="2026-12-12"),
           open(os.path.join(D, "labs.json"), "w"), indent=1, ensure_ascii=False)
 print(len(GRIT), "grit,", len(SPIN), "spin")
