@@ -255,7 +255,7 @@ def page(title, body, depth=0, current="", desc=SITE_DESC, image=None, image_alt
     <div><img src="{r}assets/logo.svg?v={ASSET_V}" alt="Pickleball Rx" width="129" height="50" style="height:50px;width:auto;margin-bottom:10px">
       <p style="margin:0"><strong>{e(TAGLINE)}.</strong> Paddle reviews that look inside the paddle: X-rays, microscope images, measured specs and on-court video.</p><p style="margin:8px 0 0">Built by Siva.</p></div>
     <div><h4>Tools</h4><ul><li><a href="{r}finder.html">Paddle finder</a></li>{f'<li><a href="{r}compare.html">Compare</a></li>' if HAS_REAL else ""}<li><a href="{r}paddles.html">Database</a></li></ul></div>
-    <div><h4>Learn</h4><ul><li><a href="{r}guide.html">Buying guide</a></li><li><a href="{r}lab.html">X-Ray Rx</a></li><li><a href="{r}grit.html">Grit Lab</a></li><li><a href="{r}spin.html">Spin Lab</a></li><li><a href="{r}specs.html">Spec Lab</a></li><li><a href="{r}arm-score.html">Arm &amp; Elbow Score</a></li><li><a href="{r}best-pickleball-paddles-for-tennis-elbow.html">Paddles for tennis elbow</a></li><li><a href="{r}best.html">Our top picks</a></li><li><a href="{r}pros.html">What the pros play</a></li><li><a href="{r}grit-pickleball.html">Brand spotlight: Grit</a></li><li><a href="{r}evolv-pickleball.html">Brand spotlight: Evolv</a></li><li><a href="{r}gearbox-pickleball.html">Brand spotlight: Gearbox</a></li><li><a href="{r}flik-pickleball.html">Brand spotlight: FLiK</a></li><li><a href="{r}witness-pickleball.html">Brand spotlight: Witness</a></li><li><a href="{r}about.html">How we test</a></li><li><a href="{r}disclaimers.html">Disclaimers</a></li></ul></div>
+    <div><h4>Learn</h4><ul><li><a href="{r}guide.html">Buying guide</a></li><li><a href="{r}lab.html">X-Ray Rx</a></li><li><a href="{r}grit.html">Grit Lab</a></li><li><a href="{r}spin.html">Spin Lab</a></li><li><a href="{r}specs.html">Spec Lab</a></li><li><a href="{r}arm-score.html">Arm &amp; Elbow Score</a></li><li><a href="{r}best-pickleball-paddles-for-tennis-elbow.html">Paddles for tennis elbow</a></li><li><a href="{r}best.html">Our top picks</a></li><li><a href="{r}paddle-comparisons.html">Paddle comparisons</a></li><li><a href="{r}pros.html">What the pros play</a></li><li><a href="{r}grit-pickleball.html">Brand spotlight: Grit</a></li><li><a href="{r}evolv-pickleball.html">Brand spotlight: Evolv</a></li><li><a href="{r}gearbox-pickleball.html">Brand spotlight: Gearbox</a></li><li><a href="{r}flik-pickleball.html">Brand spotlight: FLiK</a></li><li><a href="{r}witness-pickleball.html">Brand spotlight: Witness</a></li><li><a href="{r}about.html">How we test</a></li><li><a href="{r}disclaimers.html">Disclaimers</a></li></ul></div>
     <div><h4>Follow</h4><ul><li><a href="{YOUTUBE}" rel="noopener">YouTube</a></li><li><a href="{INSTAGRAM}" rel="noopener">Instagram</a></li><li><a href="{r}about.html#contact">Contact</a></li></ul></div>
   </div>
   <p class="legal">&copy; 2026 PickleballRx.org &middot; <a href="{r}disclaimers.html">Disclaimers</a> &middot; Pickleball RX earns commission on some discount codes. Brands have no input into results.</p>
@@ -1210,6 +1210,12 @@ TENNIS_ELBOW = "best-pickleball-paddles-for-tennis-elbow.html"
 BRAND_SPOTLIGHT = {"Grit": "grit-pickleball.html", "Evolv": "evolv-pickleball.html", "Gearbox": "gearbox-pickleball.html", "FLiK": "flik-pickleball.html", "Witness": "witness-pickleball.html"}
 
 
+_cmp_data = json.load(open(os.path.join(ROOT, "data", "comparisons.json")))
+COMPARISONS, CMP_NAMES, _XBY = _cmp_data["pairs"], _cmp_data["names"], {x["slug"]: x for x in XRAY}
+cmp_title = lambda p: f"{CMP_NAMES[p['a']]} vs {CMP_NAMES[p['b']]}"
+cmp_path = lambda p: slugify(cmp_title(p)) + ".html"
+
+
 def _spin_for(slug):
     sp = LINKS.get(slug, (None, None))[1]
     return next((i for i in LABS["spin"] + LABS["spin_extra"] if i["paddle"] == sp), None) if sp else None
@@ -1269,6 +1275,7 @@ for x in XRAY:
     _more = [("../lab.html?core=" + t + "#all-xrays", f"All {XTAG_LABEL[t] if XTAG_LABEL[t].isupper() else XTAG_LABEL[t].lower()} paddles we've X-rayed") for t in x["tags"][:2]]
     if x["brand"] in BRAND_SPOTLIGHT: _more.append(("../" + BRAND_SPOTLIGHT[x["brand"]], f"{x['brand']} brand spotlight"))
     if any(c["brand"].lower() == x["brand"].lower() for c in CODES): _more.append(("../" + code_page(x["brand"]), f"{x['brand']} discount code"))
+    _more += [("../" + cmp_path(p), cmp_title(p)) for p in COMPARISONS if x["slug"] in (p["a"], p["b"])]
     _more += [("../" + TENNIS_ELBOW, "Best paddles for tennis elbow (measured)"), ("../finder.html", "Get your paddle Rx (paddle finder)")]
     for _img in (lab_img, clean_img):
         if _img: SITEMAP_IMAGES.setdefault(f"xray/{x['slug']}.html", []).append(_abs(_img))
@@ -2546,6 +2553,7 @@ write("pros.html", page("What paddles do the pros use? PPA and APP | Pickleball 
 </div>""", 0, "pros", desc="The paddles used by the top-ranked PPA Tour and APP Tour pickleball pros, by ranking, with sources and dates.", crumbs=[("Pro paddles", None)]))
 
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "catalog_page.py")).read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "compare_page.py")).read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rx_page.py")).read())
 
 # Old addresses that search engines still list from before this site was built.

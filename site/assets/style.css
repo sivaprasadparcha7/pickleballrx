@@ -516,3 +516,15 @@ tr.rx-hit > td, tr.rx-hit > th { animation: rx-hit-row 2.6s ease-out 1; }
 @media (max-width: 640px) { .duo-read, .duo-picks { grid-template-columns: 1fr; } .duo-row { grid-template-columns: 22px 34px minmax(0, 1fr); gap: 10px; padding: 10px 12px; } .arm-more > summary, .arm-more-body { padding-left: 14px; padding-right: 14px; } }
 #quick-answers h2 { margin-bottom: 14px; }
 #arm-score h2 { margin-bottom: 12px; }
+
+/* ---------- "A vs B" comparison pages ---------- */
+.cmp-page h2 { margin-top: 34px; }
+.cmp-two { grid-template-columns: 1fr 1fr; align-items: start; margin-top: 18px; }
+.cmp-table { table-layout: fixed; }
+.cmp-table th:first-child { width: 26%; }
+.cmp-table thead th { color: var(--ink, inherit); width: 37%; }
+.cmp-table td { overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .cmp-two { grid-template-columns: 1fr; }
+  .cmp-table th, .cmp-table td { padding: 9px 8px; font-size: 0.86rem; }
+}
