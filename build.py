@@ -157,7 +157,7 @@ SITEMAP_IMAGES = {}  # page path -> [absolute image URLs] for the image sitemap 
 GOOGLE_SITE_VERIFICATION = ""
 BING_SITE_VERIFICATION = ""
 # Visitor counter: the site code from goatcounter.com (free, no cookies). "" = counter off.
-GOATCOUNTER_CODE = ""
+GOATCOUNTER_CODE = "pickleballrx"
 # IndexNow key: proves to Bing and other search engines that page-change notices come from this site. Meant to be public.
 INDEXNOW_KEY = "17038352f9e797e0e3e831d37ea1a545"
 
