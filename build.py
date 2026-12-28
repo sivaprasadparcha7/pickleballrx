@@ -48,8 +48,8 @@ CODES = [  # confirmed by Siva 2026-11-17
     dict(brand="Mehau", code="PBRX", offer="15% off", url="https://mehaupickleball.com/", via="Fermiha"),  # Siva 2026-11-22
     dict(brand="Gearbox", code="PBRX", offer="10% off", url="https://gearboxsports.com/"),  # Siva 2026-11-24; pays commission (Siva 2026-11-25)
     # Siva 2026-11-28: both pay commission. 15% is Siva's best recollection, not yet verified at checkout.
-    dict(brand="Honolulu", code="PBRX", offer="15% off", url="https://808pickle.com/"),
-    dict(brand="PACT", code="PBRX", offer="15% off", url="https://pactpaddles.com/"),
+    dict(brand="Honolulu", code="PBRX", offer="15% off", url="https://808pickle.com/", unverified=True),
+    dict(brand="PACT", code="PBRX", offer="15% off", url="https://pactpaddles.com/", unverified=True),
     # Both tested in the stores' carts 2026-12-25. note = optional small print.
     dict(brand="FLiK", code="PBRX", offer="10% off non-sale items", url="https://flikpickleball.com/", no_disc=True, note="FLiK's paddles are on sale as of Dec 25, so the sale price applies instead."),
     dict(brand="Witness", code="PBRX", offer="$35 off the Rival", url="https://witnesspickleball.com/", no_disc=True, note="The $239 Rival comes to $204."),
@@ -123,6 +123,13 @@ def code_box(brand, depth=0):
             + (f'<div style="font-size:.9rem;margin-top:4px">{e(c["note"])}</div>' if c.get("note") else "")
             + f'<div class="muted" style="font-size:.82rem;margin-top:4px">{"Brands have no input into our results." if c.get("no_disc") else "We earn a commission on code purchases. It never changes our results."} <a href="{r}disclaimers.html">Disclaimers</a></div></div>')
 
+
+def code_page(brand):
+    """Page for one brand's code: its own page when we have X-rayed the brand, otherwise the full list."""
+    if any(c["brand"].lower() == brand.lower() and not c.get("unverified") for c in CODES) and any(x["brand"].lower() == brand.lower() for x in XRAY):
+        return re.sub(r"[^a-z0-9]+", "-", brand.lower()).strip("-") + "-discount-code.html"
+    return "codes.html"
+
 STYLES = [
     ("power", "Power", "Drives, put-aways, pop"),
     ("spin", "Spin", "Grit and dwell for heavy topspin"),
@@ -149,6 +156,10 @@ SITEMAP_IMAGES = {}  # page path -> [absolute image URLs] for the image sitemap 
 # "HTML tag" method, e.g. GOOGLE_SITE_VERIFICATION = "abc123". Leave "" when verifying by DNS instead.
 GOOGLE_SITE_VERIFICATION = ""
 BING_SITE_VERIFICATION = ""
+# Visitor counter: the site code from goatcounter.com (free, no cookies). "" = counter off.
+GOATCOUNTER_CODE = "pickleballrx"
+# IndexNow key: proves to Bing and other search engines that page-change notices come from this site. Meant to be public.
+INDEXNOW_KEY = "17038352f9e797e0e3e831d37ea1a545"
 
 
 def _abs(src):
@@ -250,7 +261,8 @@ def page(title, body, depth=0, current="", desc=SITE_DESC, image=None, image_alt
   <p class="legal">&copy; 2026 PickleballRx.org &middot; <a href="{r}disclaimers.html">Disclaimers</a> &middot; Pickleball RX earns commission on some discount codes. Brands have no input into results.</p>
 </div></footer>
 <script src="{r}assets/paddles.js?v={ASSET_V}"></script>
-<script src="{r}assets/app.js?v={ASSET_V}"></script>
+<script src="{r}assets/app.js?v={ASSET_V}"></script>{f'''
+<script data-goatcounter="https://{GOATCOUNTER_CODE}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>''' if GOATCOUNTER_CODE else ""}
 </body>
 </html>
 '''
@@ -1256,7 +1268,7 @@ for x in XRAY:
     if _a: ll += f'<tr><th>Arm comfort (Arm Score)</th><td><a href="../arm-score.html#{arm_anchor(_a)}">Arm Score {_a["score"]}</a> <span class="muted">(reference = 100, higher is easier on the arm{", used paddle" if _a.get("used") else ""})</span></td></tr>'
     _more = [("../lab.html?core=" + t + "#all-xrays", f"All {XTAG_LABEL[t] if XTAG_LABEL[t].isupper() else XTAG_LABEL[t].lower()} paddles we've X-rayed") for t in x["tags"][:2]]
     if x["brand"] in BRAND_SPOTLIGHT: _more.append(("../" + BRAND_SPOTLIGHT[x["brand"]], f"{x['brand']} brand spotlight"))
-    if any(c["brand"].lower() == x["brand"].lower() for c in CODES): _more.append(("../codes.html", f"{x['brand']} discount code"))
+    if any(c["brand"].lower() == x["brand"].lower() for c in CODES): _more.append(("../" + code_page(x["brand"]), f"{x['brand']} discount code"))
     _more += [("../" + TENNIS_ELBOW, "Best paddles for tennis elbow (measured)"), ("../finder.html", "Get your paddle Rx (paddle finder)")]
     for _img in (lab_img, clean_img):
         if _img: SITEMAP_IMAGES.setdefault(f"xray/{x['slug']}.html", []).append(_abs(_img))
@@ -1331,7 +1343,9 @@ def card_fig(name, caption, alt):
     src = f"assets/grit/cards/{name}"
     if not os.path.exists(os.path.join(OUT, src)):
         return ""
-    return f'<figure class="lab-item"><a href="{src}"><img src="{src}" alt="{e(alt)}" loading="lazy" style="aspect-ratio:auto;object-fit:contain;background:#fff"></a><figcaption>{caption}</figcaption></figure>'
+    view = os.path.splitext(src)[0] + "-view.webp"  # optional lighter copy for the page; tapping still opens the full file
+    shown = view if os.path.exists(os.path.join(OUT, view)) else src
+    return f'<figure class="lab-item"><a href="{src}"><img src="{shown}" alt="{e(alt)}" loading="lazy" style="aspect-ratio:auto;object-fit:contain;background:#fff"></a><figcaption>{caption}</figcaption></figure>'
 
 
 def gallery(items, min_w=300):
@@ -1548,7 +1562,7 @@ def dur_block(d):
     return f'<div class="card" id="dur-{slugify(d["paddle"])}" style="display:block">{img}<h3>{e(d["paddle"])} <span style="color:{"var(--good)" if d["good"] else "#b45309"};font-size:.9rem">&middot; {e(d["verdict"])}</span></h3>{t}<ul style="margin:0;padding-left:20px">' + "".join(f"<li>{e(n)}</li>" for n in d["notes"]) + f"</ul>{fig}</div>"
 dur_blocks = "".join(dur_block(d) for d in LABS["durability"])
 detail_rows = "".join(f'<tr><td><strong>{e(r["paddle"])}</strong></td><td>{e(r["condition"])}</td><td>{e(r["avg"])}</td><td>{e(r["top"])}</td><td>{e(r["rebound"])}</td><td>{e(r["date"])}</td></tr>' + (f'<tr><td colspan="6" class="muted" style="font-size:.88rem">{e(r["note"])}</td></tr>' if r["note"] else "") for r in LABS["spin_detail"])
-write("spin.html", page("Spin Lab: pickleball paddle spin test results | Pickleball Rx", f"""
+write("spin.html", page("Pickleball Paddle Spin Test Results: RPM Rankings | Pickleball Rx", f"""
 <section class="hero" style="padding:44px 0"><div class="wrap" style="grid-template-columns:1fr"><div>
   <span class="tag">Spin Lab</span>
   <h1>Same rig, same ball machine, <em>960 frames per second</em>.</h1>
@@ -1634,7 +1648,7 @@ spec_rows = "".join(spec_row(c) for c in sorted(SPECS, key=lambda c: -c["measure
 spec_cards = "".join(spec_card(c) for c in sorted(SPECS, key=lambda c: c["card"]))
 sw = [c["measured"]["swingWeight"] for c in SPECS]; tw = [c["measured"]["twistWeight"] for c in SPECS]
 h2h = "assets/specs/proton-coyote-vs-sypik-triton-5.webp"
-write("specs.html", page("Spec Lab: measured swing weight and twist weight | Pickleball Rx", f"""
+write("specs.html", page("Pickleball Paddle Swing Weight & Twist Weight Chart | Pickleball Rx", f"""
 <section class="hero" style="padding:44px 0"><div class="wrap" style="grid-template-columns:1fr"><div>
   <span class="tag">Spec Lab</span>
   <h1>Swing weight and twist weight, <em>measured by us</em>.</h1>
@@ -2031,10 +2045,11 @@ ccards = "\n".join(
     f'<div class="code-card"><h3>{e(c["brand"])}</h3><p class="muted" style="margin:0">{e(c["offer"][:1].upper() + c["offer"][1:])} with our code</p><code>{e(c["code"])}</code>'
     + (f'<p class="muted" style="margin:0;font-size:.85rem">Via {e(c["via"])}</p>' if c.get("via") else "")
     + (f'<p class="muted" style="margin:0;font-size:.85rem">{e(c["note"])}</p>' if c.get("note") else "")
+    + (f'<a href="{code_page(c["brand"])}">{e(c["brand"])} lab results</a>' if code_page(c["brand"]) != "codes.html" else "")
     + (f'<a href="{e(c["url"])}" rel="sponsored noopener">Shop {e(c["brand"])} &rarr;</a>' if c["url"] else "") + '</div>' for c in CODES)
-write("codes.html", page("Pickleball paddle discount codes | Pickleball Rx", f'''
+write("codes.html", page("Pickleball Paddle Discount Codes: Save With PBRX | Pickleball Rx", f'''
 <div class="wrap"><section>
-  <h1 class="page-title">Deals</h1>
+  <h1 class="page-title">Pickleball paddle discount codes and deals</h1>
   <p class="section-lead">Pickleball RX has discount codes with some brands and earns commission on code or link purchases, at no extra cost to you. Brands have no input into our results. <a href="disclaimers.html">Disclaimers</a>.</p>
 </section>
 {xmas_section}
@@ -2043,6 +2058,42 @@ write("codes.html", page("Pickleball paddle discount codes | Pickleball Rx", f''
   <p class="section-lead">Use code <strong>PBRX</strong> at checkout with these brands. Codes usually do not stack with sale prices, so check which gives the better deal. More brands coming soon.</p>
   <div class="codes">{ccards}</div>
 </section></div>''', 0, "codes", desc="Pickleball Rx paddle discount codes: use code PBRX to save at Holbrook, RPM, Luzz, Evolv, Arronax, Grit and more.", crumbs=[("Deals", None)]))
+
+# ---------- one page per brand code (people search "<brand> discount code") ----------
+def _code_results(x):
+    """This paddle's own numbers from our labs, one table row."""
+    m = next((c["measured"] for c in SPECS if SPEC_LINKS.get(c["id"], (None,))[0] == x["slug"]), None)
+    si, a = _spin_for(x["slug"]), _arm_for(x["slug"])
+    cells = [f'{si["avg"]:,} RPM' if si else "", str(m["swingWeight"]) if m else "", f'{m["twistWeight"]:.2f}' if m else "", str(a["score"]) if a else ""]
+    return f'<tr><td><a href="xray/{x["slug"]}.html">{e(x["name"])}</a>{" (not USAP approved)" if x["slug"].startswith("grit-e1") else ""}</td>' + "".join(f"<td>{v or '&ndash;'}</td>" for v in cells) + "</tr>"
+
+
+for c in CODES:
+    _path = code_page(c["brand"])
+    if _path == "codes.html":
+        continue
+    _b = c["brand"]
+    _xs = [x for x in XRAY if x["brand"].lower() == _b.lower()]
+    _spot = BRAND_SPOTLIGHT.get(_b)
+    _names = ", ".join(x["name"] for x in _xs[:3])
+    write(_path, page(f"{_b} Pickleball Discount Code: PBRX ({c['offer']}) | Pickleball Rx", f'''
+<div class="wrap"><section>
+  <div class="crumbs"><a href="codes.html">Deals</a> / {e(_b)}</div>
+  <h1 class="page-title">{e(_b)} discount code: PBRX</h1>
+  {code_box(_b)}
+  <h2>How to use it</h2>
+  <ol>
+    <li>{f'Go to the <a href="{e(c["url"])}" rel="sponsored noopener">{e(_b)} store</a>' if c["url"] else f"Go to the {e(_b)} store"} and add your paddle to the cart.</li>
+    <li>Type <strong>PBRX</strong> in the discount code box at checkout.</li>
+    <li>Check that the price dropped before you pay. The code may not work on top of a sale price, so compare the two.</li>
+  </ol>
+  <h2>{e(_b)} paddles we have tested</h2>
+  <p>See what is inside each paddle before you buy. A dash means we have no result listed for that test yet.</p>
+  <div class="table-wrap" style="overflow-x:auto"><table class="specs"><thead><tr><th>Paddle</th><th>Average spin</th><th>Swing weight</th><th>Twist weight</th><th>Arm Score</th></tr></thead><tbody>{"".join(_code_results(x) for x in _xs)}</tbody></table></div>
+  <div class="grid" style="margin-top:22px">{"".join(xray_card(x, 0) for x in _xs)}</div>
+  <h2 style="margin-top:34px">Keep exploring</h2>
+  <ul>{f'<li><a href="{_spot}">{e(_b)} brand spotlight</a></li>' if _spot else ""}<li><a href="codes.html">All our discount codes</a></li><li><a href="best.html">Our top picks</a></li><li><a href="finder.html">Get your paddle Rx (paddle finder)</a></li></ul>
+</section></div>''', 0, "codes", desc=f"{_b} pickleball discount code PBRX: {c['offer']}. Plus our own X-rays and lab results for {_names}.", crumbs=[("Deals", "codes.html"), (f"{_b} discount code", None)]))
 
 # ---------- guide ----------
 write("guide.html", page("How to Choose a Pickleball Paddle: 2026 Buying Guide | Pickleball Rx", '''
@@ -2119,7 +2170,10 @@ write("disclaimers.html", page("Disclaimers | Pickleball Rx", f'''
   <h2 id="advice">Not professional advice</h2>
   <p>Everything on this site is our own testing and opinion, for general information only. It is not professional advice. Check specs, approval status and warranty terms with the brand before you buy, and check the current USA Pickleball approved list before using a paddle in sanctioned play.</p>
 
-  <h2 id="corrections">Questions or corrections</h2>
+{'''  <h2 id="privacy">Visitor counts</h2>
+  <p>We count page views and taps on shop links with <a href="https://www.goatcounter.com/" rel="noopener">GoatCounter</a>. It sets no cookies.</p>
+
+''' if GOATCOUNTER_CODE else ""}  <h2 id="corrections">Questions or corrections</h2>
   <p>If you think something here is wrong, message us on <a href="{INSTAGRAM}">Instagram @picklebrx</a> and we'll check it.</p>
 </article>''', 0, "disclaimers", desc="How Pickleball RX tests paddles, who supplied what, and the limits of our results.", crumbs=[("Disclaimers", None)]))
 
@@ -2154,7 +2208,7 @@ def grit_lineup_card(g):
 
 
 _dur = next((d for d in LABS["durability"] if d["paddle"] == "Grit E2CF"), None)
-write("grit-pickleball.html", page("Grit Pickleball: brand spotlight | Pickleball Rx", f"""
+write("grit-pickleball.html", page("Grit Pickleball Paddles: Lab Results & Discount Code | Pickleball Rx", f"""
 <section class="hero" style="padding:48px 0"><div class="wrap">
   <div>
     <span class="tag">Brand spotlight: Grit Pickleball</span>
@@ -2201,7 +2255,7 @@ EVOLV_SHOP = "https://evolvpickleball.com/"
 _ev_dur = next((d for d in LABS["durability"] if d["paddle"].startswith("Evolv Origin")), None)
 _ev_spin = next((x for x in LABS["spin"] + LABS["spin_extra"] if x["paddle"] == "Evolv Origin"), None)
 _ev_x = next((x for x in XRAY if x["slug"] == "evolv-origin"), None)
-write("evolv-pickleball.html", page("Evolv Pickleball: brand spotlight | Pickleball Rx", f"""
+write("evolv-pickleball.html", page("Evolv Pickleball Paddles: Lab Results & Discount Code | Pickleball Rx", f"""
 <section class="hero" style="padding:48px 0"><div class="wrap">
   <div>
     <span class="tag">Brand spotlight: Evolv Pickleball</span>
@@ -2261,7 +2315,7 @@ def _gb_card(model, photo, xs, spin, spin_anchor, grit_anchor, blurb):
             + f'<div class="badges" style="margin:10px 0"><a class="badge" href="xray/{xs}.html">X-ray</a><a class="badge" href="spin.html#{spin_anchor}">Spin</a>'
             + (f'<a class="badge" href="spin.html#dur-{slugify(spin["paddle"])}">Spin durability</a>' if spin and any(dd["paddle"] == spin["paddle"] for dd in LABS["durability"]) else "")
             + (f'<a class="badge" href="grit.html#{grit_anchor}">Microscope</a>' if grit_anchor else "") + '</div></div></div>')
-write("gearbox-pickleball.html", page("Gearbox Pickleball: brand spotlight | Pickleball Rx", f"""
+write("gearbox-pickleball.html", page("Gearbox Pickleball Paddles: Lab Results & Discount Code | Pickleball Rx", f"""
 <section class="hero" style="padding:48px 0"><div class="wrap">
   <div>
     <span class="tag">Brand spotlight: Gearbox Pickleball</span>
@@ -2332,7 +2386,7 @@ def _flik_card(slug, model):
             f'<div class="badges"><a class="badge" href="xray/{slug}.html">X-ray</a></div></div>')
 
 
-write("flik-pickleball.html", page("FLiK Pickleball: brand spotlight | Pickleball Rx", f"""
+write("flik-pickleball.html", page("FLiK Pickleball Paddles: Fred Robinson & Discount Code | Pickleball Rx", f"""
 <section class="hero" style="padding:48px 0"><div class="wrap">
   <div>
     <span class="brand-logo"><img src="assets/brands/flik-logo.png" alt="FLiK Pickleball logo" width="484" height="204" style="height:64px;width:auto"></span><br>
@@ -2370,7 +2424,7 @@ WITNESS_SHOP = "https://witnesspickleball.com/"
 _wit_photo = "assets/paddles/product/witness-thomas-wilson.jpg"
 _wit_fig = (f'<figure class="hero-art" style="margin:0;display:block"><img src="{_wit_photo}" alt="Thomas Wilson, founder of Witness Pickleball, lifting a tournament trophy during his pro career" width="500" height="625" style="display:block;margin:0 auto;border-radius:14px;max-width:380px;width:100%;height:auto"><figcaption style="text-align:center">Thomas in his pro tour days.</figcaption></figure>'
             if os.path.exists(os.path.join(OUT, _wit_photo)) else "")
-write("witness-pickleball.html", page("Witness Pickleball: brand spotlight | Pickleball Rx", f"""
+write("witness-pickleball.html", page("Witness Pickleball: Thomas Wilson & the Rival Paddle | Pickleball Rx", f"""
 <section class="hero" style="padding:48px 0"><div class="wrap"{'' if _wit_fig else ' style="grid-template-columns:minmax(0,1fr)"'}>
   <div>
     <span class="brand-logo"><img src="assets/brands/witness-logo.png" alt="Witness Pickleball logo" width="392" height="70" style="height:40px;width:auto"></span><br>
@@ -2493,6 +2547,12 @@ write("pros.html", page("What paddles do the pros use? PPA and APP | Pickleball 
 
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "catalog_page.py")).read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rx_page.py")).read())
+
+# Old addresses that search engines still list from before this site was built.
+OLD_URLS = {"about/index.html": "about.html", "gallery/index.html": "lab.html"}
+for _old, _new in OLD_URLS.items():
+    write(_old, f'<!doctype html><meta charset="utf-8"><title>Moved | Pickleball Rx</title><meta http-equiv="refresh" content="0; url=/{_new}"><link rel="canonical" href="{SITE_URL}/{_new}"><a href="/{_new}">This page moved</a>')
+write(f"{INDEXNOW_KEY}.txt", INDEXNOW_KEY)
 
 write("404.html", page("Page not found | Pickleball Rx", '<article class="article"><h1>Page not found</h1><p>That page doesn\'t exist. <a href="/">Go to the home page</a>.</p></article>', 0, desc="That page doesn't exist on Pickleball Rx.", noindex=True, root="/")
       .replace('<link rel="canonical" href="__PAGE_URL__">\n', "").replace('<meta property="og:url" content="__PAGE_URL__">\n', ""))

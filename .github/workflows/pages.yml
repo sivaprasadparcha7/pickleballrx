@@ -45,3 +45,23 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+      # Tell Bing and the other IndexNow search engines which pages changed. Never fails the publish.
+      - name: Notify search engines
+        if: github.event_name != 'schedule'
+        continue-on-error: true
+        env:
+          ALL_PAGES: ${{ github.event_name == 'workflow_dispatch' }}
+        run: |
+          python3 - <<'PY'
+          import datetime, json, os, re, urllib.request
+          site = "https://pickleballrx.org"
+          get = lambda u: urllib.request.urlopen(u, timeout=30).read().decode()
+          key = "17038352f9e797e0e3e831d37ea1a545"
+          today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+          pages = re.findall(r"<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>", get(site + "/sitemap.xml"))
+          urls = [u for u, day in pages if os.environ["ALL_PAGES"] == "true" or day == today]
+          if urls:
+              body = json.dumps({"host": "pickleballrx.org", "key": key, "keyLocation": f"{site}/{key}.txt", "urlList": urls}).encode()
+              req = urllib.request.Request("https://api.indexnow.org/indexnow", body, {"Content-Type": "application/json; charset=utf-8"})
+              print(len(urls), "pages sent, status", urllib.request.urlopen(req, timeout=30).status)
+          PY
