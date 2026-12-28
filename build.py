@@ -257,7 +257,7 @@ def page(title, body, depth=0, current="", desc=SITE_DESC, image=None, image_alt
       <p style="margin:0"><strong>{e(TAGLINE)}.</strong> Paddle reviews that look inside the paddle: X-rays, microscope images, measured specs and on-court video.</p><p style="margin:8px 0 0">Built by Siva.</p></div>
     <div><h4>Tools</h4><ul><li><a href="{r}finder.html">Paddle finder</a></li>{f'<li><a href="{r}compare.html">Compare</a></li>' if HAS_REAL else ""}<li><a href="{r}paddles.html">Database</a></li></ul></div>
     <div><h4>Learn</h4><ul><li><a href="{r}guide.html">Buying guide</a></li><li><a href="{r}lab.html">X-Ray Rx</a></li><li><a href="{r}grit.html">Grit Lab</a></li><li><a href="{r}spin.html">Spin Lab</a></li><li><a href="{r}specs.html">Spec Lab</a></li><li><a href="{r}arm-score.html">Arm &amp; Elbow Score</a></li><li><a href="{r}best-pickleball-paddles-for-tennis-elbow.html">Paddles for tennis elbow</a></li><li><a href="{r}best.html">Our top picks</a></li><li><a href="{r}paddle-comparisons.html">Paddle comparisons</a></li><li><a href="{r}pros.html">What the pros play</a></li><li><a href="{r}grit-pickleball.html">Brand spotlight: Grit</a></li><li><a href="{r}evolv-pickleball.html">Brand spotlight: Evolv</a></li><li><a href="{r}gearbox-pickleball.html">Brand spotlight: Gearbox</a></li><li><a href="{r}flik-pickleball.html">Brand spotlight: FLiK</a></li><li><a href="{r}witness-pickleball.html">Brand spotlight: Witness</a></li><li><a href="{r}about.html">How we test</a></li><li><a href="{r}disclaimers.html">Disclaimers</a></li></ul></div>
-    <div><h4>Follow</h4><ul><li><a href="{YOUTUBE}" rel="noopener">YouTube</a></li><li><a href="{INSTAGRAM}" rel="noopener">Instagram</a></li><li><a href="{r}about.html#contact">Contact</a></li></ul></div>
+    <div><h4>Follow</h4><ul><li><a href="{YOUTUBE}" rel="noopener">YouTube</a></li><li><a href="{INSTAGRAM}" rel="noopener">Instagram</a></li><li><a href="{r}about.html#contact">Contact</a></li><li><a href="{r}for-brands.html">For brands</a></li></ul></div>
   </div>
   <p class="legal">&copy; 2026 PickleballRx.org &middot; <a href="{r}disclaimers.html">Disclaimers</a> &middot; Pickleball RX earns commission on some discount codes. Brands have no input into results.</p>
 </div></footer>
@@ -2555,6 +2555,7 @@ write("pros.html", page("What paddles do the pros use? PPA and APP | Pickleball 
 
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "catalog_page.py")).read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "compare_page.py")).read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "brands_page.py")).read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rx_page.py")).read())
 
 # Old addresses that search engines still list from before this site was built.
