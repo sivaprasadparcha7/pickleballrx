@@ -653,6 +653,34 @@ xmas_home = '''<section id="christmas-deals" style="padding-bottom:0">
 </section>
 ''' if XMAS_LIVE else ""
 
+# ---------- Newly approved paddles ----------
+# Picked from the official USA Pickleball and UPA-A lists. A scheduled refresh edits data/approvals.json only.
+APPROVALS = json.load(open(os.path.join(ROOT, "data", "approvals.json")))
+
+
+def _appr_day(iso, year=False):
+    import datetime
+    d = datetime.date.fromisoformat(iso)
+    return f"{d:%b} {d.day}" + (f", {d.year}" if year else "")
+
+
+def approval_card(p):
+    tags = "".join(f'<a class="appr {k}" href="{e(p.get(k + "_url") or APPROVALS["sources"][k]["url"])}" target="_blank" rel="noopener">{e(APPROVALS["sources"][k]["label"])} &middot; {_appr_day(p[k])}</a>'
+                   for k in ("usap", "upaa") if p.get(k))
+    img = f'<img src="{e(p["image"])}" alt="{e(p["brand"] + " " + p["model"])}" loading="lazy">' if p.get("image") else ""
+    link = f'<a class="go" href="{e(p["link"][1])}">{e(p["link"][0])} &rarr;</a>' if p.get("link") else ""
+    return f'<div class="tool appr-card">{img}<div class="appr-tags">{tags}</div><h3>{e(p["brand"])} {e(p["model"])}</h3><p>{e(p["why"])}</p>{link}</div>'
+
+
+_appr_sorted = sorted(APPROVALS["paddles"], key=lambda p: max(p.get("usap", ""), p.get("upaa", "")), reverse=True)
+approvals_home = f'''<section id="new-approvals" style="padding-top:0">
+  <div class="section-head"><div><span class="tag">Just approved</span><h2 style="margin-top:8px">Newly approved paddles</h2>
+  <p class="section-lead">The new approvals we find most interesting, from the official <a href="{e(APPROVALS["sources"]["usap"]["url"])}" target="_blank" rel="noopener">USA Pickleball</a> and <a href="{e(APPROVALS["sources"]["upaa"]["url"])}" target="_blank" rel="noopener">UPA-A</a> lists. Each badge shows the date that list added the paddle.</p></div></div>
+  <div class="appr-grid">{"".join(approval_card(p) for p in _appr_sorted)}</div>
+  <p class="muted" style="font-size:.88rem;margin:14px 0 0">Lists checked {_appr_day(APPROVALS["checked"], True)}. If a badge is missing, we haven&rsquo;t confirmed the paddle on that list. Being here doesn&rsquo;t mean we&rsquo;ve tested it. Approvals can change, so check the official list before a tournament.</p>
+</section>
+''' if _appr_sorted else ""
+
 write("index.html", page("Pickleball Rx | The Wikipedia of Pickleball Paddles", f'''
 <section class="hero"><div class="wrap">
   <div>
@@ -684,7 +712,7 @@ write("index.html", page("Pickleball Rx | The Wikipedia of Pickleball Paddles", 
   <p class="section-lead">The 10 paddles that earned a spot after X-rays, microscope scans, spin tests and a lot of games. One paddle holds the top spot. Tap any badge to see the lab results behind it. <a href="best.html">See our top picks by core type &rarr;</a></p></div></div>
   <div class="lb-grid">{lb_html}</div>
 </section>
-<section id="arm-feature" style="padding-top:0">
+{approvals_home}<section id="arm-feature" style="padding-top:0">
   <a class="spotlight-band arm-band" href="arm-score.html">
     <div class="arm-band-score"><b>{max(p["score"] for p in VIB["arm"])}</b><span>top Arm Score</span></div>
     <div><span class="tag">New lab &middot; Arm Score</span><h2 style="margin:8px 0 6px">Which paddles are easiest on your arm?</h2>
