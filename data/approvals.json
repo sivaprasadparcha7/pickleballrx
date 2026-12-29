@@ -1,0 +1,31 @@
+{
+ "_note": "Newly approved paddles on the home page. Each date is the 'Added' date on the official list. List only what the official page shows, newest first, about 8 paddles.",
+ "checked": "2026-12-29",
+ "sources": {
+  "usap": {"label": "USA Pickleball", "url": "https://equipment.usapickleball.org/paddle-list/"},
+  "upaa": {"label": "UPA-A", "url": "https://upaa.unitedpickleball.com/approved-paddles/"}
+ },
+ "paddles": [
+  {"brand": "CPX", "model": "Hyper+ 2", "usap": "2026-12-23", "usap_url": "https://equipment.usapickleball.org/paddle-list/entry/14201",
+   "why": "The replacement for the Hyper+, which USA Pickleball delisted in November after store-bought paddles failed follow-up testing. Foam build with a T700 HyperGrit face.",
+   "link": ["X-ray of the original Hyper+", "xray/cpx-hyper-plus.html"]},
+  {"brand": "Ronbus", "model": "Refoam 2 (R2.16 and R6.16)", "usap": "2026-12-16", "usap_url": "https://equipment.usapickleball.org/paddle-list/entry/14082",
+   "why": "Two 16 mm shapes in the Refoam 2 line, listed with MPP foam and T700 carbon fiber. The R6.16 is the hybrid."},
+  {"brand": "Honolulu", "model": "J2CR and J3CR M105", "upaa": "2026-12-15",
+   "why": "New M105 versions of two Honolulu shapes, plus a J2CR M105LH. The J6CR M105 made the same list in November.",
+   "link": ["X-ray of the J6CR", "xray/honolulu-j6cr.html"]},
+  {"brand": "Six Zero", "model": "Ruby Next Gem", "usap": "2026-12-04", "usap_url": "https://equipment.usapickleball.org/paddle-list/entry/14020", "upaa": "2026-12-13",
+   "why": "The Ruby goes foam: a 16 mm hybrid listed with EPP foam and a diamond-infused aramid face. On both lists."},
+  {"brand": "Li-Ning", "model": "Cannon Max", "upaa": "2026-12-12",
+   "why": "A new Li-Ning model, listed in 14 mm and 16 mm.",
+   "link": ["X-ray of the HyperPower 90C", "xray/li-ning-hyperpower-90c.html"]},
+  {"brand": "Luzz", "model": "Glider M1", "usap": "2026-12-11", "usap_url": "https://equipment.usapickleball.org/paddle-list/entry/14157", "upaa": "2026-09-28",
+   "why": "It was already on the UPA-A list, and now USA Pickleball has added it too. It's in our Leader Board top 10.",
+   "link": ["See our X-ray", "xray/luzz-glider-m1.html"], "image": "assets/paddles/luzz-glider-m1.jpg"},
+  {"brand": "Mehau", "model": "S6", "usap": "2026-12-03", "usap_url": "https://equipment.usapickleball.org/paddle-list/entry/14141", "upaa": "2026-12-04",
+   "why": "Our number 1 paddle got both approvals a day apart.",
+   "link": ["See our X-ray", "xray/mehau-s6.html"], "image": "assets/paddles/mehau-s6.jpg"},
+  {"brand": "RPM", "model": "Diesel (12 mm and 16 mm)", "usap": "2026-11-24", "usap_url": "https://equipment.usapickleball.org/paddle-list/entry/13962",
+   "why": "RPM's big-face EPP foam paddle. The 16 mm went on sale December 20 at $279.99."}
+ ]
+}

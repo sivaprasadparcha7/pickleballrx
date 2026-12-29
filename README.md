@@ -21,3 +21,7 @@ python3 build.py
 Then open `site/index.html`.
 
 This repository is public. Only add results and images that are cleared for publishing.
+
+## Newly approved paddles
+
+The home page section is built from `data/approvals.json`: picks from the official USA Pickleball and UPA-A lists, with the date each list added the paddle. Update that file (and its `checked` date), then rebuild.
