@@ -151,6 +151,16 @@ h2 { font-size: 1.65rem; margin: 0 0 6px; }
 .filters label.check input { min-width: 0; }
 .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
 .chips button, .chips a { font: inherit; font-size: 0.88rem; font-weight: 600; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; text-decoration: none; }
+.chips.minor { align-items: center; margin-top: -4px; }
+.chips.minor > span { font-size: .85rem; color: var(--muted); }
+.chips.minor button { font-size: .8rem; padding: 4px 11px; }
+.xgroup { scroll-margin-top: 90px; }
+.xgroup + .xgroup { margin-top: 40px; }
+.xgroup[hidden] { display: none; }
+.xgroup-head { border-bottom: 2px solid var(--yellow, #fcb92d); padding-bottom: 8px; margin-bottom: 18px; }
+.xgroup-head h2 { margin: 0; font-size: 1.45rem; }
+.xgroup-head .n { font-size: 1rem; opacity: .55; }
+.xgroup-head p { margin: 2px 0 0; color: var(--muted); font-size: .95rem; }
 .chips button .n { font-weight: 700; opacity: .6; margin-left: 2px; }
 a.badge { text-decoration: none; color: var(--ink); }
 a.badge.xtag:hover, a.badge.xtag:focus-visible { background: var(--navy); color: #fff; border-color: var(--navy); }

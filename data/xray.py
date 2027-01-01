@@ -157,13 +157,34 @@ def center(x, slug):
     return "honeycomb" if hc else "foam"
 
 
+# The centre is another foam and the EPP is only in the frame around it.
+NOT_EPP_CENTER = {"mark-02r3"}  # EVA floating core, EPP frame
+
+# The list on lab.html is split into groups (Siva 2027-01-01): Gen 3, MPP foam, EPP foam, other foams.
+# Gen 3 = honeycomb centre with a wide foam ring. These fit none of the four, so they go in "Other cores".
+# A new honeycomb paddle lands in Gen 3 unless it is added here.
+OTHER_CORE = {
+ "gearbox-gx2",           # carbon ribs, no honeycomb
+ "mehau-s6",              # Gen 5 injection-molded Airpoom cells
+ "reload-rld1-16mm",      # PPA Paddle Lab lists it as Gen 2; thin 9 mm foam edge
+ "ethos-dunamis-pro-16mm", "mark-02r2", "mint-cannon-x", "nordic-dots",  # thin edge of about 10 mm, no wide foam ring
+}
+
+
+def group(slug, t):
+    if slug in OTHER_CORE: return "othercore"
+    if "honeycomb" in t: return "gen3"
+    if "foam" not in t: return "othercore"
+    return "mpp" if "mpp" in t else "epp" if "epp" in t else "otherfoam"
+
+
 def tags(x, slug):
     c = center(x, slug)
     if c in ("honeycomb", "carbon"):
         return [c]
     core = (x["core"] + " " + x["cell_size"]).lower()
     t = ["foam"]
-    if "epp" in core: t.append("epp")
+    if "epp" in core and slug not in NOT_EPP_CENTER: t.append("epp")
     if "mpp" in core: t.append("mpp")
     if "floating" in core: t.append("floating")
     if "void" in core: t.append("voids")
@@ -178,8 +199,8 @@ for x in SRC:
     slug, name, brand = NAMES[stem]
     out.append(dict(slug=slug, name=name, brand=brand, image=x["file"], core=x["core"], cell_size=x["cell_size"],
                     ring=x["perimeter_ring"], thickness=x["thickness"], face=x["face"], weight=x["weight"], size=x["size"],
-                    specs=x["specs"], sources=x["specs_sources"], tags=tags(x, slug), reel=REELS.get(slug, ""), unreleased=slug in UNRELEASED))
+                    specs=x["specs"], sources=x["specs_sources"], tags=tags(x, slug), group=group(slug, tags(x, slug)), reel=REELS.get(slug, ""), unreleased=slug in UNRELEASED))
 out.sort(key=lambda p: p["name"].lower())
 json.dump({"paddles": out}, open(os.path.join(D, "xray.json"), "w"), indent=1, ensure_ascii=False)
 print(len(out), "paddles")
-for p in out: print(p["slug"], p["tags"])
+for p in out: print(p["slug"], p["group"], p["tags"])

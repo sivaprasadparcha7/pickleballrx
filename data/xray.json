@@ -50,6 +50,7 @@
    "tags": [
     "honeycomb"
    ],
+   "group": "gen3",
    "reel": "",
    "unreleased": false
   },
@@ -103,6 +104,7 @@
    "tags": [
     "foam"
    ],
+   "group": "otherfoam",
    "reel": "",
    "unreleased": false
   },
@@ -157,6 +159,7 @@
     "foam",
     "mpp"
    ],
+   "group": "mpp",
    "reel": "",
    "unreleased": false
   },
@@ -211,6 +214,7 @@
     "foam",
     "mpp"
    ],
+   "group": "mpp",
    "reel": "",
    "unreleased": false
   },
@@ -265,6 +269,7 @@
     "foam",
     "mpp"
    ],
+   "group": "mpp",
    "reel": "",
    "unreleased": false
   },
@@ -323,6 +328,7 @@
     "foam",
     "epp"
    ],
+   "group": "epp",
    "reel": "",
    "unreleased": false
   },
@@ -376,6 +382,7 @@
    "tags": [
     "foam"
    ],
+   "group": "otherfoam",
    "reel": "",
    "unreleased": false
   },
@@ -434,6 +441,7 @@
     "foam",
     "epp"
    ],
+   "group": "epp",
    "reel": "",
    "unreleased": false
   },
@@ -487,6 +495,7 @@
    "tags": [
     "foam"
    ],
+   "group": "otherfoam",
    "reel": "",
    "unreleased": false
   },
@@ -544,6 +553,7 @@
    "tags": [
     "foam"
    ],
+   "group": "otherfoam",
    "reel": "",
    "unreleased": false
   },
@@ -598,6 +608,7 @@
     "foam",
     "epp"
    ],
+   "group": "epp",
    "reel": "",
    "unreleased": false
   },
@@ -651,6 +662,7 @@
    "tags": [
     "foam"
    ],
+   "group": "otherfoam",
    "reel": "",
    "unreleased": false
   },
@@ -706,6 +718,7 @@
     "floating",
     "voids"
    ],
+   "group": "otherfoam",
    "reel": "",
    "unreleased": false
   },
@@ -759,6 +772,7 @@
    "tags": [
     "foam"
    ],
+   "group": "otherfoam",
    "reel": "",
    "unreleased": false
   },
@@ -813,6 +827,7 @@
     "foam",
     "epp"
    ],
+   "group": "epp",
    "reel": "",
    "unreleased": false
   },
@@ -867,6 +882,7 @@
     "foam",
     "epp"
    ],
+   "group": "epp",
    "reel": "",
    "unreleased": false
   },
@@ -921,6 +937,7 @@
     "foam",
     "mpp"
    ],
+   "group": "mpp",
    "reel": "",
    "unreleased": false
   },
@@ -974,6 +991,7 @@
    "tags": [
     "honeycomb"
    ],
+   "group": "gen3",
    "reel": "",
    "unreleased": false
   },
@@ -1027,6 +1045,7 @@
    "tags": [
     "honeycomb"
    ],
+   "group": "othercore",
    "reel": "",
    "unreleased": false
   },
@@ -1081,6 +1100,7 @@
     "foam",
     "epp"
    ],
+   "group": "epp",
    "reel": "",
    "unreleased": false
   },
@@ -1134,6 +1154,7 @@
    "tags": [
     "honeycomb"
    ],
+   "group": "gen3",
    "reel": "",
    "unreleased": false
   },
@@ -1187,6 +1208,7 @@
    "tags": [
     "foam"
    ],
+   "group": "otherfoam",
    "reel": "Ep 06: Facolos Elite X 2.0 vs Gen 1",
    "unreleased": false
   },
@@ -1240,6 +1262,7 @@
    "tags": [
     "honeycomb"
    ],
+   "group": "gen3",
    "reel": "",
    "unreleased": false
   },
@@ -1298,6 +1321,7 @@
     "foam",
     "epp"
    ],
+   "group": "epp",
    "reel": "",
    "unreleased": false
   },
@@ -1352,6 +1376,7 @@
     "foam",
     "epp"
    ],
+   "group": "epp",
    "reel": "",
    "unreleased": false
   },
@@ -1405,6 +1430,7 @@
    "tags": [
     "foam"
    ],
+   "group": "otherfoam",
    "reel": "",
    "unreleased": false
   },
@@ -1460,6 +1486,7 @@
     "epp",
     "floating"
    ],
+   "group": "epp",
    "reel": "",
    "unreleased": false
   },
@@ -1515,6 +1542,7 @@
     "epp",
     "floating"
    ],
+   "group": "epp",
    "reel": "",
    "unreleased": false
   },
@@ -1568,6 +1596,7 @@
    "tags": [
     "honeycomb"
    ],
+   "group": "gen3",
    "reel": "",
    "unreleased": false
   },
@@ -1621,6 +1650,7 @@
    "tags": [
     "honeycomb"
    ],
+   "group": "gen3",
    "reel": "",
    "unreleased": false
   },
@@ -1674,6 +1704,7 @@
    "tags": [
     "carbon"
    ],
+   "group": "othercore",
    "reel": "",
    "unreleased": false
   },
@@ -1728,6 +1759,7 @@
     "foam",
     "epp"
    ],
+   "group": "epp",
    "reel": "Gearbox Pressure X 8E reel",
    "unreleased": false
   },
@@ -1782,6 +1814,7 @@
     "foam",
     "mpp"
    ],
+   "group": "mpp",
    "reel": "",
    "unreleased": false
   },
@@ -1835,6 +1868,7 @@
    "tags": [
     "honeycomb"
    ],
+   "group": "gen3",
    "reel": "",
    "unreleased": false
   },
@@ -1888,6 +1922,7 @@
    "tags": [
     "honeycomb"
    ],
+   "group": "gen3",
    "reel": "",
    "unreleased": false
   },
@@ -1943,6 +1978,7 @@
     "epp",
     "floating"
    ],
+   "group": "epp",
    "reel": "",
    "unreleased": false
   },
@@ -1997,6 +2033,7 @@
     "foam",
     "epp"
    ],
+   "group": "epp",
    "reel": "",
    "unreleased": false
   },
@@ -2052,6 +2089,7 @@
     "epp",
     "floating"
    ],
+   "group": "epp",
    "reel": "Ep 02: Honolulu J6CR (floating core, notched frame)",
    "unreleased": false
   },
@@ -2105,6 +2143,7 @@
    "tags": [
     "honeycomb"
    ],
+   "group": "gen3",
    "reel": "",
    "unreleased": false
   },
@@ -2158,6 +2197,7 @@
    "tags": [
     "honeycomb"
    ],
+   "group": "gen3",
    "reel": "",
    "unreleased": false
   },
@@ -2211,6 +2251,7 @@
    "tags": [
     "honeycomb"
    ],
+   "group": "gen3",
    "reel": "",
    "unreleased": false
   },
@@ -2264,6 +2305,7 @@
    "tags": [
     "honeycomb"
    ],
+   "group": "gen3",
    "reel": "",
    "unreleased": false
   },
@@ -2318,6 +2360,7 @@
     "foam",
     "mpp"
    ],
+   "group": "mpp",
    "reel": "",
    "unreleased": false
   },
@@ -2372,6 +2415,7 @@
     "foam",
     "epp"
    ],
+   "group": "epp",
    "reel": "",
    "unreleased": false
   },
@@ -2426,6 +2470,7 @@
     "foam",
     "mpp"
    ],
+   "group": "mpp",
    "reel": "",
    "unreleased": false
   },
@@ -2479,6 +2524,7 @@
    "tags": [
     "honeycomb"
    ],
+   "group": "gen3",
    "reel": "",
    "unreleased": false
   },
@@ -2532,6 +2578,7 @@
    "tags": [
     "foam"
    ],
+   "group": "otherfoam",
    "reel": "",
    "unreleased": false
   },
@@ -2585,6 +2632,7 @@
    "tags": [
     "honeycomb"
    ],
+   "group": "gen3",
    "reel": "",
    "unreleased": false
   },
@@ -2638,6 +2686,7 @@
    "tags": [
     "honeycomb"
    ],
+   "group": "gen3",
    "reel": "",
    "unreleased": false
   },
@@ -2692,6 +2741,7 @@
     "foam",
     "mpp"
    ],
+   "group": "mpp",
    "reel": "",
    "unreleased": false
   },
@@ -2746,6 +2796,7 @@
     "foam",
     "mpp"
    ],
+   "group": "mpp",
    "reel": "",
    "unreleased": false
   },
@@ -2800,6 +2851,7 @@
     "foam",
     "mpp"
    ],
+   "group": "mpp",
    "reel": "",
    "unreleased": false
   },
@@ -2853,6 +2905,7 @@
    "tags": [
     "honeycomb"
    ],
+   "group": "gen3",
    "reel": "",
    "unreleased": false
   },
@@ -2906,6 +2959,7 @@
    "tags": [
     "honeycomb"
    ],
+   "group": "othercore",
    "reel": "",
    "unreleased": false
   },
@@ -2958,10 +3012,10 @@
    "sources": "Specs: MARK shop listing (reach.dog) · mattspickleball.com · thepickleballgang.com · pickleballsuperstore.ca  ·  Sources differ on which foam is in the centre  ·  X-ray interpretation, not a cutaway",
    "tags": [
     "foam",
-    "epp",
     "floating",
     "voids"
    ],
+   "group": "otherfoam",
    "reel": "",
    "unreleased": false
   },
@@ -3017,6 +3071,7 @@
     "epp",
     "voids"
    ],
+   "group": "epp",
    "reel": "",
    "unreleased": false
   },
@@ -3072,6 +3127,7 @@
     "epp",
     "floating"
    ],
+   "group": "epp",
    "reel": "",
    "unreleased": false
   },
@@ -3126,6 +3182,7 @@
     "foam",
     "epp"
    ],
+   "group": "epp",
    "reel": "",
    "unreleased": false
   },
@@ -3180,6 +3237,7 @@
     "foam",
     "epp"
    ],
+   "group": "epp",
    "reel": "",
    "unreleased": false
   },
@@ -3233,6 +3291,7 @@
    "tags": [
     "honeycomb"
    ],
+   "group": "gen3",
    "reel": "",
    "unreleased": false
   },
@@ -3286,6 +3345,7 @@
    "tags": [
     "honeycomb"
    ],
+   "group": "othercore",
    "reel": "",
    "unreleased": false
   },
@@ -3339,6 +3399,7 @@
    "tags": [
     "honeycomb"
    ],
+   "group": "gen3",
    "reel": "",
    "unreleased": false
   },
@@ -3392,6 +3453,7 @@
    "tags": [
     "honeycomb"
    ],
+   "group": "gen3",
    "reel": "",
    "unreleased": false
   },
@@ -3445,6 +3507,7 @@
    "tags": [
     "honeycomb"
    ],
+   "group": "othercore",
    "reel": "",
    "unreleased": false
   },
@@ -3499,6 +3562,7 @@
     "foam",
     "epp"
    ],
+   "group": "epp",
    "reel": "",
    "unreleased": false
   },
@@ -3552,6 +3616,7 @@
    "tags": [
     "honeycomb"
    ],
+   "group": "gen3",
    "reel": "",
    "unreleased": false
   },
@@ -3605,6 +3670,7 @@
    "tags": [
     "honeycomb"
    ],
+   "group": "othercore",
    "reel": "",
    "unreleased": false
   },
@@ -3663,6 +3729,7 @@
     "foam",
     "epp"
    ],
+   "group": "epp",
    "reel": "",
    "unreleased": false
   },
@@ -3720,6 +3787,7 @@
    "tags": [
     "foam"
    ],
+   "group": "otherfoam",
    "reel": "",
    "unreleased": false
   },
@@ -3773,6 +3841,7 @@
    "tags": [
     "honeycomb"
    ],
+   "group": "gen3",
    "reel": "PACT Teflon Evolve review, and PACT vs Gen 3 comparison",
    "unreleased": false
   },
@@ -3826,6 +3895,7 @@
    "tags": [
     "honeycomb"
    ],
+   "group": "gen3",
    "reel": "",
    "unreleased": false
   },
@@ -3880,6 +3950,7 @@
     "foam",
     "mpp"
    ],
+   "group": "mpp",
    "reel": "",
    "unreleased": false
   },
@@ -3933,6 +4004,7 @@
    "tags": [
     "foam"
    ],
+   "group": "otherfoam",
    "reel": "",
    "unreleased": false
   },
@@ -3987,6 +4059,7 @@
     "foam",
     "mpp"
    ],
+   "group": "mpp",
    "reel": "Ep 04: Pop N Rush vs Pop N Treasure",
    "unreleased": false
   },
@@ -4041,6 +4114,7 @@
     "foam",
     "mpp"
    ],
+   "group": "mpp",
    "reel": "Ep 04: Pop N Rush vs Pop N Treasure",
    "unreleased": false
   },
@@ -4094,6 +4168,7 @@
    "tags": [
     "honeycomb"
    ],
+   "group": "gen3",
    "reel": "",
    "unreleased": false
   },
@@ -4148,6 +4223,7 @@
     "foam",
     "epp"
    ],
+   "group": "epp",
    "reel": "",
    "unreleased": false
   },
@@ -4201,6 +4277,7 @@
    "tags": [
     "honeycomb"
    ],
+   "group": "gen3",
    "reel": "",
    "unreleased": false
   },
@@ -4254,6 +4331,7 @@
    "tags": [
     "foam"
    ],
+   "group": "otherfoam",
    "reel": "",
    "unreleased": false
   },
@@ -4307,6 +4385,7 @@
    "tags": [
     "honeycomb"
    ],
+   "group": "othercore",
    "reel": "",
    "unreleased": false
   },
@@ -4361,6 +4440,7 @@
     "foam",
     "mpp"
    ],
+   "group": "mpp",
    "reel": "Ep 05: The most hyped pickleball paddle of 2026. What's inside?",
    "unreleased": false
   },
@@ -4415,6 +4495,7 @@
     "foam",
     "epp"
    ],
+   "group": "epp",
    "reel": "",
    "unreleased": false
   },
@@ -4468,6 +4549,7 @@
    "tags": [
     "honeycomb"
    ],
+   "group": "gen3",
    "reel": "",
    "unreleased": false
   },
@@ -4521,6 +4603,7 @@
    "tags": [
     "honeycomb"
    ],
+   "group": "gen3",
    "reel": "",
    "unreleased": false
   },
@@ -4574,6 +4657,7 @@
    "tags": [
     "foam"
    ],
+   "group": "otherfoam",
    "reel": "",
    "unreleased": false
   },
@@ -4627,6 +4711,7 @@
    "tags": [
     "honeycomb"
    ],
+   "group": "gen3",
    "reel": "",
    "unreleased": false
   },
@@ -4680,6 +4765,7 @@
    "tags": [
     "foam"
    ],
+   "group": "otherfoam",
    "reel": "",
    "unreleased": false
   },
@@ -4734,6 +4820,7 @@
     "foam",
     "floating"
    ],
+   "group": "otherfoam",
    "reel": "",
    "unreleased": false
   },
@@ -4788,6 +4875,7 @@
     "foam",
     "epp"
    ],
+   "group": "epp",
    "reel": "",
    "unreleased": false
   },
@@ -4841,6 +4929,7 @@
    "tags": [
     "foam"
    ],
+   "group": "otherfoam",
    "reel": "",
    "unreleased": false
   },
@@ -4895,6 +4984,7 @@
     "foam",
     "epp"
    ],
+   "group": "epp",
    "reel": "Ep 03: Spartus Spitfire",
    "unreleased": false
   },
@@ -4949,6 +5039,7 @@
     "foam",
     "mpp"
    ],
+   "group": "mpp",
    "reel": "",
    "unreleased": false
   },
@@ -5003,6 +5094,7 @@
     "foam",
     "epp"
    ],
+   "group": "epp",
    "reel": "",
    "unreleased": false
   },
@@ -5061,6 +5153,7 @@
     "foam",
     "epp"
    ],
+   "group": "epp",
    "reel": "",
    "unreleased": false
   },
@@ -5114,6 +5207,7 @@
    "tags": [
     "honeycomb"
    ],
+   "group": "gen3",
    "reel": "",
    "unreleased": false
   },
@@ -5168,6 +5262,7 @@
     "foam",
     "epp"
    ],
+   "group": "epp",
    "reel": "",
    "unreleased": false
   },
@@ -5221,6 +5316,7 @@
    "tags": [
     "honeycomb"
    ],
+   "group": "gen3",
    "reel": "",
    "unreleased": false
   },
@@ -5274,6 +5370,7 @@
    "tags": [
     "foam"
    ],
+   "group": "otherfoam",
    "reel": "",
    "unreleased": false
   },
@@ -5329,6 +5426,7 @@
     "epp",
     "floating"
    ],
+   "group": "epp",
    "reel": "",
    "unreleased": false
   },
@@ -5383,6 +5481,7 @@
     "foam",
     "epp"
    ],
+   "group": "epp",
    "reel": "",
    "unreleased": false
   },
@@ -5436,6 +5535,7 @@
    "tags": [
     "honeycomb"
    ],
+   "group": "gen3",
    "reel": "",
    "unreleased": false
   },
@@ -5489,6 +5589,7 @@
    "tags": [
     "honeycomb"
    ],
+   "group": "gen3",
    "reel": "",
    "unreleased": false
   },
@@ -5546,6 +5647,7 @@
    "tags": [
     "foam"
    ],
+   "group": "otherfoam",
    "reel": "",
    "unreleased": false
   },
@@ -5600,6 +5702,7 @@
     "foam",
     "epp"
    ],
+   "group": "epp",
    "reel": "",
    "unreleased": false
   },
@@ -5653,6 +5756,7 @@
    "tags": [
     "foam"
    ],
+   "group": "otherfoam",
    "reel": "",
    "unreleased": false
   },
@@ -5706,6 +5810,7 @@
    "tags": [
     "honeycomb"
    ],
+   "group": "gen3",
    "reel": "",
    "unreleased": false
   }

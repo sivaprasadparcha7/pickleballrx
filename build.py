@@ -1125,19 +1125,48 @@ def xray_img(slug, view):
 
 
 XTAG_LABEL = {"honeycomb": "Honeycomb", "carbon": "Carbon ribs", "foam": "Full foam", "epp": "EPP", "mpp": "MPP", "floating": "Floating core", "voids": "Voids"}
-XTAG_N = {t: sum(1 for x in XRAY if t in x["tags"]) for t in XTAG_LABEL}
+# The list on lab.html is split into these groups (x["group"] comes from data/xray.py).
+# key -> (heading, anchor, words for "Showing 30 ... paddles", one-line explanation)
+XGROUPS = {
+    "gen3": ("Gen 3", "gen-3", "Gen 3", "A honeycomb center with a wide foam ring around it."),
+    "mpp": ("MPP foam", "mpp-foam", "MPP foam", "No honeycomb in the face. The center is MPP foam, sometimes with a ring of another foam."),
+    "epp": ("EPP foam", "epp-foam", "EPP foam", "No honeycomb in the face. The center is EPP foam, sometimes with a ring of another foam."),
+    "otherfoam": ("Other foams", "other-foams", "other foam", "Full foam centers that are a different foam, like EVA or PEBA, or where the brand doesn't say which foam it is."),
+    "othercore": ("Other cores", "other-cores", "other core", "Not Gen 3 and not foam: carbon ribs, injection-molded cells, and honeycomb with only a thin edge."),
+}
+XTAG_LABEL.update({g: v[0] for g, v in XGROUPS.items()})
+XTAG_WORDS = {**{t: l.lower() for t, l in XTAG_LABEL.items()}, **{g: v[2] for g, v in XGROUPS.items()}}
+XTAG_N = {t: sum(1 for x in XRAY if t in x["tags"] or t == x["group"]) for t in XTAG_LABEL}
+
+
+def xtag_badges(x, r):
+    """Core badges. They link to the X-Ray Rx list filtered by that core (lab.html?core=honeycomb)."""
+    return "".join(f'<a class="badge xtag" href="{r}lab.html?core={t}#all-xrays" data-t="{t}" title="Show all {e(XTAG_WORDS[t])} paddles">{"Gen 3" if t == "gen3" else e(t)}</a>'
+                   for t in (["gen3"] if x["group"] == "gen3" else []) + x["tags"])
+
+
+def xchip(t):
+    return f'<button aria-pressed="false" data-t="{t}" data-label="{e(XTAG_WORDS[t])}">{e(XTAG_LABEL[t])} <span class="n">{XTAG_N[t]}</span></button>' if XTAG_N[t] else ""
+
+
+def xgroup(g):
+    title, anchor, _, text = XGROUPS[g]
+    cards = "".join(xray_card(x, 0) for x in XRAY if x["group"] == g)
+    return f'''<div class="xgroup" id="{anchor}">
+    <div class="xgroup-head"><h2>{e(title)} <span class="n">{XTAG_N[g]}</span></h2><p>{e(text)}</p></div>
+    <div class="grid">{cards}</div>
+  </div>''' if cards else ""
 
 
 def xray_card(x, depth):
     r = "../" * depth
     img = xray_img(x["slug"], "labeled") or xray_img(x["slug"], "clean")
     thumb = f'<img src="{r}{img}" alt="{e(x["name"])} X-ray" loading="lazy" style="aspect-ratio:4/3;object-fit:cover;border-radius:10px">' if img else '<div class="lab-ph" style="border-radius:10px">X-ray image coming soon</div>'
-    # Core badges link to the X-Ray Rx list filtered by that core (lab.html?core=honeycomb).
-    tags = "".join(f'<a class="badge xtag" href="{r}lab.html?core={t}#all-xrays" data-t="{t}" title="Show all {e(XTAG_LABEL[t].lower())} paddles">{e(t)}</a>' for t in x["tags"])
+    tags = xtag_badges(x, r)
     if x["unreleased"]: tags += '<span class="tag">Unreleased</span>'
     if x["reel"]: tags += '<span class="badge">Reel</span>'
     summary = e(x["core"]) if x["core"] else '<span class="muted">Findings coming soon</span>'
-    return f'''<article class="card xcard" data-tags="{" ".join(x["tags"])}" data-name="{e(x["name"].lower())} {e(x["brand"].lower())} {e(x["slug"].replace("-", " "))}" data-title="{e(x["name"])}" data-core="{e(x["core"])}" data-center="{"Honeycomb center" if "honeycomb" in x["tags"] else "Carbon rib center" if "carbon" in x["tags"] else "Foam center"}" data-href="{r}xray/{x["slug"]}.html">
+    return f'''<article class="card xcard" data-tags="{" ".join(dict.fromkeys(x["tags"] + [x["group"]]))}" data-name="{e(x["name"].lower())} {e(x["brand"].lower())} {e(x["slug"].replace("-", " "))}" data-title="{e(x["name"])}" data-core="{e(x["core"])}" data-center="{"Honeycomb center" if "honeycomb" in x["tags"] else "Carbon rib center" if "carbon" in x["tags"] else "Foam center"}" data-href="{r}xray/{x["slug"]}.html">
   <a href="{r}xray/{x["slug"]}.html">{thumb}</a>
   <div class="badges">{tags}</div>
   <h3><a href="{r}xray/{x["slug"]}.html">{e(x["name"])}</a></h3>
@@ -1173,12 +1202,15 @@ write("lab.html", page(f"Pickleball Paddle X-Rays: See Inside {len(XRAY)} Paddle
   </div>
 </section>
 <section style="padding-top:0">
-  <div class="section-head" id="all-xrays"><div><h2>All X-rayed paddles</h2><p class="section-lead">Tap a core type to see every paddle built that way, or use the search at the top of the page. Core type goes by what fills the center of the face: a honeycomb center counts as honeycomb even with a foam ring around it.</p></div></div>
-  <div class="chips" id="x-chips">
-    <button aria-pressed="true" data-t="" data-label="">All <span class="n">{len(XRAY)}</span></button>{"".join(f'<button aria-pressed="false" data-t="{t}" data-label="{e(XTAG_LABEL[t] if XTAG_LABEL[t].isupper() else XTAG_LABEL[t].lower())}">{e(XTAG_LABEL[t])} <span class="n">{XTAG_N[t]}</span></button>' for t in XTAG_LABEL if XTAG_N[t])}
+  <div class="section-head" id="all-xrays"><div><h2>All X-rayed paddles</h2><p class="section-lead">Grouped by core: Gen 3, MPP foam, EPP foam and other foams. Tap a group to see only those paddles, or use the search at the top of the page. Groups go by what fills the center of the face, not the ring around it.</p></div></div>
+  <div id="x-chips">
+  <div class="chips">
+    <button aria-pressed="true" data-t="" data-label="">All <span class="n">{len(XRAY)}</span></button>{"".join(xchip(g) for g in XGROUPS)}
+  </div>
+  <div class="chips minor"><span>Or by build:</span>{"".join(xchip(t) for t in ("honeycomb", "foam", "floating", "voids", "carbon"))}</div>
   </div>
   <p class="count" id="x-count"></p>
-  <div class="grid" id="x-grid">{"".join(xray_card(x, 0) for x in XRAY)}</div>
+  <div id="x-grid">{"".join(xgroup(g) for g in XGROUPS)}</div>
 </section>
 <section>
   <div class="social-band"><div><h2>The X-Ray Rx reel series</h2><p>Short vertical episodes on Instagram, one paddle at a time.</p>
@@ -1256,7 +1288,7 @@ for x in XRAY:
     ll = lab_links(x)
     _a = _arm_for(x["slug"])
     if _a: ll += f'<tr><th>Arm comfort (Arm Score)</th><td><a href="../arm-score.html#{arm_anchor(_a)}">Arm Score {_a["score"]}</a> <span class="muted">(reference = 100, higher is easier on the arm{", used paddle" if _a.get("used") else ""})</span></td></tr>'
-    _more = [("../lab.html?core=" + t + "#all-xrays", f"All {XTAG_LABEL[t] if XTAG_LABEL[t].isupper() else XTAG_LABEL[t].lower()} paddles we've X-rayed") for t in x["tags"][:2]]
+    _more = [("../lab.html?core=" + t + "#all-xrays", f"All {XTAG_WORDS[t]} paddles we've X-rayed") for t in list(dict.fromkeys([x["group"]] + x["tags"]))[:2]]
     if x["brand"] in BRAND_SPOTLIGHT: _more.append(("../" + BRAND_SPOTLIGHT[x["brand"]], f"{x['brand']} brand spotlight"))
     if any(c["brand"].lower() == x["brand"].lower() for c in CODES): _more.append(("../" + code_page(x["brand"]), f"{x['brand']} discount code"))
     _more += [("../" + cmp_path(p), cmp_title(p)) for p in COMPARISONS if x["slug"] in (p["a"], p["b"])]
@@ -1270,7 +1302,7 @@ for x in XRAY:
     <div class="crumbs"><a href="../lab.html">X-Ray Rx</a> / {e(x["brand"])}</div>
     <h1>{e(x["name"])} review: X-ray and lab results</h1>
     <p class="muted" style="margin:0 0 14px">{e(x["core"])}. {e(x["ring"])}.</p>
-    <div class="badges">{"".join(f'<a class="badge xtag" href="../lab.html?core={t}#all-xrays" title="Show all {e(XTAG_LABEL[t].lower())} paddles">{e(t)}</a>' for t in x["tags"])}{'<span class="tag">Unreleased</span>' if x["unreleased"] else ""}</div>
+    <div class="badges">{xtag_badges(x, "../")}{'<span class="tag">Unreleased</span>' if x["unreleased"] else ""}</div>
     <div class="btn-row" style="margin-top:16px"><a class="btn" href="#xray">See the X-ray</a>{f'<a class="btn ghost" href="../reviews/{review["slug"]}.html">Read the full review</a>' if review else ""}</div>
   </div>
   <div class="scorecard">
