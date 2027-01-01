@@ -81,6 +81,9 @@ p { margin: 0 0 1em; }
 .tag.ph { background: var(--ph-bg); color: var(--ink); border: 1px dashed var(--ph-line); }
 .badge { display: inline-flex; align-items: center; gap: 4px; font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: var(--yellow-soft); color: var(--ink); border: 1px solid var(--line); }
 
+/* New Year greeting, home page */
+.new-year { background: var(--yellow); color: #112240; text-align: center; font-weight: 800; font-size: clamp(1.3rem, 3.4vw, 1.9rem); line-height: 1.2; padding: 14px 0; }
+
 /* hero */
 .hero { background: var(--navy); color: #fff; padding: 60px 0 54px; }
 .hero .wrap { display: grid; grid-template-columns: 1.25fr 1fr; gap: 40px; align-items: center; }

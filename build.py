@@ -681,8 +681,13 @@ approvals_home = f'''<section id="new-approvals" style="padding-top:0">
 </section>
 ''' if _appr_sorted else ""
 
+# New Year greeting at the top of the home page. Drops off by itself after NEW_YEAR_UNTIL.
+NEW_YEAR_UNTIL = "2027-01-31"
+new_year_home = '''<div class="new-year"><div class="wrap">Happy New Year 2027!</div></div>
+''' if _deal_live(NEW_YEAR_UNTIL) else ""
+
 write("index.html", page("Pickleball Rx | The Wikipedia of Pickleball Paddles", f'''
-<section class="hero"><div class="wrap">
+{new_year_home}<section class="hero"><div class="wrap">
   <div>
     <span class="tag">The Wikipedia of Pickleball Paddles</span>
     <h1>See what's <em>inside</em> your next pickleball paddle.</h1>
