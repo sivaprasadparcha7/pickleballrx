@@ -134,6 +134,11 @@
         x.el.hidden = !show; if (show) n++;
         if (q && sc > -1) hits.push({ x: x, s: sc });
       });
+      // Gen 3 / MPP foam / EPP foam / ... headings: count what is showing, hide the empty ones.
+      $$('.xgroup', xg).forEach(function (g) {
+        var k = $$('.xcard', g).filter(function (c) { return !c.hidden; }).length;
+        g.hidden = !k; $('.n', g).textContent = k;
+      });
       hits.sort(function (a, b) { return a.s - b.s || a.x.title.length - b.x.title.length || a.x.title.localeCompare(b.x.title); });
       shown = hits.slice(0, 8).map(function (h) { return h.x; });
       var tb = tag ? $('#x-chips button[data-t="' + tag + '"]') : null, tl = tb ? tb.dataset.label + ' ' : '';
