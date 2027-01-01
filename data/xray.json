@@ -1951,7 +1951,7 @@
    "name": "Holbrook Fuze",
    "brand": "Holbrook",
    "image": "holbrook-fuze-labeled.png",
-   "core": "Dual Density Foam, full foam (types n/d)",
+   "core": "EPP foam, dual density (full foam)",
    "cell_size": "n/a in face · ≈ 8 mm hex in handle",
    "ring": "≈ 22 mm ring, dense outer band ≈ 6 mm",
    "thickness": "16 mm (Elongated also in 14 mm)",
@@ -1961,7 +1961,7 @@
    "specs": [
     [
      "Core type",
-     "Dual Density Foam, full foam (types n/d)"
+     "EPP foam, dual density (full foam)"
     ],
     [
      "Cell size",
@@ -1994,7 +1994,8 @@
    ],
    "sources": "Specs: pickleballcentral.com, racquetpoint.com, PPA Paddle Lab, bepickleballer.com. Labels interpret the X-ray, not a cutaway.",
    "tags": [
-    "foam"
+    "foam",
+    "epp"
    ],
    "reel": "",
    "unreleased": false
