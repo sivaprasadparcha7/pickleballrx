@@ -660,7 +660,7 @@
  {
   "paddle": "HOLBROOK FUZE",
   "file": "holbrook-fuze-labeled.png",
-  "core": "Dual Density Foam, full foam (types n/d)",
+  "core": "EPP foam, dual density (full foam)",
   "cell_size": "n/a in face · ≈ 8 mm hex in handle",
   "perimeter_ring": "≈ 22 mm ring, dense outer band ≈ 6 mm",
   "thickness": "16 mm (Elongated also in 14 mm)",
@@ -671,7 +671,7 @@
   "specs": [
    [
     "Core type",
-    "Dual Density Foam, full foam (types n/d)"
+    "EPP foam, dual density (full foam)"
    ],
    [
     "Cell size",
